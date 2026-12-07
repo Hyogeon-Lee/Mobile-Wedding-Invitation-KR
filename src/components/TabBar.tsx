@@ -1,6 +1,6 @@
 import { CalendarDays, Images, MapPin, UserRoundCheck, WalletCards, type LucideIcon } from 'lucide-react'
 import { motion } from 'motion/react'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState, type RefObject } from 'react'
 import { wedding } from '@/config/wedding'
 import { SPRING, SPRING_FAST } from '@/lib/motion'
 
@@ -78,12 +78,56 @@ function useBarVisible() {
   return pastCover && !typing
 }
 
+/*
+ * Glass opacity (white over the blurred backdrop). Over page UI the darkest solid fill is accent-deep, which keeps ink
+ * labels at >= 4.5:1 under 50% white even unblurred. Photos and map tiles can be black, which needs 68% white.
+ */
+const GLASS_THIN = '[--material-bg:rgb(255_255_255/0.5)]'
+const GLASS_DENSE = '[--material-bg:rgb(255_255_255/0.68)]'
+const MEDIA = 'img, video, canvas, iframe'
+/** Extra band around the bar that still bleeds into its backdrop through the blur (px) */
+const BLUR_BLEED = 16
+
+/** True while any media element lies under the bar or within the blur's reach of it. */
+function useOverMedia(bar: RefObject<HTMLElement | null>) {
+  const [over, setOver] = useState(false)
+  useEffect(() => {
+    let frame = 0
+    const measure = () => {
+      frame = 0
+      const el = bar.current
+      if (!el) return
+      const r = el.getBoundingClientRect()
+      const hit = [...document.querySelectorAll(MEDIA)].some((m) => {
+        if (el.contains(m)) return false
+        const b = m.getBoundingClientRect()
+        return b.width > 0 && b.bottom > r.top - BLUR_BLEED && b.top < r.bottom + BLUR_BLEED && b.right > r.left && b.left < r.right
+      })
+      setOver(hit)
+    }
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(measure)
+    }
+    measure()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      if (frame) window.cancelAnimationFrame(frame)
+    }
+  }, [bar])
+  return over
+}
+
 const TAB_IDS = TABS.map((tab) => tab.id)
 
 /** Floating glass tab bar for jumping between the sections guests return to most. */
 export default function TabBar() {
   const visible = useBarVisible()
   const current = useCurrentSection(TAB_IDS)
+  const navRef = useRef<HTMLElement>(null)
+  const overMedia = useOverMedia(navRef)
   if (TABS.length < 2) return null
 
   return (
@@ -95,8 +139,9 @@ export default function TabBar() {
       inert={!visible}
     >
       <nav
+        ref={navRef}
         aria-label="주요 내용 바로가기"
-        className="material pointer-events-auto w-full max-w-[28rem] rounded-full p-1 [--material-bg:rgb(255_255_255/0.82)] [--material-shadow:0_10px_36px_-10px_rgb(0_0_0/0.28)]"
+        className={`material pointer-events-auto w-full max-w-[28rem] rounded-full p-1 transition-[background-color] duration-300 ease-out [--material-filter:blur(12px)_saturate(1.8)] [--material-shadow:0_10px_32px_-12px_rgb(54_66_59/0.3)] ${overMedia ? GLASS_DENSE : GLASS_THIN}`}
       >
         <ul className="flex">
           {TABS.map(({ id, label, Icon }) => {
@@ -106,18 +151,18 @@ export default function TabBar() {
                 <a
                   href={`#${id}`}
                   aria-current={active ? 'location' : undefined}
-                  className="pressable relative flex h-14 flex-col items-center justify-center gap-0.5 rounded-full text-[0.6875rem] leading-none font-semibold text-ink [--press-scale:0.92] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent-fill"
+                  className={`pressable relative flex h-14 flex-col items-center justify-center gap-0.5 rounded-full text-[0.6875rem] leading-none font-semibold [--press-scale:0.92] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent ${active ? 'text-accent-deep' : 'text-ink'}`}
                 >
                   {active && (
                     <motion.span
                       layoutId="tabbar-selection"
                       aria-hidden="true"
-                      className="absolute inset-0 rounded-full bg-fill"
+                      className="absolute inset-0 rounded-full bg-[rgb(230_242_228/0.8)]"
                       transition={SPRING_FAST}
                     />
                   )}
-                  {/* Labels stay ink: accent text over a dark photo under the glass drops to ~3.5:1; the icon only needs 3:1 */}
-                  <Icon size={22} strokeWidth={active ? 2.25 : 1.75} aria-hidden="true" className={`relative ${active ? 'text-accent' : ''}`} />
+                  {/* accent-deep labels sit on the near-opaque capsule, never on the bare glass */}
+                  <Icon size={22} strokeWidth={active ? 2.25 : 1.75} aria-hidden="true" className="relative" />
                   <span className="relative">{label}</span>
                 </a>
               </li>

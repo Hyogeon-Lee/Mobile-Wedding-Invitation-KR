@@ -1,21 +1,22 @@
 import type { ButtonHTMLAttributes, AnchorHTMLAttributes, ReactNode } from 'react'
 
-/** filled: one primary action per block. gray: secondary actions (grey capsule, tinted label). plain: text-only. */
-type Variant = 'filled' | 'gray' | 'plain'
+type Variant = 'primary' | 'outline' | 'ghost'
 type Size = 'sm' | 'md'
 
 const base =
-  'pressable inline-flex items-center justify-center gap-1.5 rounded-full font-semibold select-none ' +
-  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-fill disabled:opacity-40'
+  'pressable inline-flex items-center justify-center gap-2 rounded-full font-medium select-none ' +
+  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-50'
 const variants: Record<Variant, string> = {
-  filled: 'bg-accent-fill text-white hover:bg-accent-fill-hover active:bg-accent-fill-active',
-  // Under prefers-contrast: more the grey capsule also gets an edge
-  gray: 'bg-fill text-accent hover:bg-fill-strong active:bg-fill-strong contrast-more:shadow-[inset_0_0_0_1px_var(--color-line)]',
-  plain: 'text-accent hover:bg-fill active:bg-fill',
+  // Under prefers-contrast: more every other control gets a visible edge, so the pale fill gets one too
+  primary:
+    'bg-accent-tint text-accent-deep hover:bg-accent-tint-hover active:bg-accent-tint-active contrast-more:shadow-[inset_0_0_0_1px_var(--color-line)]',
+  outline:
+    'bg-[rgb(55_118_86/0.08)] text-ink hover:bg-[rgb(55_118_86/0.12)] active:bg-[rgb(55_118_86/0.16)] contrast-more:shadow-[inset_0_0_0_1px_var(--color-line)]',
+  ghost: 'text-ink-muted hover:text-ink active:bg-ink/5 active:text-ink',
 }
 const sizes: Record<Size, string> = {
-  sm: 'h-11 px-4 text-subhead',
-  md: 'h-12 px-6 text-headline',
+  sm: 'h-11 px-4 text-[0.875rem]',
+  md: 'h-12 px-6 text-[0.9375rem]',
 }
 
 interface CommonProps {
@@ -29,7 +30,7 @@ type ButtonProps = CommonProps & ButtonHTMLAttributes<HTMLButtonElement> & { hre
 type AnchorProps = CommonProps & AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }
 
 export default function Button(props: ButtonProps | AnchorProps) {
-  const { variant = 'gray', size = 'md', className = '', children } = props
+  const { variant = 'outline', size = 'md', className = '', children } = props
   const cls = `${base} ${variants[variant]} ${sizes[size]} ${className}`
   if (props.href !== undefined) {
     const { variant: _v, size: _s, className: _c, children: _ch, ...rest } = props as AnchorProps

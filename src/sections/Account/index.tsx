@@ -1,10 +1,12 @@
-import { ArrowUpRight } from 'lucide-react'
+import { ExternalLink } from 'lucide-react'
 import { Fragment } from 'react'
 import CopyButton from '@/components/CopyButton'
 import Reveal from '@/components/Reveal'
+import LineArt from '@/components/LineArt'
 import Section from '@/components/Section'
 import { useToast } from '@/components/toast-context'
 import { wedding } from '@/config/wedding'
+import { REVEAL_STEP } from '@/lib/motion'
 import { openAppScheme } from '@/lib/openApp'
 import { accounts, isSampleData, type Account } from '@/lib/private'
 import Accordion from './Accordion'
@@ -16,18 +18,18 @@ function AccountRow({ account }: { account: Account }) {
   const links = payLinks(account)
   const toast = useToast()
   return (
-    <li className="ml-5 py-3.5 pr-4">
+    <li className="py-4 pr-4">
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-body text-ink">{account.holder}</p>
-          <p className="text-subhead text-ink-muted tabular-nums">
+          <p className="text-[0.9375rem] text-ink">{account.holder}</p>
+          <p className="mt-0.5 text-[0.9375rem] text-ink-muted tabular-nums">
             {account.bank} {account.number}
           </p>
         </div>
         <CopyButton text={copyValue(account)} successMessage="계좌번호가 복사되었습니다" className="shrink-0" />
       </div>
       {links.length > 0 && (
-        <div className="mt-2 flex flex-wrap gap-2">
+        <div className="-ml-3 mt-1 flex flex-wrap gap-x-2">
           {links.map((link) => (
             <a
               key={link.key}
@@ -44,10 +46,10 @@ function AccountRow({ account }: { account: Account }) {
                       })
                     }
               }
-              className={`pressable inline-flex h-11 items-center gap-1 rounded-full bg-fill px-3.5 text-subhead font-semibold text-accent select-none hover:bg-fill-strong active:bg-fill-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-fill ${link.external ? '' : '[-webkit-touch-callout:none]'}`}
+              className={`pressable inline-flex h-11 items-center gap-1 rounded-full px-3 text-[0.8125rem] text-ink-muted select-none hover:text-accent active:bg-mint/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${link.external ? '' : '[-webkit-touch-callout:none]'}`}
             >
               {link.label}
-              <ArrowUpRight size={15} strokeWidth={2.25} aria-hidden="true" />
+              <ExternalLink size={12} aria-hidden="true" />
               <span className="sr-only">{link.external ? '로 송금 (새 창)' : '로 송금 (앱 열림)'}</span>
             </a>
           ))}
@@ -60,34 +62,41 @@ function AccountRow({ account }: { account: Account }) {
 export default function Account() {
   return (
     <Section
-      id="account"
-      tone="grouped"
+      id="account" ornament={<LineArt name="envelope" />}
       eyebrow={wedding.account.eyebrow}
       title={wedding.account.title}
-      intro={wedding.account.intro.map((line, i) => (
-        <Fragment key={i}>
-          {i > 0 && <br />}
-          {line}
-        </Fragment>
-      ))}
+      top="md"
+      bottom="md"
+      className="bg-sand"
       badge={
         isSampleData ? (
-          <span className="rounded-full bg-accent-soft px-3 py-0.5 text-footnote font-semibold text-accent">예시 계좌</span>
+          <span className="rounded-full border border-line bg-bg-elevated px-3 py-0.5 text-[0.75rem] tracking-[0.02em] text-accent">
+            예시 계좌
+          </span>
         ) : undefined
       }
     >
+      <Reveal>
+        <p className="text-center text-[0.9375rem] leading-[1.8] text-ink-muted">
+          {wedding.account.intro.map((line, i) => (
+            <Fragment key={i}>
+              {i > 0 && <br />}
+              {line}
+            </Fragment>
+          ))}
+        </p>
+      </Reveal>
+
       {groups.length > 0 && (
-        <Reveal className="space-y-3">
+        <Reveal delay={REVEAL_STEP} className="mt-10 divide-y divide-line overflow-hidden rounded-2xl bg-bg-elevated pl-4">
           {groups.map((group) => (
-            <div key={group.side} className="tile overflow-hidden">
-              <Accordion id={`account-${group.side}`} title={group.title}>
-                <ul className="[&>li:not(:first-child)]:border-t [&>li]:border-line">
-                  {group.entries.map((account, i) => (
-                    <AccountRow key={i} account={account} />
-                  ))}
-                </ul>
-              </Accordion>
-            </div>
+            <Accordion key={group.side} id={`account-${group.side}`} title={group.title}>
+              <ul className="divide-y divide-line">
+                {group.entries.map((account, i) => (
+                  <AccountRow key={i} account={account} />
+                ))}
+              </ul>
+            </Accordion>
           ))}
         </Reveal>
       )}

@@ -25,17 +25,17 @@ export default function Accordion({ id, title, children }: AccordionProps) {
           aria-expanded={open}
           aria-controls={panelId}
           onClick={() => setOpen((v) => !v)}
-          className="flex min-h-14 w-full items-center justify-between gap-3 px-5 py-3 text-left text-ink transition-colors hover:bg-fill active:bg-fill focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent-fill"
+          className="-ml-4 flex w-[calc(100%+1rem)] items-center justify-between gap-3 py-4 pr-4 pl-4 text-left text-ink transition-colors hover:bg-mint/60 active:bg-mint/70 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
         >
-          <span className="font-serif text-headline">{title}</span>
+          <span className="font-serif text-[1.0625rem]">{title}</span>
           <motion.span
             aria-hidden="true"
-            className="flex shrink-0 text-ink-muted"
+            className="flex shrink-0 text-accent"
             initial={false}
             animate={{ rotate: open ? 180 : 0 }}
             transition={SPRING_FAST}
           >
-            <ChevronDown size={20} strokeWidth={2.25} />
+            <ChevronDown size={18} />
           </motion.span>
         </button>
       </h3>
@@ -52,8 +52,7 @@ export default function Accordion({ id, title, children }: AccordionProps) {
             exit={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
             transition={reduce ? { duration: 0.2, ease: EASE_OUT } : SPRING_FAST}
           >
-            <div className="ml-5 border-t border-line" />
-            {children}
+            <div className="border-t border-line">{children}</div>
           </motion.div>
         )}
       </AnimatePresence>

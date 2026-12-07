@@ -60,7 +60,7 @@ config/
 
 | 섹션 | 추가 항목 | 설명 |
 |---|---|---|
-| `cover` (첫 화면) | `image`, `alt`, `title` | `image`는 `config/images/` 기준 상대 경로(`"gallery/22.webp"`), `alt`는 화면 낭독기용 설명. 오프닝과 표지가 같은 사진을 쓴다. `title`은 사진 위 영문 제목(선택)이며 `\n`으로 줄을 나눈다. `eyebrow`는 오프닝과 표지 이름 위에 표시한다 |
+| `cover` (첫 화면) | `image`, `alt`, `title` | `image`는 `config/images/` 기준 상대 경로(`"gallery/22.webp"`), `alt`는 화면 낭독기용 설명. 오프닝과 표지가 같은 사진을 쓴다. `title`은 사진 위 영문 제목(선택)이며 `\n`으로 줄을 나눈다. `eyebrow`는 오프닝에 표시한다 |
 | `greeting` (인사말) | `body`, `quote` | `body`는 줄 단위 배열, `""`은 문단 구분. `quote`는 `{ "text": "...", "source": "..." }` (선택). `photo`를 `{ "image": "gallery/20.webp", "alt": "..." }`로 주면 인사말이 그 사진 위에 올라간다(글은 사진 윗부분에 놓이므로 위쪽이 비어 있는 사진이 맞다. 이때 `quote`는 표시하지 않는다). 종교적 표현은 쓰지 않기로 했다 |
 | `family` (혼주) | 없음 | `couple`의 부모님 이름과 관계를 신랑 측·신부 측 두 열로 표시한다 |
 | `calendar` (달력) | 없음 | 제목은 날짜에서 자동으로 만든다. `title` 항목이 없다 |

@@ -1,4 +1,4 @@
-import { Bus, BusFront, Car, ChevronRight, ParkingCircle, TrainFront, type LucideIcon } from 'lucide-react'
+import { Bus, BusFront, Car, ParkingCircle, TrainFront, type LucideIcon } from 'lucide-react'
 import { useInView } from 'motion/react'
 import { lazy, Suspense, useCallback, useMemo, useRef, useState, type MouseEvent } from 'react'
 import CopyButton from '@/components/CopyButton'
@@ -39,18 +39,18 @@ const APP_TIMEOUT_MS = 2500
 const MAP_PRELOAD_MARGIN = '300px 0px'
 const IS_ANDROID = typeof navigator !== 'undefined' && isAndroidUserAgent(navigator.userAgent)
 
-const TRANSPORT_ICON: Record<TransportKey, { Icon: LucideIcon; tile: string }> = {
-  subway: { Icon: TrainFront, tile: 'bg-tile-green' },
-  bus: { Icon: Bus, tile: 'bg-tile-blue' },
-  car: { Icon: Car, tile: 'bg-tile-indigo' },
-  parking: { Icon: ParkingCircle, tile: 'bg-tile-gray' },
-  shuttle: { Icon: BusFront, tile: 'bg-tile-orange' },
+const TRANSPORT_ICON: Record<TransportKey, LucideIcon> = {
+  subway: TrainFront,
+  bus: Bus,
+  car: Car,
+  parking: ParkingCircle,
+  shuttle: BusFront,
 }
 
-const FOCUS_RING = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-fill'
 const navLinkClass =
-  'pressable inline-flex min-h-13 w-full items-center justify-center rounded-2xl bg-fill px-1 py-2 leading-tight ' +
-  `text-subhead font-semibold text-accent select-none hover:bg-fill-strong active:bg-fill-strong [--press-scale:0.95] ${FOCUS_RING}`
+  'pressable inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[rgb(55_118_86/0.08)] px-1 py-2 leading-tight ' +
+  'text-[0.9375rem] font-medium text-ink select-none hover:bg-[rgb(55_118_86/0.12)] active:bg-[rgb(55_118_86/0.16)] contrast-more:shadow-[inset_0_0_0_1px_var(--color-line)] ' +
+  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent'
 /** App-scheme links: an iOS long-press "Open in New Tab" would open a dead scheme URL */
 const appLinkClass = `${navLinkClass} [-webkit-touch-callout:none]`
 
@@ -59,7 +59,7 @@ function MapFallback({ label }: { label: string }) {
     <div className="relative size-full">
       <img src={asset(FALLBACK_IMAGE)} alt="" className="size-full object-cover" />
       <div className="absolute inset-0 flex items-center justify-center p-6">
-        <p className="rounded-full bg-white/90 px-4 py-2 text-center text-subhead text-ink shadow-[0_0_0_0.5px_rgb(0_0_0/0.08)]">
+        <p className="rounded-full border border-line bg-white/85 px-4 py-2 text-center text-[0.9375rem] text-ink">
           {label}
         </p>
       </div>
@@ -108,17 +108,25 @@ export default function Location() {
   const showMap = hasKey && !mapFailed
 
   return (
-    <Section id="location" eyebrow={location.eyebrow} title={location.title}>
-      <Reveal className="tile p-5">
-        <p className="font-serif text-title-2 text-ink">{venueName}</p>
-        {hall.trim() && <p className="mt-0.5 text-subhead text-ink">{hall}</p>}
-        <p className="mt-2 text-subhead whitespace-pre-line text-ink-muted">{address}</p>
-        {addressJibun && <p className="text-subhead text-ink-muted">(지번) {addressJibun}</p>}
-        <div className="mt-4 flex">
-          <CopyButton text={singleLineAddress} label="주소 복사" successMessage="주소가 복사되었습니다" className="[--color-fill:var(--color-bg)]" />
+    <Section
+      id="location"
+      eyebrow={location.eyebrow}
+      title={location.title}
+      top="sm"
+      bottom="sm"
+    >
+      <Reveal className="flex items-center gap-3">
+        <div className="min-w-max flex-1 break-keep">
+          <p className="font-serif text-[1.375rem] leading-snug whitespace-nowrap text-ink">{venueName}</p>
+          {hall.trim() && <p className="mt-1 text-[0.9375rem] text-ink">{hall}</p>}
+          <p className="mt-4 text-[0.9375rem] leading-[1.8] whitespace-pre text-ink-muted">{address}</p>
+          {addressJibun && <p className="mt-0.5 text-[0.9375rem] leading-[1.8] whitespace-nowrap text-ink-muted">(지번) {addressJibun}</p>}
+          <div className="mt-4 flex">
+            <CopyButton text={singleLineAddress} label="주소 복사" successMessage="주소가 복사되었습니다" />
+          </div>
         </div>
         {location.images.length > 0 && (
-          <div className="mt-5 grid grid-cols-2 gap-2">
+          <div className="w-[32%] min-w-0 space-y-3">
             {location.images.map((image) => (
               <img
                 key={image.src}
@@ -128,19 +136,19 @@ export default function Location() {
                 alt={image.alt}
                 loading="lazy"
                 decoding="async"
-                className="block aspect-square w-full rounded-xl object-cover"
+                className="block h-auto w-full rounded-xl"
               />
             ))}
           </div>
         )}
       </Reveal>
 
-      <Reveal delay={REVEAL_STEP} className="mt-3">
+      <Reveal delay={REVEAL_STEP} className="mt-10">
         {hasKey && (
           <>
             <div
               ref={mapBoxRef}
-              className="relative mb-3 aspect-4/3 overflow-hidden rounded-[1.75rem] bg-bg-grouped"
+              className="relative mb-4 aspect-4/3 overflow-hidden rounded-2xl bg-mint"
               data-lenis-prevent
             >
               {showMap && mapNear ? (
@@ -160,7 +168,7 @@ export default function Location() {
                 <MapFallback label={showMap ? LOADING_LABEL : MAP_FAILED_LABEL} />
               )}
             </div>
-            {coords.placeholder && <p className="mb-3 text-center text-subhead text-ink-muted">{PLACEHOLDER_COORDS_LABEL}</p>}
+            {coords.placeholder && <p className="-mt-1 mb-4 text-center text-[0.9375rem] text-ink-muted">{PLACEHOLDER_COORDS_LABEL}</p>}
           </>
         )}
 
@@ -182,12 +190,12 @@ export default function Location() {
           </li>
         </ul>
         {!IS_ANDROID && !event.naverMapUrl && (
-          <p className="mt-2 text-center">
+          <p className="mt-3 text-center">
             <a
               href={naverWebHref}
               target="_blank"
               rel="noopener noreferrer"
-              className={`pressable inline-flex min-h-11 items-center px-2 text-subhead text-accent ${FOCUS_RING}`}
+              className="pressable inline-flex min-h-11 items-center px-2 text-[0.9375rem] text-ink-muted underline underline-offset-4 active:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               네이버지도 웹에서 보기
             </a>
@@ -201,47 +209,45 @@ export default function Location() {
             alt={location.route.alt}
             loading="lazy"
             decoding="async"
-            className="mt-3 block h-auto w-full rounded-[1.75rem]"
+            className="mt-6 block h-auto w-full rounded-2xl"
           />
         )}
       </Reveal>
 
       {entries.length > 0 && (
-        <Reveal delay={REVEAL_STEP * 2} className="mt-8">
-          <ul className="tile overflow-hidden">
-            {entries.map(({ key, label, lines }, i) => {
-              const { Icon, tile } = TRANSPORT_ICON[key]
+        <Reveal delay={REVEAL_STEP * 2} className="mt-10">
+          <dl className="divide-y divide-line rounded-2xl bg-sand pl-4">
+            {entries.map(({ key, label, lines }) => {
+              const Icon = TRANSPORT_ICON[key]
               return (
-                <li key={key} className="flex gap-3.5 pl-4">
-                  <span aria-hidden="true" className={`mt-4 flex size-8 shrink-0 items-center justify-center rounded-[9px] text-white ${tile}`}>
-                    <Icon size={18} strokeWidth={2} />
-                  </span>
-                  {/* The separator starts after the icon, as in iOS grouped lists */}
-                  <div className={`min-w-0 flex-1 py-4 pr-4 ${i > 0 ? 'border-t border-line' : ''}`}>
-                    <h3 className="text-headline text-ink">{label}</h3>
-                    <div className="mt-1">
-                      {lines.map((line, li) => (
-                        <p key={li} className="text-subhead text-ink-muted">
-                          {line}
-                        </p>
-                      ))}
-                      {location.transportLinks?.[key] && (
-                        <a
-                          href={location.transportLinks[key]}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={`pressable -mb-2 inline-flex min-h-11 items-center gap-0.5 text-subhead text-accent ${FOCUS_RING}`}
-                        >
-                          네이버 지도에서 {label} 안내 보기
-                          <ChevronRight size={16} strokeWidth={2.25} aria-hidden="true" />
-                        </a>
-                      )}
-                    </div>
-                  </div>
-                </li>
+                <div key={key} className="py-5 pr-4">
+                  <dt className="flex items-center gap-3 text-[1rem] font-semibold text-ink">
+                    <span aria-hidden="true" className="flex size-8 shrink-0 items-center justify-center rounded-[9px] bg-accent-tint text-accent">
+                      <Icon size={17} strokeWidth={1.75} />
+                    </span>
+                    {label}
+                  </dt>
+                  <dd className="mt-3 min-w-0">
+                    {lines.map((line, i) => (
+                      <p key={i} className="text-[0.9375rem] leading-[1.8] text-ink-muted">
+                        {line}
+                      </p>
+                    ))}
+                    {location.transportLinks?.[key] && (
+                      <a
+                        href={location.transportLinks[key]}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="pressable mt-2 inline-flex min-h-11 items-center text-[0.875rem] text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                      >
+                        네이버 지도에서 {label} 안내 보기
+                      </a>
+                    )}
+                  </dd>
+                </div>
               )
             })}
-          </ul>
+          </dl>
         </Reveal>
       )}
     </Section>

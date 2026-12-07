@@ -9,35 +9,25 @@
   }
 }
 
-/*
- * Design tokens (Apple HIG-style, implemented from scratch: no Apple fonts, symbols or kit assets are bundled).
- * Contrast, measured on white / #f5f5f7 / fill-on-#f5f5f7: ink 16.8 / 15.5 / 13.5, ink-muted 6.0 / 5.5 / 4.8,
- * accent 5.9 / 5.4 / 4.8, white on accent-fill 4.7, red 5.4 / 4.9.
- */
+/* Design tokens; the @theme block below maps Tailwind onto these */
 :root {
-  --color-bg: #ffffff;
-  --color-bg-grouped: #f5f5f7;
-  /* Card/tile surface: grey on the white ground, white inside a .tone-grouped section */
-  --color-surface: #f5f5f7;
-  /* Input fill: the opposite of the tile it sits on */
-  --color-field: #ffffff;
-  --color-ink: #1d1d1f;
-  --color-ink-muted: #636366;
-  --color-line: rgb(60 60 67 / 0.18);
-  --color-fill: rgb(118 118 128 / 0.12);
-  --color-fill-strong: rgb(118 118 128 / 0.2);
-  --color-accent: #0062c4; /* links, tinted labels and icons */
-  --color-accent-fill: #0071e3; /* filled buttons, selected states; white text on it */
-  --color-accent-fill-hover: #0077ed;
-  --color-accent-fill-active: #006adb;
-  --color-accent-soft: rgb(0 113 227 / 0.1);
-  --color-red: #d70015;
-  /* Icon tiles (white glyph on colour, >= 3:1) */
-  --color-tile-green: #248a3d;
-  --color-tile-blue: #0071e3;
-  --color-tile-indigo: #5856d6;
-  --color-tile-orange: #c93400;
-  --color-tile-gray: #8e8e93;
+  --color-bg: #fcfcfc;
+  --color-bg-elevated: #ffffff;
+  --color-ink: #36423b;
+  --color-ink-muted: #5f6f66;
+  --color-line: #dbe5da;
+  --color-accent: #377656;
+  --color-accent-deep: #2f6b4f; /* text on the pale primary button: 5.01:1 on accent-tint, 4.62:1 on accent-tint-active */
+  --color-accent-tint: #d6ebd7; /* primary button fill (1.26:1 against white, so it still reads as a button) */
+  --color-accent-tint-hover: #cfe6d1;
+  --color-accent-tint-active: #cbe3cd;
+  --color-accent-soft: #e6f2e4; /* pale fresh green tint: icon bubbles, chips (accent on it 4.68:1) */
+  --color-sage: #b0d9b9; /* pastel leaf green (decorative, 1.49:1 on bg) */
+  --color-orange: #d9671f; /* point orange: large text (>= 24px) and decorative marks only, 3.4:1 on bg */
+  --color-mint: #e9f4e8; /* pale mint tint */
+  --color-butter: #f0f8ea; /* light through leaves: cool lime-white tint */
+  --color-sand: #f1f6ef; /* cool off-white tint */
+  --color-sky: #e6f1f2; /* cool window-light tint */
 
   --font-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo',
     'Noto Sans KR', sans-serif;
@@ -45,7 +35,7 @@
   --font-display: 'Cormorant Garamond', 'Noto Serif KR', serif;
 
   --content-max: 480px;
-  --shadow-tile: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px -12px rgb(0 0 0 / 0.12);
+  --shadow-soft: 0 12px 36px -24px rgb(55 118 86 / 0.18);
   /* Press feedback: respond on pointer-down, release a little slower */
   --press-duration: 120ms;
   --release-duration: 280ms;
@@ -54,33 +44,24 @@
   color-scheme: only light;
 }
 
-.tone-grouped {
-  background-color: var(--color-bg-grouped);
-  --color-surface: #ffffff;
-  --color-field: rgb(118 118 128 / 0.12);
-}
-
 @theme inline {
   --color-bg: var(--color-bg);
-  --color-bg-grouped: var(--color-bg-grouped);
-  --color-surface: var(--color-surface);
-  --color-field: var(--color-field);
+  --color-bg-elevated: var(--color-bg-elevated);
   --color-ink: var(--color-ink);
   --color-ink-muted: var(--color-ink-muted);
   --color-line: var(--color-line);
-  --color-fill: var(--color-fill);
-  --color-fill-strong: var(--color-fill-strong);
   --color-accent: var(--color-accent);
-  --color-accent-fill: var(--color-accent-fill);
-  --color-accent-fill-hover: var(--color-accent-fill-hover);
-  --color-accent-fill-active: var(--color-accent-fill-active);
+  --color-accent-deep: var(--color-accent-deep);
+  --color-accent-tint: var(--color-accent-tint);
+  --color-accent-tint-hover: var(--color-accent-tint-hover);
+  --color-accent-tint-active: var(--color-accent-tint-active);
   --color-accent-soft: var(--color-accent-soft);
-  --color-red: var(--color-red);
-  --color-tile-green: var(--color-tile-green);
-  --color-tile-blue: var(--color-tile-blue);
-  --color-tile-indigo: var(--color-tile-indigo);
-  --color-tile-orange: var(--color-tile-orange);
-  --color-tile-gray: var(--color-tile-gray);
+  --color-sage: var(--color-sage);
+  --color-orange: var(--color-orange);
+  --color-butter: var(--color-butter);
+  --color-mint: var(--color-mint);
+  --color-sand: var(--color-sand);
+  --color-sky: var(--color-sky);
   --font-sans: var(--font-sans);
   --font-serif: var(--font-serif);
   --font-display: var(--font-display);
@@ -90,44 +71,6 @@
 @theme {
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-
-  /*
-   * Text styles after the HIG iOS "Large (default)" sizes (34/28/22/20/17/17/16/15/13/12 pt), in rem so the
-   * "글자 크게 보기" toggle scales them. Line heights are looser than Apple's Latin values for Hangul.
-   */
-  --text-large-title: 2.125rem;
-  --text-large-title--line-height: 1.2;
-  --text-large-title--letter-spacing: -0.022em;
-  --text-large-title--font-weight: 700;
-  --text-title-1: 1.75rem;
-  --text-title-1--line-height: 1.3;
-  --text-title-1--letter-spacing: -0.02em;
-  --text-title-1--font-weight: 700;
-  --text-title-2: 1.375rem;
-  --text-title-2--line-height: 1.35;
-  --text-title-2--letter-spacing: -0.016em;
-  --text-title-2--font-weight: 700;
-  --text-title-3: 1.25rem;
-  --text-title-3--line-height: 1.4;
-  --text-title-3--letter-spacing: -0.012em;
-  --text-title-3--font-weight: 600;
-  --text-headline: 1.0625rem;
-  --text-headline--line-height: 1.5;
-  --text-headline--letter-spacing: -0.01em;
-  --text-headline--font-weight: 600;
-  --text-body: 1.0625rem;
-  --text-body--line-height: 1.7;
-  --text-body--letter-spacing: -0.01em;
-  --text-callout: 1rem;
-  --text-callout--line-height: 1.6;
-  --text-callout--letter-spacing: -0.008em;
-  --text-subhead: 0.9375rem;
-  --text-subhead--line-height: 1.6;
-  --text-subhead--letter-spacing: -0.005em;
-  --text-footnote: 0.8125rem;
-  --text-footnote--line-height: 1.5;
-  --text-caption: 0.75rem;
-  --text-caption--line-height: 1.35;
 }
 
 html {
@@ -136,8 +79,8 @@ html {
   font-family: var(--font-sans);
   font-size: 16px;
   font-weight: 400;
-  line-height: 1.6;
-  letter-spacing: -0.008em;
+  line-height: 1.8;
+  letter-spacing: -0.005em;
   -webkit-text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
   word-break: keep-all;
@@ -152,16 +95,19 @@ body {
 }
 
 ::selection {
-  background: rgb(0 113 227 / 0.2);
+  background: var(--color-accent-tint);
   color: var(--color-ink);
 }
 
 input,
 textarea {
-  caret-color: var(--color-accent-fill);
+  caret-color: var(--color-accent);
 }
 
-/* Noto Serif KR is loaded up to 400 only; unlayered, so it also beats the weight a text-* style sets */
+/* Regular weight keeps Korean serif strokes readable at mobile sizes */
+h1,
+h2,
+h3,
 .font-serif {
   font-weight: 400;
   letter-spacing: 0.01em;
@@ -190,10 +136,10 @@ img {
 }
 @media (min-width: 560px) {
   body {
-    background: #e8e8ed;
+    background: #f4f4f4;
   }
   .app-frame {
-    box-shadow: 0 0 60px rgb(0 0 0 / 0.06);
+    box-shadow: 0 0 80px rgb(54 66 59 / 0.035);
   }
 }
 
@@ -207,13 +153,11 @@ img {
   textarea,
   select,
   [role='button'],
-  [role='radio'],
-  [role='switch'] {
+  [role='radio'] {
     touch-action: manipulation;
   }
   button,
-  [role='radio'],
-  [role='switch'] {
+  [role='radio'] {
     -webkit-user-select: none;
     user-select: none;
   }
@@ -229,7 +173,7 @@ img {
   transition-duration: var(--release-duration);
   transition-timing-function: var(--ease-out);
   &:active:not(:disabled, [aria-disabled='true']) {
-    scale: var(--press-scale, 0.97);
+    scale: var(--press-scale, 0.985);
     transition-duration: var(--press-duration);
   }
   @media (prefers-reduced-motion: reduce) {
@@ -239,66 +183,56 @@ img {
   }
 }
 
-/* Rounded tile on the section's surface colour (grey on white, white on grey) */
-@utility tile {
-  background-color: var(--color-surface);
-  border-radius: 1.5rem;
-}
-
 /*
- * Floating glass for the functional layer only (tab bar, toast, photo viewer bar); never on content tiles.
- * The fill stays fairly opaque because Safari has no prefers-reduced-transparency, so labels stay legible over photos.
- * Extra drop shadow via `[--material-shadow:...]`, denser surface via `[--material-bg:...]`.
+ * Floating functional material (tab bar, toast). Never on content cards. Extra drop shadow via `[--material-shadow:...]`,
+ * surface via `[--material-bg:...]`, backdrop treatment via `[--material-filter:...]`.
  */
 @utility material {
-  background-color: var(--material-bg, rgb(255 255 255 / 0.78));
-  -webkit-backdrop-filter: blur(20px) saturate(1.8);
-  backdrop-filter: blur(20px) saturate(1.8);
+  background-color: var(--material-bg, rgb(255 255 255 / 0.8));
+  -webkit-backdrop-filter: var(--material-filter, blur(24px) saturate(1.6));
+  backdrop-filter: var(--material-filter, blur(24px) saturate(1.6));
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.7),
-    0 0 0 0.5px rgb(0 0 0 / 0.08),
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    0 0 0 0.5px rgb(54 66 59 / 0.08),
     var(--material-shadow, 0 0 #0000);
   @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
     background-color: rgb(255 255 255 / 0.96);
   }
   @media (prefers-reduced-transparency: reduce) {
-    background-color: var(--color-bg);
+    background-color: var(--color-bg-elevated);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
 }
 
-/* Increased-contrast variant */
+/* Increased-contrast variant (hairlines reach 3.4:1 on white; muted text 7.0:1 on bg) */
 @media (prefers-contrast: more) {
   :root {
-    --color-line: rgb(60 60 67 / 0.5);
-    --color-ink-muted: #48484a;
-    --color-fill: rgb(118 118 128 / 0.2);
-    --color-fill-strong: rgb(118 118 128 / 0.3);
+    --color-line: #7f8f85;
+    --color-ink-muted: #4c5a52;
   }
 }
 
 /* PhotoSwipe in light mode (no near-black fill). Its stylesheet loads lazily AFTER this file, so the doubled class wins. */
 .pswp.pswp {
   --pswp-bg: var(--color-bg);
-  --pswp-placeholder-bg: var(--color-bg-grouped);
-  --pswp-icon-color: var(--color-accent);
-  --pswp-icon-color-secondary: var(--color-bg);
-  --pswp-icon-stroke-color: var(--color-bg);
+  --pswp-placeholder-bg: var(--color-mint);
+  --pswp-icon-color: var(--color-ink);
+  --pswp-icon-color-secondary: var(--color-bg-elevated);
+  --pswp-icon-stroke-color: var(--color-bg-elevated);
   --pswp-error-text-color: var(--color-ink);
 }
 .pswp .pswp__top-bar {
   box-sizing: border-box;
   height: calc(60px + env(safe-area-inset-top));
   padding-top: env(safe-area-inset-top);
-  background-color: rgb(255 255 255 / 0.78);
-  -webkit-backdrop-filter: blur(20px) saturate(1.8);
-  backdrop-filter: blur(20px) saturate(1.8);
-  box-shadow: inset 0 -0.5px 0 var(--color-line);
+  background-color: rgb(255 255 255 / 0.8);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  backdrop-filter: blur(20px) saturate(1.6);
+  box-shadow: inset 0 -0.5px 0 rgb(54 66 59 / 0.12);
 }
 .pswp .pswp__counter {
   color: var(--color-ink);
-  font-weight: 600;
   opacity: 1;
   text-shadow: none;
   font-variant-numeric: tabular-nums;
@@ -312,7 +246,7 @@ img {
 }
 @media (prefers-reduced-transparency: reduce) {
   .pswp .pswp__top-bar {
-    background-color: var(--color-bg);
+    background-color: var(--color-bg-elevated);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
