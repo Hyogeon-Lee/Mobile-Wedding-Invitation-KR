@@ -69,7 +69,7 @@ export default function Opening({ onComplete }: OpeningProps) {
           ))}
         </svg>
         <motion.p
-          className="mt-8 text-headline"
+          className="mt-8 font-serif text-[1rem]"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: underlineStrokes[0].delay }}

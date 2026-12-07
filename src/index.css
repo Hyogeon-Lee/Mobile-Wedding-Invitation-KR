@@ -39,9 +39,10 @@
   --color-tile-orange: #c93400;
   --color-tile-gray: #8e8e93;
 
-  /* System font first: SF on Apple devices (Apple SD Gothic Neo for Hangul), Pretendard elsewhere. Nothing Apple is downloaded. */
-  --font-sans: -apple-system, BlinkMacSystemFont, 'Pretendard Variable', Pretendard, system-ui, 'Apple SD Gothic Neo',
+  --font-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo',
     'Noto Sans KR', sans-serif;
+  --font-serif: 'Noto Serif KR', 'Nanum Myeongjo', 'Apple SD Gothic Neo', serif;
+  --font-display: 'Cormorant Garamond', 'Noto Serif KR', serif;
 
   --content-max: 480px;
   --shadow-tile: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px -12px rgb(0 0 0 / 0.12);
@@ -81,6 +82,8 @@
   --color-tile-orange: var(--color-tile-orange);
   --color-tile-gray: var(--color-tile-gray);
   --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
+  --font-display: var(--font-display);
 }
 
 /* Plain @theme (not inline) so the vars land on :root; this also turns Tailwind's `ease-out` utility into the strong curve. */
@@ -156,6 +159,12 @@ body {
 input,
 textarea {
   caret-color: var(--color-accent-fill);
+}
+
+/* Noto Serif KR is loaded up to 400 only; unlayered, so it also beats the weight a text-* style sets */
+.font-serif {
+  font-weight: 400;
+  letter-spacing: 0.01em;
 }
 
 html.text-lg-mode {

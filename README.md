@@ -10,7 +10,7 @@
 
 - 오프닝: 어둡지 않은 표지 사진 위에 "We're getting married" 손글씨가 획 순서대로 그려지고(약 3.5초) 1초에 걸쳐 표지로 바뀐다. 손글씨 획 데이터 출처는 `public/licenses/opening-lettering.txt`.
 - 색: 흰 바탕 `#ffffff`과 회색 섹션 `#f5f5f7`을 번갈아 깔고, 카드는 그 반대 색의 둥근 타일. 글자 `#1d1d1f`, 보조 글자 `#636366`, 링크·라벨 `#0062c4`, 채운 버튼 `#0071e3`.
-- 서체: 시스템 서체 우선(Apple 기기는 SF와 Apple SD Gothic Neo, 그 외 Pretendard). 크기는 HIG iOS 기본값 34/28/22/20/17/16/15/13pt를 rem으로 옮긴 `text-large-title`…`text-footnote`.
+- 서체: `main`과 같다. 본문 Pretendard, 제목·이름·인사말 Noto Serif KR(400), D-day 숫자·영문 장식 Cormorant Garamond. 크기는 HIG iOS 기본값 34/28/22/20/17/16/15/13pt를 rem으로 옮긴 `text-large-title`…`text-footnote`.
 - 구성 요소: 영문 라벨 + 굵은 왼쪽 정렬 제목, 그룹형 목록과 들여쓴 구분선, 캡슐 버튼(채움·회색·텍스트), iOS형 세그먼트·스테퍼·스위치, 말풍선 방명록, 색 아이콘 타일이 붙은 교통 안내.
 - 탭 바: 표지를 지나면 하단에 반투명 재질의 캡슐 탭 바(사진·일정·오시는 길·계좌·참석)가 떠 있고, 현재 섹션을 표시한다. 입력칸에 포커스가 있으면 숨는다. `src/components/TabBar.tsx`.
 - 사진: 표지·인사말·사이 사진·마무리 사진은 둥근 타일. 갤러리는 원본 비율 정렬 행을 둥근 틀에 넣고, 처음 12장 뒤는 둥근 카드 가로 스크롤.

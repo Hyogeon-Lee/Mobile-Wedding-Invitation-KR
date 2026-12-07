@@ -131,7 +131,7 @@ export default function EntryCard({ entry, prompting, onPrompt, onDeleted }: Ent
     >
       <div>
         <div className="flex items-baseline justify-between gap-3 px-3">
-          <p className="min-w-0 truncate text-subhead font-semibold text-ink">{entry.name}</p>
+          <p className="min-w-0 truncate font-serif text-callout text-ink">{entry.name}</p>
           {date && (
             <time dateTime={entry.ts} className="shrink-0 text-footnote text-ink-muted tabular-nums">
               {date}

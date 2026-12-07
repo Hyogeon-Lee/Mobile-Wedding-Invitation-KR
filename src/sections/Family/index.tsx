@@ -24,7 +24,7 @@ function FamilyTile({ side, person }: { side: Side; person: Person }) {
   return (
     <div className="tile min-w-0 px-5 pt-5 pb-6">
       <p className="text-subhead font-semibold text-accent">{SIDE_LABEL[side]}</p>
-      <p className="mt-1 text-title-2 text-ink">{person.name}</p>
+      <p className="mt-1 font-serif text-title-2 text-ink">{person.name}</p>
       {parents.length > 0 && (
         <p className="mt-4 text-subhead text-ink-muted">
           {parents.map((parent, i) => (

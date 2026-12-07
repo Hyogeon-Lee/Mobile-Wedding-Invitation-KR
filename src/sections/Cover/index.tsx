@@ -65,19 +65,19 @@ export default function Cover() {
             {cover.eyebrow}
           </p>
         )}
-        <h1 className="mt-2 text-large-title text-ink">
+        <h1 className="mt-2 font-serif text-large-title text-ink">
           {couple.groom.name}
-          <span aria-hidden="true" className="mx-2.5 font-normal text-ink-muted">&amp;</span>
+          <span aria-hidden="true" className="mx-3 font-display text-[1.75rem] italic text-accent">&amp;</span>
           <span className="sr-only"> 그리고 </span>
           {couple.bride.name}
         </h1>
         <p className="mt-2 text-headline text-ink tabular-nums">{coverDateLine(event)}</p>
-        <p className="mt-0.5 text-subhead text-ink-muted">{coverVenueLine(event)}</p>
+        <p className="mt-0.5 font-serif text-callout text-ink-muted">{coverVenueLine(event)}</p>
 
         <div className="relative mt-8 w-full overflow-hidden rounded-[1.75rem] bg-bg-grouped">
           {photoImg}
           {cover.title && (
-            <p lang="en" className="absolute inset-x-5 top-5 text-left text-[clamp(2rem,10vw,3.25rem)] leading-[0.95] font-bold tracking-[-0.035em] whitespace-pre-line text-white [text-shadow:0_1px_12px_rgb(0_0_0/0.25)]">
+            <p lang="en" className="absolute inset-x-5 top-5 text-left font-display text-[clamp(2rem,10vw,3.25rem)] leading-[0.95] font-medium tracking-[-0.035em] whitespace-pre-line text-white [text-shadow:0_1px_12px_rgb(0_0_0/0.25)]">
               {cover.title}
             </p>
           )}

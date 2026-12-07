@@ -47,13 +47,13 @@ export default function Section({
           {eyebrow && (
             <p
               lang="en"
-              className={title ? 'mb-1.5 text-subhead font-semibold tracking-[0.02em] text-accent' : 'text-title-1 text-ink'}
+              className={title ? 'mb-1.5 text-subhead font-semibold tracking-[0.02em] text-accent' : 'font-serif text-title-1 text-ink'}
             >
               {eyebrow}
             </p>
           )}
           {title && (
-            <h2 id={`${id}-title`} className="text-title-1 text-balance whitespace-pre-line text-ink">
+            <h2 id={`${id}-title`} className="font-serif text-title-1 text-balance whitespace-pre-line text-ink">
               {title}
             </h2>
           )}

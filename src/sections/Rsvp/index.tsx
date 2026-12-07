@@ -177,7 +177,7 @@ export default function Rsvp() {
               >
                 <Check size={28} strokeWidth={2.5} aria-hidden="true" />
               </motion.span>
-              <p className="mt-5 text-title-3 text-ink">전달되었습니다. 감사합니다.</p>
+              <p className="mt-5 font-serif text-title-3 text-ink">전달되었습니다. 감사합니다.</p>
               {sent && <p className="mt-1 text-subhead text-ink-muted">{summaryLine(sent)}</p>}
             </div>
             <Button variant="gray" size="sm" className="mt-7 [--color-fill:var(--color-field)]" onClick={reset}>

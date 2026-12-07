@@ -27,7 +27,7 @@ export default function Accordion({ id, title, children }: AccordionProps) {
           onClick={() => setOpen((v) => !v)}
           className="flex min-h-14 w-full items-center justify-between gap-3 px-5 py-3 text-left text-ink transition-colors hover:bg-fill active:bg-fill focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent-fill"
         >
-          <span className="text-headline">{title}</span>
+          <span className="font-serif text-headline">{title}</span>
           <motion.span
             aria-hidden="true"
             className="flex shrink-0 text-ink-muted"

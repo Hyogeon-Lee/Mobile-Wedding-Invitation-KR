@@ -110,7 +110,7 @@ export default function Location() {
   return (
     <Section id="location" eyebrow={location.eyebrow} title={location.title}>
       <Reveal className="tile p-5">
-        <p className="text-title-2 text-ink">{venueName}</p>
+        <p className="font-serif text-title-2 text-ink">{venueName}</p>
         {hall.trim() && <p className="mt-0.5 text-subhead text-ink">{hall}</p>}
         <p className="mt-2 text-subhead whitespace-pre-line text-ink-muted">{address}</p>
         {addressJibun && <p className="text-subhead text-ink-muted">(지번) {addressJibun}</p>}

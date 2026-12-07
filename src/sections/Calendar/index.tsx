@@ -35,7 +35,7 @@ export default function Calendar() {
     <Section id="calendar" tone="grouped" eyebrow={wedding.calendar.eyebrow} title={calendarTitle(event)}>
       <Reveal className="tile px-3 pt-5 pb-3">
         <table className="w-full table-fixed border-collapse">
-          <caption className="caption-top px-2 pb-3 text-left text-title-3 text-ink">
+          <caption className="caption-top px-2 pb-3 text-left font-serif text-title-3 text-ink">
             {monthLabel(target.year, target.month, datePlaceholder)}
           </caption>
           <thead>
@@ -83,7 +83,7 @@ export default function Calendar() {
       </Reveal>
 
       <Reveal delay={REVEAL_STEP} className="tile mt-3 px-6 py-7 text-center">
-        <p className="text-[3rem] leading-none font-bold tracking-[-0.03em] text-accent-fill">
+        <p className="font-display text-[3.25rem] leading-none font-medium tracking-[-0.01em] lining-nums text-accent-fill">
           {formatDday(days, datePlaceholder)}
         </p>
         <p className="mt-3 text-subhead text-ink-muted">

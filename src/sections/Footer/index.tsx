@@ -54,8 +54,8 @@ export default function Footer() {
             className="mb-8 block h-auto w-full rounded-[1.75rem]"
           />
         )}
-        {message && <p className="text-title-3 whitespace-pre-line text-ink">{message}</p>}
-        <p className="mt-2 text-subhead text-ink-muted">{credit}</p>
+        {message && <p className="font-serif text-[1.125rem] leading-[1.9] whitespace-pre-line text-ink">{message}</p>}
+        <p className="mt-2 font-serif text-subhead text-ink-muted">{credit}</p>
 
         <div className="tile mt-10 flex min-h-14 items-center justify-between gap-3 py-2 pr-4 pl-5 text-left">
           <span id="text-size-label" className="flex items-center gap-2.5 text-body text-ink">
