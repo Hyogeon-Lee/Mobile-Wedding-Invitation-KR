@@ -9,8 +9,8 @@ interface FieldErrorProps {
 export default function FieldError({ id, message, className = 'mt-2' }: FieldErrorProps) {
   if (!message) return null
   return (
-    <p id={id} role="alert" className={`${className} flex items-start gap-1.5 text-[0.9375rem] leading-relaxed text-ink`}>
-      <AlertCircle size={15} aria-hidden="true" className="mt-[5px] shrink-0 text-accent" />
+    <p id={id} role="alert" className={`${className} flex items-start gap-1.5 px-1 text-subhead text-ink`}>
+      <AlertCircle size={16} aria-hidden="true" className="mt-[3px] shrink-0 text-red" />
       <span>{message}</span>
     </p>
   )

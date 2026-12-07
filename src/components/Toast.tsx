@@ -26,7 +26,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       <div role="status" aria-live="polite" className="sr-only">
         {announce}
       </div>
-      <div className="pointer-events-none fixed inset-x-0 bottom-[calc(24px+env(safe-area-inset-bottom))] z-50 flex justify-center px-6">
+      <div className="pointer-events-none fixed inset-x-0 bottom-[calc(var(--tabbar-space)+8px)] z-50 flex justify-center px-6">
         <AnimatePresence>
           {toast && (
             <motion.div
@@ -37,7 +37,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               exit={{ opacity: 0, y: 16, scale: 0.96 }}
               transition={SPRING_FAST}
               style={{ transformOrigin: '50% 100%' }}
-              className="material max-w-[min(100%,22.5rem)] rounded-full px-5 py-2.5 text-center text-[0.9375rem] text-ink [--material-shadow:0_10px_30px_-12px_rgb(55_118_86/0.35)]"
+              className="material max-w-[min(100%,22.5rem)] rounded-full px-5 py-2.5 text-center text-subhead font-medium text-ink [--material-shadow:0_10px_30px_-10px_rgb(0_0_0/0.25)]"
             >
               <motion.span
                 key={toast.seq}

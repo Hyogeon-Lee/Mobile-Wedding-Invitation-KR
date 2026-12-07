@@ -26,6 +26,7 @@
 | 2026-10-26 | 교통 정보 출처 | 노블발렌티 공식 위치 안내와 네이버 장소 정보 기준. 좌표 37.5153463, 127.0648868 | <a href="https://noblevalenti.co.kr/26" target="_blank" rel="noopener noreferrer">https://noblevalenti.co.kr/26</a>, <a href="https://m.place.naver.com/place/12390329/information" target="_blank" rel="noopener noreferrer">https://m.place.naver.com/place/12390329/information</a> |
 | 2026-11-03 | 사진 중심 흐름 | 갤러리는 react-photo-album 정렬 행(원본 비율 유지, 처음 12장 뒤는 가로 스크롤), 섹션마다 sand·sky·mint 단색 틴트 교대, 인사말·사진 쉼표 2곳은 사진 윗부분 빈 공간에 글, 표지는 `gallery/22.webp`, 스튜디오 원본은 긴 변 2000px WebP | 사용자 지시("전체 폭에 맞춰 자동 배치", "배경 단색 교대", "사진 더 보기는 가로 스크롤") |
 | 2026-11-03 | 문구·장식 | 문구는 비유 없이 담백하게, 파비콘은 빨간 하트, 섹션 제목 아래 라인아트 5종(반지·봉투·답장 카드·신랑 신부·종이비행기), 오프닝 약 3.5초 + 전환 1초 | 사용자 지시("오글거리지 않게", "귀여운 line art", "애니메이션 더 빠르게"). 이전 브랜치별 디자인 문서(SOFT-DESIGN, EDITORIAL-DESIGN)는 이 표로 갈음 |
+| 2026-12-07 | `ref-apple` 브랜치: Apple HIG 방식 전면 적용 | 흰 바탕과 #f5f5f7 회색 섹션을 번갈아 깔고, 카드는 그 반대 색의 둥근 타일(24–28px). 글자 #1d1d1f·보조 #636366·링크 #0062c4·채운 버튼 #0071e3(흰 글자 4.70:1). 서체는 시스템 서체 우선(Apple 기기는 SF·Apple SD Gothic Neo, 그 외 Pretendard), 크기는 HIG iOS 기본값(34/28/22/20/17/16/15/13pt). 그룹형 목록·들여쓴 구분선, 캡슐 버튼, iOS 세그먼트·스테퍼·스위치, 말풍선 방명록, 반투명 재질의 하단 플로팅 탭 바(사진·일정·오시는 길·계좌·참석). 명조·Cormorant·라인아트·초록 틴트 제거 | 사용자 지시("청첩장에 Apple Design 최대한 적용", 브랜치 한정). Apple 라이선스상 SF·New York 폰트 파일, SF Symbols, UI kit 요소는 쓰지 않음(Apple Design Resources License 2A·2B·2C). 탭 바 라벨은 항상 글자색: 강조색 라벨은 유리 아래 검은 사진이 깔리는 최악 조건에서 3.48:1이라 활성 표시는 강조색 아이콘(3:1 이상)과 선택 캡슐로 함 |
 
 ## 미결
 

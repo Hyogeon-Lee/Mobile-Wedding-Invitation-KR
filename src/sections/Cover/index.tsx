@@ -32,7 +32,7 @@ export default function Cover() {
       alt={cover.image.alt}
       loading="eager"
       fetchPriority="high"
-      className="block h-auto w-full"
+      className="block aspect-4/5 w-full object-cover object-[50%_35%]"
     />
   )
 
@@ -51,7 +51,7 @@ export default function Cover() {
       id="cover"
       ref={sectionRef}
       aria-label="표지"
-      className="relative isolate flex min-h-svh flex-col items-center overflow-hidden px-6 pt-[calc(24px+env(safe-area-inset-top))] pb-[calc(24px+env(safe-area-inset-bottom))]"
+      className="relative isolate flex min-h-svh flex-col items-center overflow-hidden px-6 pt-[calc(48px+env(safe-area-inset-top))] pb-[calc(20px+env(safe-area-inset-bottom))]"
     >
       <AnimatePresence onExitComplete={() => setReady(true)}>
         {opening && <Opening key="opening" onComplete={finishOpening} />}
@@ -60,27 +60,27 @@ export default function Cover() {
         inert={!ready}
         className="relative z-10 flex w-full flex-1 flex-col items-center justify-center text-center"
       >
-        <div className="relative -mx-6 w-[calc(100%+3rem)]">
+        {cover.eyebrow && (
+          <p lang="en" className="text-subhead font-semibold tracking-[0.02em] text-accent">
+            {cover.eyebrow}
+          </p>
+        )}
+        <h1 className="mt-2 text-large-title text-ink">
+          {couple.groom.name}
+          <span aria-hidden="true" className="mx-2.5 font-normal text-ink-muted">&amp;</span>
+          <span className="sr-only"> 그리고 </span>
+          {couple.bride.name}
+        </h1>
+        <p className="mt-2 text-headline text-ink tabular-nums">{coverDateLine(event)}</p>
+        <p className="mt-0.5 text-subhead text-ink-muted">{coverVenueLine(event)}</p>
+
+        <div className="relative mt-8 w-full overflow-hidden rounded-[1.75rem] bg-bg-grouped">
           {photoImg}
           {cover.title && (
-            <p lang="en" className="absolute inset-x-4 top-4 font-display text-[clamp(2rem,10vw,3.5rem)] leading-[0.95] tracking-[-0.035em] whitespace-pre-line text-ink">
+            <p lang="en" className="absolute inset-x-5 top-5 text-left text-[clamp(2rem,10vw,3.25rem)] leading-[0.95] font-bold tracking-[-0.035em] whitespace-pre-line text-white [text-shadow:0_1px_12px_rgb(0_0_0/0.25)]">
               {cover.title}
             </p>
           )}
-        </div>
-
-        <div className="mt-6 w-full">
-          <h1 className="font-serif text-[1.5rem] leading-snug text-ink">
-            {couple.groom.name}
-            <span aria-hidden="true" className="mx-3 font-display text-[1.25rem] italic text-accent">&</span>
-            <span className="sr-only"> 그리고 </span>
-            {couple.bride.name}
-          </h1>
-        </div>
-
-        <div className="mt-3">
-          <p className="text-[0.9375rem] leading-relaxed text-ink tabular-nums">{coverDateLine(event)}</p>
-          <p className="mt-1 font-serif text-[1rem] leading-relaxed text-ink-muted">{coverVenueLine(event)}</p>
         </div>
       </div>
 
@@ -89,13 +89,13 @@ export default function Cover() {
         disabled={!ready}
         onClick={scrollToNext}
         aria-label="초대장 보기, 다음 내용으로 이동"
-        className="pressable z-10 mt-3 inline-flex min-h-11 items-center gap-2 px-3 text-ink-muted focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+        className="pressable z-10 mt-4 inline-flex min-h-11 items-center gap-1 rounded-full px-4 text-subhead font-semibold text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-fill"
         initial={reduce ? false : { opacity: 0 }}
         animate={{ opacity: ready ? 1 : 0 }}
         transition={{ duration: reduce ? 0 : 0.6, ease: EASE_OUT }}
       >
-        <span className="text-[0.875rem]">초대장 보기</span>
-        <ChevronDown size={16} strokeWidth={1.5} aria-hidden="true" />
+        초대장 보기
+        <ChevronDown size={17} strokeWidth={2.25} aria-hidden="true" />
       </motion.button>
     </section>
   )

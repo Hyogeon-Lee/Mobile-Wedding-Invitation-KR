@@ -19,7 +19,7 @@ interface RevealProps {
 }
 
 /** Fade and rise on first entry into the viewport. Honors prefers-reduced-motion. */
-export default function Reveal({ children, delay = 0, y = 6, className, as = 'div', amount = 'some' }: RevealProps) {
+export default function Reveal({ children, delay = 0, y = 16, className, as = 'div', amount = 'some' }: RevealProps) {
   const reduce = useReducedMotion()
   const Tag = motion[as]
   return (

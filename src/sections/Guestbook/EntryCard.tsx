@@ -88,10 +88,10 @@ function DeletePrompt({ id, entry, onCancel, onDeleted }: DeletePromptProps) {
           aria-describedby={error ? errorId : undefined}
           className={`${FIELD} h-11 min-w-0 flex-1`}
         />
-        <Button type="submit" variant="outline" size="sm" aria-disabled={pending} className="aria-disabled:cursor-progress">
-          {pending ? '확인 중…' : '확인'}
+        <Button type="submit" variant="gray" size="sm" aria-disabled={pending} className="text-red aria-disabled:cursor-progress">
+          {pending ? '확인 중…' : '삭제'}
         </Button>
-        <Button type="button" variant="ghost" size="sm" onClick={onCancel}>
+        <Button type="button" variant="plain" size="sm" onClick={onCancel}>
           취소
         </Button>
       </div>
@@ -123,23 +123,23 @@ export default function EntryCard({ entry, prompting, onPrompt, onDeleted }: Ent
     <motion.li
       id={entryDomId(entry.id)}
       tabIndex={-1}
-      className="outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      className="outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-fill"
       initial={{ opacity: 0, height: 0, overflow: 'hidden' }}
       animate={{ opacity: 1, height: 'auto', transitionEnd: { overflow: 'visible' } }}
       exit={{ opacity: 0, height: 0, overflow: 'hidden' }}
       transition={reduce ? { duration: 0 } : SPRING_FAST}
     >
-      <div className="py-5">
-        <div className="flex items-baseline justify-between gap-3">
-          <p className="min-w-0 truncate font-serif text-[1rem] text-ink">{entry.name}</p>
+      <div>
+        <div className="flex items-baseline justify-between gap-3 px-3">
+          <p className="min-w-0 truncate text-subhead font-semibold text-ink">{entry.name}</p>
           {date && (
-            <time dateTime={entry.ts} className="shrink-0 text-[0.8125rem] text-ink-muted tabular-nums">
+            <time dateTime={entry.ts} className="shrink-0 text-footnote text-ink-muted tabular-nums">
               {date}
             </time>
           )}
         </div>
-        <p className="mt-2 text-[0.9375rem] leading-[1.8] whitespace-pre-line text-ink">{entry.message}</p>
-        <div className="-mb-2 flex justify-end">
+        <p className="mt-1.5 rounded-[1.25rem] bg-surface px-4 py-3 text-body whitespace-pre-line text-ink">{entry.message}</p>
+        <div className="-mb-1 flex justify-end">
           <button
             ref={deleteRef}
             type="button"
@@ -147,7 +147,7 @@ export default function EntryCard({ entry, prompting, onPrompt, onDeleted }: Ent
             aria-expanded={prompting}
             aria-controls={promptId}
             onClick={() => onPrompt(prompting ? null : entry.id)}
-            className="pressable -mr-3 inline-flex h-11 min-w-11 items-center justify-center rounded-full px-3 text-[0.8125rem] text-ink-muted hover:text-ink active:bg-ink/5 active:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="pressable inline-flex h-11 min-w-11 items-center justify-center rounded-full px-3 text-subhead text-ink-muted hover:text-red active:bg-fill active:text-red focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-fill"
           >
             삭제
           </button>

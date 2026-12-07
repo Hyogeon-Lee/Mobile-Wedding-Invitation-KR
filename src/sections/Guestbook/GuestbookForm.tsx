@@ -21,8 +21,8 @@ import {
 
 const ADD_FAILED = '메시지를 남기지 못했습니다. 잠시 후 다시 시도해 주세요.'
 const ADDED = '메시지를 남겼습니다. 감사합니다.'
-const LABEL = 'mb-2 block text-[0.8125rem] tracking-[0.02em] text-ink-muted'
-const HINT = 'mt-1.5 text-[0.8125rem] text-ink-muted'
+const LABEL = 'mb-2 block px-1 text-subhead font-semibold text-ink'
+const HINT = 'mt-1.5 px-1 text-footnote text-ink-muted'
 const errorId = (field: GuestbookField) => `guestbook-${field}-error`
 const SERVER_ERROR_ID = 'guestbook-server-error'
 
@@ -84,7 +84,7 @@ export default function GuestbookForm({ onAdded }: GuestbookFormProps) {
       onSubmit={submit}
       noValidate
       aria-label="축하 메시지 남기기"
-      className="rounded-2xl border border-line bg-bg-elevated p-5"
+      className="tile p-5"
     >
       <div>
         <label htmlFor="guestbook-name" className={LABEL}>
@@ -128,7 +128,7 @@ export default function GuestbookForm({ onAdded }: GuestbookFormProps) {
         />
         <p
           id="guestbook-message-count"
-          className={`${HINT} text-right tabular-nums ${count >= MESSAGE_MAX ? 'text-accent' : ''}`}
+          className={`${HINT} text-right tabular-nums ${count >= MESSAGE_MAX ? 'text-red' : ''}`}
         >
           {count}/{MESSAGE_MAX}
         </p>
@@ -164,7 +164,7 @@ export default function GuestbookForm({ onAdded }: GuestbookFormProps) {
 
       <Button
         type="submit"
-        variant="primary"
+        variant="filled"
         aria-disabled={submitting}
         aria-describedby={serverError ? SERVER_ERROR_ID : undefined}
         className={`${serverError ? 'mt-3' : 'mt-6'} w-full [--press-scale:0.98] aria-disabled:cursor-progress`}

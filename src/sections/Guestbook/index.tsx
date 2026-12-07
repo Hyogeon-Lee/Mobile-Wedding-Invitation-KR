@@ -3,7 +3,6 @@ import { AnimatePresence } from 'motion/react'
 import Button from '@/components/Button'
 import PreviewNotice from '@/components/PreviewNotice'
 import Reveal from '@/components/Reveal'
-import LineArt from '@/components/LineArt'
 import Section from '@/components/Section'
 import { wedding } from '@/config/wedding'
 import { REVEAL_STEP } from '@/lib/motion'
@@ -22,15 +21,17 @@ function Skeleton() {
       <p role="status" className="sr-only">
         방명록을 불러오는 중입니다
       </p>
-      <ul aria-hidden="true" className="divide-y divide-line border-y border-line motion-safe:animate-pulse">
+      <ul aria-hidden="true" className="space-y-5 motion-safe:animate-pulse">
         {Array.from({ length: SKELETON_ROWS }, (_, i) => (
-          <li key={i} className="py-5">
-            <div className="flex items-center justify-between">
-              <div className="h-3.5 w-16 rounded bg-line" />
-              <div className="h-3 w-20 rounded bg-line" />
+          <li key={i}>
+            <div className="flex items-center justify-between px-3">
+              <div className="h-3.5 w-16 rounded-full bg-fill-strong" />
+              <div className="h-3 w-20 rounded-full bg-fill-strong" />
             </div>
-            <div className="mt-4 h-3.5 w-full rounded bg-line" />
-            <div className="mt-2 h-3.5 w-3/4 rounded bg-line" />
+            <div className="mt-2 space-y-2 rounded-[1.25rem] bg-surface px-4 py-4">
+              <div className="h-3.5 w-full rounded-full bg-fill" />
+              <div className="h-3.5 w-3/4 rounded-full bg-fill" />
+            </div>
           </li>
         ))}
       </ul>
@@ -77,20 +78,14 @@ export default function Guestbook() {
   const { visible, remaining } = paginate(entries, shown)
 
   return (
-    <Section
-      id="guestbook" ornament={<LineArt name="couple" />}
-      eyebrow={wedding.guestbook.eyebrow}
-      title={wedding.guestbook.title}
-      top="sm"
-      bottom="md"
-    >
-      {isPreviewBackend && <PreviewNotice className="-mt-4 mb-8">{PREVIEW_NOTICE}</PreviewNotice>}
+    <Section id="guestbook" tone="grouped" eyebrow={wedding.guestbook.eyebrow} title={wedding.guestbook.title}>
+      {isPreviewBackend && <PreviewNotice className="-mt-2 mb-5 text-left!">{PREVIEW_NOTICE}</PreviewNotice>}
 
       <Reveal>
         <GuestbookForm onAdded={insert} />
       </Reveal>
 
-      <Reveal delay={REVEAL_STEP} amount="some" className="mt-12">
+      <Reveal delay={REVEAL_STEP} amount="some" className="mt-10">
         <div ref={listRef} tabIndex={-1} aria-busy={loading} className="outline-none">
           <h3 className="sr-only">남겨진 메시지</h3>
           {loading ? (
@@ -98,9 +93,9 @@ export default function Guestbook() {
           ) : (
             <>
               {entries.length > 0 && !error && (
-                <p className="mb-2 text-right text-[0.8125rem] text-ink-muted tabular-nums">{entries.length}개의 메시지</p>
+                <p className="mb-3 px-1 text-subhead font-semibold text-ink-muted tabular-nums">{entries.length}개의 메시지</p>
               )}
-              <ul className={entries.length > 0 ? 'divide-y divide-line border-y border-line' : undefined}>
+              <ul className={entries.length > 0 ? 'space-y-4' : undefined}>
                 <AnimatePresence initial={false}>
                   {visible.map((entry) => (
                     <EntryCard
@@ -114,19 +109,19 @@ export default function Guestbook() {
                 </AnimatePresence>
               </ul>
               {error ? (
-                <div className={`border-y border-line py-10 text-center ${entries.length > 0 ? 'mt-6' : ''}`}>
-                  <p role="alert" className="text-[0.9375rem] leading-[1.8] text-ink-muted">
+                <div className={`tile px-6 py-10 text-center ${entries.length > 0 ? 'mt-6' : ''}`}>
+                  <p role="alert" className="text-subhead text-ink-muted">
                     {error}
                     <br />
                     잠시 후 다시 시도해 주세요.
                   </p>
-                  <Button variant="outline" size="sm" onClick={retry} className="mt-4">
+                  <Button variant="gray" size="sm" onClick={retry} className="mt-4">
                     다시 시도
                   </Button>
                 </div>
               ) : (
                 entries.length === 0 && (
-                  <p className="border-y border-line py-10 text-center text-[0.9375rem] leading-[1.8] text-ink-muted">
+                  <p className="tile px-6 py-10 text-center text-subhead text-ink-muted">
                     아직 남겨진 메시지가 없습니다.
                     <br />첫 번째 축하를 전해 주세요.
                   </p>
@@ -134,7 +129,7 @@ export default function Guestbook() {
               )}
               {remaining > 0 && (
                 <div className="mt-6 flex justify-center">
-                  <Button variant="outline" size="sm" onClick={showMore}>
+                  <Button variant="gray" size="sm" onClick={showMore} className="[--color-fill:var(--color-surface)]">
                     더 보기 ({remaining})
                   </Button>
                 </div>

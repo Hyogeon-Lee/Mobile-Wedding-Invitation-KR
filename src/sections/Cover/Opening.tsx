@@ -35,7 +35,7 @@ export default function Opening({ onComplete }: OpeningProps) {
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgb(255_255_255/0.4),rgb(255_255_255/0.6))]" />
       <div className="relative z-10">
         <motion.p
-          className="mb-8 text-[0.75rem] tracking-[0.22em] uppercase"
+          className="mb-8 text-footnote font-semibold tracking-[0.08em] uppercase"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.15 }}
@@ -69,7 +69,7 @@ export default function Opening({ onComplete }: OpeningProps) {
           ))}
         </svg>
         <motion.p
-          className="mt-8 font-serif text-[1rem]"
+          className="mt-8 text-headline"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: underlineStrokes[0].delay }}
@@ -80,7 +80,7 @@ export default function Opening({ onComplete }: OpeningProps) {
       <button
         type="button"
         onClick={onComplete}
-        className="pressable absolute bottom-[calc(24px+env(safe-area-inset-bottom))] z-10 min-h-11 rounded-full px-5 text-[0.875rem] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        className="material pressable absolute bottom-[calc(24px+env(safe-area-inset-bottom))] z-10 min-h-11 rounded-full px-5 text-subhead font-semibold text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-fill"
       >
         바로 보기
       </button>

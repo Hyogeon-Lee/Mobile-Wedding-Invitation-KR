@@ -32,65 +32,61 @@ export default function Calendar() {
   }, [startsAt])
 
   return (
-    <Section id="calendar" eyebrow={wedding.calendar.eyebrow} title={calendarTitle(event)} align="center" top="md" bottom="md" className="bg-sky">
-      <Reveal className="mx-auto max-w-[340px]">
-        <div className="relative px-2.5 pt-6 pb-5">
-          <table className="relative z-10 w-full table-fixed border-collapse">
-            <caption className="caption-top pb-4 text-center font-serif text-[1.0625rem] text-ink-muted">
-              {monthLabel(target.year, target.month, datePlaceholder)}
-            </caption>
-            <thead>
-              <tr className="border-b border-line">
-                {WEEKDAYS_KO.map((w, i) => (
-                  <th
-                    key={w}
-                    scope="col"
-                    abbr={`${w}요일`}
-                    className={`pb-3 text-center text-[0.8125rem] font-normal tracking-[0.02em] ${i === 0 ? 'text-accent' : 'text-ink-muted'}`}
-                  >
-                    {w}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {weeks.map((week, wi) => (
-                <tr key={wi}>
-                  {week.map((day, di) => {
-                    const isWedding = isWeddingCell(day, target.day, datePlaceholder)
-                    return (
-                      <td key={di} className="pt-2 text-center text-[0.9375rem] leading-none tabular-nums text-ink">
-                        {day !== null && !isWedding && (
-                          <span
-                            className={`inline-flex aspect-square w-9 max-w-full items-center justify-center rounded-full ${di === 0 ? 'text-accent' : ''}`}
-                          >
-                            {day}
-                          </span>
-                        )}
-                        {isWedding && (
-                          <span className="inline-flex aspect-square w-9 max-w-full items-center justify-center rounded-full bg-accent-deep font-medium text-white">
-                            {day}
-                            <span className="sr-only"> 결혼식</span>
-                          </span>
-                        )}
-                      </td>
-                    )
-                  })}
-                </tr>
+    <Section id="calendar" tone="grouped" eyebrow={wedding.calendar.eyebrow} title={calendarTitle(event)}>
+      <Reveal className="tile px-3 pt-5 pb-3">
+        <table className="w-full table-fixed border-collapse">
+          <caption className="caption-top px-2 pb-3 text-left text-title-3 text-ink">
+            {monthLabel(target.year, target.month, datePlaceholder)}
+          </caption>
+          <thead>
+            <tr>
+              {WEEKDAYS_KO.map((w, i) => (
+                <th
+                  key={w}
+                  scope="col"
+                  abbr={`${w}요일`}
+                  className={`pb-2 text-center text-footnote font-semibold ${i === 0 ? 'text-red' : 'text-ink-muted'}`}
+                >
+                  {w}
+                </th>
               ))}
-            </tbody>
-          </table>
-          {datePlaceholder && (
-            <p className="relative z-10 mt-4 text-center text-[0.9375rem] text-ink-muted">일정 확정 전 예시 달력</p>
-          )}
-        </div>
+            </tr>
+          </thead>
+          <tbody>
+            {weeks.map((week, wi) => (
+              <tr key={wi}>
+                {week.map((day, di) => {
+                  const isWedding = isWeddingCell(day, target.day, datePlaceholder)
+                  return (
+                    <td key={di} className="py-0.5 text-center text-body leading-none tabular-nums text-ink">
+                      {day !== null && !isWedding && (
+                        <span
+                          className={`inline-flex aspect-square w-10 max-w-full items-center justify-center rounded-full ${di === 0 ? 'text-red' : ''}`}
+                        >
+                          {day}
+                        </span>
+                      )}
+                      {isWedding && (
+                        <span className="inline-flex aspect-square w-10 max-w-full items-center justify-center rounded-full bg-accent-fill font-semibold text-white">
+                          {day}
+                          <span className="sr-only"> 결혼식</span>
+                        </span>
+                      )}
+                    </td>
+                  )
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {datePlaceholder && <p className="mt-2 text-center text-subhead text-ink-muted">일정 확정 전 예시 달력</p>}
       </Reveal>
 
-      <Reveal delay={REVEAL_STEP} className="mx-auto mt-8 max-w-[340px] border-t border-line pt-8 text-center">
-        <p className="font-display text-[2.5rem] leading-none tracking-[-0.01em] tabular-nums lining-nums text-accent">
+      <Reveal delay={REVEAL_STEP} className="tile mt-3 px-6 py-7 text-center">
+        <p className="text-[3rem] leading-none font-bold tracking-[-0.03em] text-accent-fill">
           {formatDday(days, datePlaceholder)}
         </p>
-        <p className="mt-4 text-[0.9375rem] leading-[1.8] text-ink">
+        <p className="mt-3 text-subhead text-ink-muted">
           {ddaySentence({ groom: couple.groom.name, bride: couple.bride.name, days, placeholder: datePlaceholder })}
         </p>
       </Reveal>

@@ -1,6 +1,5 @@
 import { Fragment } from 'react'
 import Reveal from '@/components/Reveal'
-import LineArt from '@/components/LineArt'
 import Section from '@/components/Section'
 import type { Parent, Person } from '@/config/types'
 import { wedding } from '@/config/wedding'
@@ -20,13 +19,14 @@ function ParentName({ parent }: { parent: Parent }) {
   )
 }
 
-function FamilyColumn({ side, person }: { side: Side; person: Person }) {
+function FamilyTile({ side, person }: { side: Side; person: Person }) {
   const parents = presentParents(person)
   return (
-    <div className="min-w-0 py-2 text-center">
-      <p className="text-[0.875rem] text-accent">{SIDE_LABEL[side]} 측</p>
+    <div className="tile min-w-0 px-5 pt-5 pb-6">
+      <p className="text-subhead font-semibold text-accent">{SIDE_LABEL[side]}</p>
+      <p className="mt-1 text-title-2 text-ink">{person.name}</p>
       {parents.length > 0 && (
-        <p className="mt-5 text-[0.9375rem] leading-[1.9] text-ink-muted">
+        <p className="mt-4 text-subhead text-ink-muted">
           {parents.map((parent, i) => (
             <Fragment key={i}>
               {i > 0 && (
@@ -34,34 +34,25 @@ function FamilyColumn({ side, person }: { side: Side; person: Person }) {
                   ·
                 </span>
               )}
-              <span className="inline-block"><ParentName parent={parent} /></span>
+              <span className="inline-block">
+                <ParentName parent={parent} />
+              </span>
             </Fragment>
           ))}
           <span className="block">의 {person.relation}</span>
         </p>
       )}
-      <p className={`${parents.length > 0 ? 'mt-4' : 'mt-3'} font-serif text-[1.5rem] leading-snug text-ink`}>
-        {person.name}
-      </p>
     </div>
   )
 }
 
 export default function Family() {
   return (
-    <Section
-      id="family" ornament={<LineArt name="rings" />}
-      eyebrow={wedding.family.eyebrow}
-      title={wedding.family.title}
-      align="center"
-      top="md"
-      bottom="md"
-      className="bg-sand"
-    >
+    <Section id="family" tone="grouped" eyebrow={wedding.family.eyebrow} title={wedding.family.title}>
       <Reveal>
-        <div className="grid grid-cols-2 divide-x divide-line">
+        <div className="grid grid-cols-2 gap-3">
           {SIDES.map((side) => (
-            <FamilyColumn key={side} side={side} person={wedding.couple[side]} />
+            <FamilyTile key={side} side={side} person={wedding.couple[side]} />
           ))}
         </div>
       </Reveal>

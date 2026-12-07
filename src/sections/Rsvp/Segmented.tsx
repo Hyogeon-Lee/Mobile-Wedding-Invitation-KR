@@ -15,7 +15,7 @@ interface SegmentedProps<T extends string> {
   disabled?: boolean
 }
 
-const FOCUS_RING = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent'
+const FOCUS_RING = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-fill'
 
 /**
  * Pill-shaped radiogroup (WAI-ARIA radio pattern): only the checked option is in the Tab
@@ -38,7 +38,7 @@ export default function Segmented<T extends string>({ label, value, options, onC
 
   return (
     <div>
-      <span id={labelId} className="mb-2 block text-[0.8125rem] tracking-[0.02em] text-ink-muted">
+      <span id={labelId} className="mb-2 block px-1 text-subhead font-semibold text-ink">
         {label}
       </span>
       <div
@@ -46,11 +46,11 @@ export default function Segmented<T extends string>({ label, value, options, onC
         role="radiogroup"
         aria-labelledby={labelId}
         onKeyDown={onKeyDown}
-        className={`relative grid auto-cols-fr grid-flow-col rounded-full bg-[rgb(55_118_86/0.08)] p-0.5 ${disabled ? 'opacity-50' : ''}`}
+        className={`relative grid auto-cols-fr grid-flow-col rounded-full bg-fill p-0.5 ${disabled ? 'opacity-50' : ''}`}
       >
         <motion.span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0.5 left-0.5 rounded-full bg-bg-elevated shadow-[0_1px_2px_rgb(54_66_59/0.16),0_0_0_0.5px_rgb(54_66_59/0.1)]"
+          className="pointer-events-none absolute inset-y-0.5 left-0.5 rounded-full bg-bg shadow-[0_3px_8px_rgb(0_0_0/0.12),0_3px_1px_rgb(0_0_0/0.04),0_0_0_0.5px_rgb(0_0_0/0.04)]"
           style={{ width: `calc((100% - 4px) / ${options.length})` }}
           initial={false}
           animate={{ x: `${index * 100}%` }}
@@ -67,7 +67,7 @@ export default function Segmented<T extends string>({ label, value, options, onC
               tabIndex={checked ? 0 : -1}
               disabled={disabled}
               onClick={() => onChange(option.value)}
-              className={`pressable relative z-10 h-11 rounded-full text-[0.9375rem] tracking-[0.02em] text-ink ${FOCUS_RING} ${
+              className={`pressable relative z-10 h-11 rounded-full text-subhead text-ink ${FOCUS_RING} ${
                 checked ? 'font-semibold' : 'font-normal'
               }`}
             >

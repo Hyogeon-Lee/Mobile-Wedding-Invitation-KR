@@ -15,8 +15,8 @@ import { hasMore, splitTiles, toSlides, toggleLabel } from './layout'
 import { openLightbox } from './lightbox'
 
 const FRAME =
-  'pressable block ' +
-  'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent'
+  'pressable block [--press-scale:0.98] ' +
+  'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent-fill'
 
 // Rows keep each photo's own ratio and fill the width exactly; the row height tracks the width so phones get 3-4 photos per row
 const rowHeight = (width: number) => width / 2.4
@@ -38,7 +38,7 @@ function Album({ images, offset, pending, onOpen, tileRef }: AlbumProps) {
   return (
     <RowsPhotoAlbum
       photos={photos}
-      spacing={2}
+      spacing={3}
       targetRowHeight={rowHeight}
       rowConstraints={{ maxPhotos: 4 }}
       onClick={({ index }) => onOpen(offset + index)}
@@ -62,7 +62,7 @@ function Strip({ images, offset, pending, onOpen, tileRef }: AlbumProps) {
   return (
     <div
       data-lenis-prevent-wheel
-      className="flex snap-x snap-mandatory gap-0.5 overflow-x-auto overscroll-x-contain scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      className="-mx-6 flex snap-x snap-mandatory scroll-px-6 gap-2 overflow-x-auto overscroll-x-contain scroll-smooth px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
     >
       {images.map((image, i) => {
         const index = offset + i
@@ -74,7 +74,7 @@ function Strip({ images, offset, pending, onOpen, tileRef }: AlbumProps) {
             onClick={() => onOpen(index)}
             aria-label={`${image.alt} 크게 보기`}
             aria-busy={pending === index || undefined}
-            className={`${FRAME} h-55 shrink-0 snap-start ${pending === index ? 'opacity-70' : ''}`}
+            className={`${FRAME} h-60 shrink-0 snap-start overflow-hidden rounded-2xl bg-bg-grouped ${pending === index ? 'opacity-70' : ''}`}
           >
             <img
               src={image.src}
@@ -170,16 +170,10 @@ export default function Gallery() {
   }
 
   return (
-    <Section
-      id="gallery"
-      eyebrow={eyebrow}
-      title={title}
-      top="lg"
-      bottom="sm"
-    >
+    <Section id="gallery" eyebrow={eyebrow} title={title}>
       <div>
-        <div className="-mx-6">
-          <Reveal>
+        <div>
+          <Reveal className="overflow-hidden rounded-[1.75rem]">
             <Album images={head} offset={0} pending={pending} onOpen={open} tileRef={setTileRef} />
           </Reveal>
 
@@ -188,7 +182,7 @@ export default function Gallery() {
               <motion.div
                 id={tailId}
                 key="tail"
-                className="mt-0.5"
+                className="mt-3"
                 // Opacity/transform only, since animating height would relayout every section below on each frame
                 initial={reduce ? false : { opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -202,9 +196,10 @@ export default function Gallery() {
         </div>
 
         {hasMore(images.length) && (
-          <div className="mt-8 text-center">
+          <div className="mt-6 text-center">
             <Button
-              variant="outline"
+              variant="gray"
+              size="sm"
               onClick={toggle}
               aria-expanded={expanded}
               aria-controls={expanded ? tailId : undefined}
@@ -214,7 +209,7 @@ export default function Gallery() {
           </div>
         )}
 
-        <p className="mt-6 text-center text-[0.9375rem] leading-[1.8] text-ink-muted">사진을 누르면 크게 볼 수 있습니다</p>
+        <p className="mt-4 text-center text-subhead text-ink-muted">사진을 누르면 크게 볼 수 있습니다</p>
       </div>
     </Section>
   )

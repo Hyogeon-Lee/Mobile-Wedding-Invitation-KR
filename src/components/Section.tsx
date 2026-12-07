@@ -1,19 +1,21 @@
 import type { ReactNode } from 'react'
 
 type Space = 'sm' | 'md' | 'lg'
-const PAD_TOP: Record<Space, string> = { sm: 'pt-16', md: 'pt-20', lg: 'pt-24' }
+const PAD_TOP: Record<Space, string> = { sm: 'pt-14', md: 'pt-16', lg: 'pt-20' }
 const PAD_BOTTOM: Record<Space, string> = { sm: 'pb-12', md: 'pb-16', lg: 'pb-20' }
 
 interface SectionProps {
   id: string
-  /** Fallback heading when title is absent */
+  /** Small coloured label above the title (from the JSON), or the heading itself when title is absent */
   eyebrow?: string
   title?: string
   align?: 'left' | 'center'
+  /** 'grouped' paints the light grey ground and turns `tile` surfaces white */
+  tone?: 'plain' | 'grouped'
   /** Small chip rendered under the title, e.g. "예시 계좌" */
   badge?: ReactNode
-  /** Line-art ornament under the title, e.g. <LineArt name="rings" /> */
-  ornament?: ReactNode
+  /** Short lines under the title */
+  intro?: ReactNode
   children: ReactNode
   className?: string
   top?: Space
@@ -24,30 +26,39 @@ export default function Section({
   id,
   eyebrow,
   title,
-  align = 'center',
+  align = 'left',
+  tone = 'plain',
   badge,
-  ornament,
+  intro,
   children,
   className = '',
   top = 'md',
   bottom = 'md',
 }: SectionProps) {
+  const center = align === 'center'
   return (
     <section
       id={id}
-      className={`relative px-6 ${PAD_TOP[top]} ${PAD_BOTTOM[bottom]} ${className}`}
+      className={`relative px-6 ${tone === 'grouped' ? 'tone-grouped' : ''} ${PAD_TOP[top]} ${PAD_BOTTOM[bottom]} ${className}`}
       aria-labelledby={title ? `${id}-title` : undefined}
     >
-      {(eyebrow || title || badge || ornament) && (
-        <header className={`relative z-20 mb-8 ${align === 'center' ? 'text-center' : 'text-left'}`}>
+      {(eyebrow || title || badge || intro) && (
+        <header className={`relative z-20 mb-8 ${center ? 'text-center' : 'text-left'}`}>
+          {eyebrow && (
+            <p
+              lang="en"
+              className={title ? 'mb-1.5 text-subhead font-semibold tracking-[0.02em] text-accent' : 'text-title-1 text-ink'}
+            >
+              {eyebrow}
+            </p>
+          )}
           {title && (
-            <h2 id={`${id}-title`} className="font-serif text-[1.375rem] leading-[1.6] text-balance whitespace-pre-line text-ink">
+            <h2 id={`${id}-title`} className="text-title-1 text-balance whitespace-pre-line text-ink">
               {title}
             </h2>
           )}
-          {!title && eyebrow && <p className="font-serif text-xl text-ink">{eyebrow}</p>}
-          {badge && <div className={`mt-3 flex ${align === 'center' ? 'justify-center' : ''}`}>{badge}</div>}
-          {ornament && <div className={`mt-5 flex text-accent ${align === 'center' ? 'justify-center' : ''}`}>{ornament}</div>}
+          {intro && <div className="mt-3 text-callout text-ink-muted">{intro}</div>}
+          {badge && <div className={`mt-3 flex ${center ? 'justify-center' : ''}`}>{badge}</div>}
         </header>
       )}
       <div className="relative z-10">{children}</div>

@@ -27,68 +27,47 @@ export default function Greeting() {
   )
 
   const names = (
-    <p className="font-serif text-[1.0625rem] leading-relaxed text-ink">
-      <span className="mr-1 text-[0.875rem] font-normal text-ink-muted">신랑</span> {couple.groom.name}
-      <span aria-hidden="true" className="mx-3 text-ink-muted">
+    <p className="text-headline text-ink">
+      <span className="mr-1.5 text-subhead font-normal text-ink-muted">신랑</span>
+      {couple.groom.name}
+      <span aria-hidden="true" className="mx-3 font-normal text-ink-muted">
         ·
       </span>
-      <span className="mr-1 text-[0.875rem] font-normal text-ink-muted">신부</span> {couple.bride.name}
+      <span className="mr-1.5 text-subhead font-normal text-ink-muted">신부</span>
+      {couple.bride.name}
     </p>
   )
 
-  // Photo variant: the greeting sits on the page ground and the full-width photo rises under its last lines with a
-  // faded top edge, so the copy stays clear whatever the viewport height; pick a photo whose upper part is empty.
-  if (photo) {
-    return (
-      <section id="greeting" aria-labelledby="greeting-title" className="relative pt-14 text-center">
-        <Reveal className="relative z-10 px-6">
-          <h2 id="greeting-title" className="font-serif text-[1.375rem] leading-[1.6] text-balance whitespace-pre-line text-ink">
-            {greeting.title}
-          </h2>
-          <div className="mt-6 font-serif text-[1.0625rem] leading-[2] text-ink">{body}</div>
-        </Reveal>
-        <img
-          src={photo.src}
-          width={photo.width}
-          height={photo.height}
-          alt={photo.alt}
-          loading="lazy"
-          decoding="async"
-          className="-mt-36 block h-auto w-full mask-t-from-60%"
-        />
-      </section>
-    )
-  }
-
   return (
-    <Section
-      id="greeting"
-      eyebrow={greeting.eyebrow}
-      title={greeting.title}
-      align="center"
-      top="lg"
-      bottom="sm"
-    >
-      <div className="py-4">
-        <Reveal className="text-center font-serif text-[1.0625rem] leading-[2.2] text-ink">{body}</Reveal>
+    <Section id="greeting" eyebrow={greeting.eyebrow} title={greeting.title} align="center" top="lg" bottom="md">
+      <Reveal className="text-center text-title-3 leading-[1.75] text-ink">{body}</Reveal>
 
-        {quote && (
-          <Reveal delay={REVEAL_STEP} className="mt-12">
-            <blockquote className="border-y border-line px-4 py-7 text-center">
-              <p className="font-serif text-[1.0625rem] leading-loose text-ink">{quote.text}</p>
-              {quote.source && (
-                <footer className="mt-3 font-serif font-normal! text-[0.875rem] text-ink-muted">
-                  {quote.source}
-                </footer>
-              )}
-            </blockquote>
-          </Reveal>
-        )}
-
-        <Reveal delay={quote ? REVEAL_STEP * 2 : REVEAL_STEP} className="mt-12 text-center">
-          {names}
+      {quote && (
+        <Reveal delay={REVEAL_STEP} className="mt-10">
+          <blockquote className="tile px-6 py-7 text-center">
+            <p className="text-body text-ink">{quote.text}</p>
+            {quote.source && <footer className="mt-2 text-subhead text-ink-muted">{quote.source}</footer>}
+          </blockquote>
         </Reveal>
-      </div>
+      )}
+
+      {photo && (
+        <Reveal delay={REVEAL_STEP} className="mt-10 overflow-hidden rounded-[1.75rem] bg-bg-grouped">
+          <img
+            src={photo.src}
+            width={photo.width}
+            height={photo.height}
+            alt={photo.alt}
+            loading="lazy"
+            decoding="async"
+            className="block h-auto w-full"
+          />
+        </Reveal>
+      )}
+
+      <Reveal delay={REVEAL_STEP * 2} className="mt-10 text-center">
+        {names}
+      </Reveal>
     </Section>
   )
 }

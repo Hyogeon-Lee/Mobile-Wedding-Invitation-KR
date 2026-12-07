@@ -2,13 +2,11 @@ import { useEffect, useRef, useState } from 'react'
 import { useInView } from 'motion/react'
 import CopyButton from '@/components/CopyButton'
 import Reveal from '@/components/Reveal'
-import LineArt from '@/components/LineArt'
 import Section from '@/components/Section'
 import { useToast } from '@/components/toast-context'
 import { wedding } from '@/config/wedding'
 import { copyText } from '@/lib/clipboard'
 import { kakaoKey, loadKakaoSdk, siteUrl } from '@/lib/kakao'
-import { REVEAL_STEP } from '@/lib/motion'
 import { fallbackCopyMessage, isShareAbort, kakaoFeedPayload, shareImageUrl } from './share'
 
 /** Fetch the Kakao SDK this far before the buttons scroll in, so a tap calls sendDefault without a network wait */
@@ -73,19 +71,15 @@ export default function Share() {
   }
 
   return (
-    <Section id="share" ornament={<LineArt name="plane" />} eyebrow={share.eyebrow} title={share.title} top="md" bottom="md" className="bg-sky">
+    <Section id="share" eyebrow={share.eyebrow} title={share.title} intro={share.intro}>
       <Reveal>
-        <p className="text-center text-[0.9375rem] leading-[1.8] text-ink-muted">{share.intro}</p>
-      </Reveal>
-
-      <Reveal delay={REVEAL_STEP} className="mt-10">
         <div ref={actionsRef} className="flex flex-col gap-3">
           <button
             type="button"
             onClick={shareViaKakao}
             disabled={busy}
             aria-busy={busy}
-            className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#FEE500] px-6 text-[0.9375rem] font-medium text-[#191919] pressable [--press-scale:0.98] select-none hover:bg-[#F6DD00] active:bg-[#EDD500] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-50"
+            className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#FEE500] px-6 text-headline text-[#191919] pressable [--press-scale:0.98] select-none hover:bg-[#F6DD00] active:bg-[#EDD500] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-fill disabled:opacity-50"
           >
             <KakaoBubble />
             {share.buttonLabel}
@@ -98,7 +92,7 @@ export default function Share() {
             className="w-full [--press-scale:0.98]"
           />
         </div>
-        <p className="mt-4 text-center text-[0.8125rem] leading-relaxed break-all text-ink-muted">{url}</p>
+        <p className="mt-3 text-center text-footnote break-all text-ink-muted">{url}</p>
       </Reveal>
     </Section>
   )

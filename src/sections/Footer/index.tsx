@@ -37,30 +37,51 @@ export default function Footer() {
   }
 
   return (
-    <footer id="footer" className="relative px-6 pt-16 pb-12 text-center">
+    // The negative margin lets the grey ground run under the frame's tab-bar padding
+    <footer
+      id="footer"
+      className="tone-grouped relative -mb-(--tabbar-space) px-6 pt-16 pb-[calc(48px+var(--tabbar-space))] text-center"
+    >
       <Reveal className="relative z-10">
         {photo && (
-          <img src={photo.src} width={photo.width} height={photo.height} alt={photo.alt} loading="lazy" decoding="async" className="-mx-6 mb-8 block h-auto w-[calc(100%+3rem)] max-w-none" />
+          <img
+            src={photo.src}
+            width={photo.width}
+            height={photo.height}
+            alt={photo.alt}
+            loading="lazy"
+            decoding="async"
+            className="mb-8 block h-auto w-full rounded-[1.75rem]"
+          />
         )}
-        {message && <p className="font-serif text-[1.0625rem] leading-[2] whitespace-pre-line text-ink">{message}</p>}
-        <p className="mt-5 font-serif font-normal! text-[0.9375rem] text-ink-muted">{credit}</p>
+        {message && <p className="text-title-3 whitespace-pre-line text-ink">{message}</p>}
+        <p className="mt-2 text-subhead text-ink-muted">{credit}</p>
 
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-2">
-          <Button
-            size="sm"
-            variant="outline"
-            aria-pressed={textLg}
-            onClick={toggleTextLg}
-            className="aria-pressed:border-accent/70 aria-pressed:text-accent"
-          >
-            <ALargeSmall size={16} aria-hidden="true" />
+        <div className="tile mt-10 flex min-h-14 items-center justify-between gap-3 py-2 pr-4 pl-5 text-left">
+          <span id="text-size-label" className="flex items-center gap-2.5 text-body text-ink">
+            <span aria-hidden="true" className="flex size-8 items-center justify-center rounded-[9px] bg-tile-gray text-white">
+              <ALargeSmall size={18} strokeWidth={2} />
+            </span>
             글자 크게 보기
-          </Button>
-          <Button size="sm" variant="ghost" onClick={scrollToTop}>
-            <ArrowUp size={14} aria-hidden="true" />
-            맨 위로
-          </Button>
+          </span>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={textLg}
+            aria-labelledby="text-size-label"
+            onClick={toggleTextLg}
+            className="relative h-[31px] w-[51px] shrink-0 rounded-full bg-fill-strong p-0.5 transition-colors duration-200 aria-checked:bg-tile-green focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-fill contrast-more:shadow-[inset_0_0_0_1px_var(--color-line)]"
+          >
+            <span
+              aria-hidden="true"
+              className={`block size-[27px] rounded-full bg-white shadow-[0_3px_8px_rgb(0_0_0/0.15),0_3px_1px_rgb(0_0_0/0.06)] transition-transform duration-200 ease-out motion-reduce:transition-none ${textLg ? 'translate-x-5' : ''}`}
+            />
+          </button>
         </div>
+        <Button size="sm" variant="plain" onClick={scrollToTop} className="mt-4">
+          <ArrowUp size={16} strokeWidth={2.25} aria-hidden="true" />
+          맨 위로
+        </Button>
       </Reveal>
     </footer>
   )

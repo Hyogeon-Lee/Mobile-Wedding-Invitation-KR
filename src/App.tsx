@@ -1,6 +1,7 @@
 import { MotionConfig } from 'motion/react'
 import { ToastProvider } from '@/components/Toast'
 import SmoothScroll from '@/components/SmoothScroll'
+import TabBar from '@/components/TabBar'
 import { wedding } from '@/config/wedding'
 import Cover from '@/sections/Cover'
 import Greeting from '@/sections/Greeting'
@@ -50,6 +51,7 @@ export default function App() {
             {s.share && <Share />}
             {s.footer && <Footer />}
           </main>
+          <TabBar />
         </SmoothScroll>
       </ToastProvider>
     </MotionConfig>
