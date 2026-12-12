@@ -5,16 +5,18 @@ interface Props {
   ref: RefObject<HTMLDialogElement | null>
   label: string
   className: string
+  onClose?: () => void
   children: ReactNode
 }
 
-export default function InvitationDialog({ ref, label, className, children }: Props) {
+export default function InvitationDialog({ ref, label, className, onClose, children }: Props) {
   return (
     <dialog
       ref={ref}
       className={`invitation-dialog ${className}`}
       data-lenis-prevent
       aria-label={label}
+      onClose={onClose}
       onClick={(e) => {
         if (e.target === e.currentTarget) e.currentTarget.close()
       }}

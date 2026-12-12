@@ -13,7 +13,7 @@ import Section from '@/components/Section'
 import { useToast } from '@/components/toast-context'
 import type { GalleryImage } from '@/config/types'
 import { wedding } from '@/config/wedding'
-import { EASE_OUT } from '@/lib/motion'
+import { PHOTO_TRANSITION } from '@/lib/motion'
 import { toSlides } from './layout'
 import { openLightbox } from './lightbox'
 
@@ -50,7 +50,7 @@ function Album({ images, pending, onOpen, tileRef }: AlbumProps) {
             {...props}
             ref={(el) => tileRef(index, el)}
             aria-busy={pending === index || undefined}
-            className={`${props.className} ${FRAME} ${pending === index ? 'opacity-70' : ''}`}
+            className={`${props.className} ${FRAME}`}
           />
         ),
       }}
@@ -80,17 +80,19 @@ export default function Gallery() {
   }, [])
 
   const open = useCallback(
-    async (index: number, fromGrid = false) => {
+    async (index: number, frame?: HTMLDivElement) => {
       if (openingRef.current || pswpRef.current) return
       openingRef.current = true
       setPending(index)
       try {
         const pswp = await openLightbox({
-          // The deck uses cropped prints. Only original-ratio grid thumbnails support a zoom transition.
-          dataSource: slides.map((s, i) => ({ ...s, element: fromGrid ? tilesRef.current[i] ?? undefined : undefined })),
+          dataSource: slides.map((s, i) => ({
+            ...s,
+            element: frame ?? tilesRef.current[i] ?? undefined,
+            thumbCropped: Boolean(frame) && s.width <= s.height,
+          })),
           index,
           onDestroy: () => {
-            if (mountedRef.current && pswpRef.current) setActive(pswpRef.current.currIndex)
             pswpRef.current = null
             lenis?.start()
           },
@@ -100,6 +102,9 @@ export default function Gallery() {
           return
         }
         pswpRef.current = pswp
+        // Let the deck catch up behind the viewer before the closing transition.
+        setActive(index)
+        pswp.on('change', () => setActive(pswp.currIndex))
         lenis?.stop()
       } catch {
         if (mountedRef.current) toast.show('사진 보기를 불러오지 못했습니다. 다시 눌러 주세요.')
@@ -131,7 +136,7 @@ export default function Gallery() {
           active={active}
           busy={pending !== null}
           onChange={setActive}
-          onOpen={() => open(active)}
+          onOpen={(frame) => open(active, frame)}
         />
       </Reveal>
 
@@ -158,10 +163,10 @@ export default function Gallery() {
             className="mt-7"
             initial={reduce ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: reduce ? 0 : 0.35, ease: EASE_OUT }}
+            exit={{ opacity: 0, transition: { duration: reduce ? 0 : 0.35 } }}
+            transition={reduce ? { duration: 0 } : PHOTO_TRANSITION}
           >
-            <Album images={images} pending={pending} onOpen={(index) => open(index, true)} tileRef={setTileRef} />
+            <Album images={images} pending={pending} onOpen={open} tileRef={setTileRef} />
           </motion.div>
         )}
       </AnimatePresence>

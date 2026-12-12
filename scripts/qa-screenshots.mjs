@@ -19,6 +19,22 @@ const targets = [
 const browser = await chromium.launch()
 const errors = []
 const warnings = []
+async function checkPhotoFade(page, selector, button) {
+  const first = await page.locator(selector).getAttribute('src')
+  await button.click()
+  // An opaque base photo prevents a white flash while the new one fades in.
+  await page.waitForFunction((selector) => {
+    const [base, next] = document.querySelectorAll(selector)
+    if (!next?.naturalWidth || getComputedStyle(base.parentElement).opacity !== '1') return false
+    const opacity = Number(getComputedStyle(next.parentElement).opacity)
+    return opacity > 0 && opacity < 1
+  }, selector, { timeout: 5000 })
+  await page.waitForFunction(({ selector, first }) => {
+    const frames = document.querySelectorAll(selector)
+    return frames.length === 1 && frames[0].getAttribute('src') !== first
+  }, { selector, first }, { timeout: 3000 })
+}
+
 const isExternal = (text) => /https?:\/\/(cdn\.jsdelivr\.net|fonts\.g(oogleapis|static)\.com|t1\.kakaocdn\.net|dapi\.kakao\.com)/.test(text) || /ERR_TUNNEL_CONNECTION_FAILED|ERR_NAME_NOT_RESOLVED/.test(text)
 
 for (const t of targets) {
@@ -39,11 +55,7 @@ for (const t of targets) {
     await page.locator('#cover').screenshot({ path: `${out}/${t.name}-opened.png` })
     const next = page.getByRole('button', { name: '봉투에서 다음 사진 꺼내기' })
     if (await next.count()) {
-      const photo = page.locator('.print-face img')
-      const first = await photo.getAttribute('src')
-      await next.click()
-      await page.waitForTimeout(900)
-      if (first === await photo.getAttribute('src')) errors.push('Cover photo did not change')
+      await checkPhotoFade(page, '.print-face img', next)
       await page.locator('#cover').screenshot({ path: `${out}/${t.name}-next-photo.png` })
     }
     await page.locator('#cover .friend-left').click()
@@ -74,7 +86,7 @@ for (const t of targets) {
     const portraits = page.locator('#family .portrait')
     for (const portrait of await portraits.all()) await portrait.click()
     if (await portraits.count()) {
-      await page.waitForTimeout(650)
+      await page.waitForTimeout(1250)
       await page.locator('#family').screenshot({ path: `${out}/${t.name}-portraits.png` })
     }
     for (const [id, name] of [['rsvp', '참석 여부 알리기'], ['guestbook', '축하 글 쓰기']]) {
@@ -96,22 +108,25 @@ for (const t of targets) {
       await acc.scrollIntoViewIfNeeded(); await acc.click(); await page.waitForTimeout(700)
       await page.locator('#account').screenshot({ path: `${out}/${t.name}-state-account-open.png` })
     }
+    const nextPhoto = page.getByRole('button', { name: '다음 사진', exact: true })
+    if (await nextPhoto.count()) await checkPhotoFade(page, '.album-sheet:first-child img', nextPhoto)
     const booth = page.getByRole('button', { name: '랜덤 네 컷' })
     if (await booth.count()) {
       await booth.click()
       const print = page.getByRole('dialog', { name: '랜덤 네 컷' })
       await print.getByRole('button', { name: '다시 뽑기' }).click()
+      await page.waitForFunction(() => document.querySelectorAll('dialog[open] figure div img').length === 4)
       const count = await print.locator('figure div img').evaluateAll((imgs) => new Set(imgs.map((img) => img.src)).size)
       if (count !== 4) errors.push('Expected four distinct photos')
-      await page.waitForTimeout(800)
       await page.screenshot({ path: `${out}/${t.name}-photo-booth.png` })
       await page.keyboard.press('Escape')
     }
     const tile = page.locator('#gallery button, #gallery a').first()
     if (await tile.count()) {
-      await tile.scrollIntoViewIfNeeded(); await tile.click(); await page.waitForTimeout(1200)
+      await tile.scrollIntoViewIfNeeded(); await tile.click(); await page.waitForTimeout(1650)
       await page.screenshot({ path: `${out}/${t.name}-state-lightbox.png` })
-      await page.keyboard.press('Escape'); await page.waitForTimeout(500)
+      await page.keyboard.press('Escape')
+      await page.locator('.pswp').waitFor({ state: 'detached' })
     }
   }
   await ctx.close()

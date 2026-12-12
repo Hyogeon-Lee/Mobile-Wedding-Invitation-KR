@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useReducedMotion } from 'motion/react'
 import Mascot from '@/components/Mascot'
+import PhotoFade from '@/components/PhotoFade'
 import { wedding } from '@/config/wedding'
 import { haptic } from '@/lib/haptic'
 import heart from '@/art/heart.svg'
@@ -55,16 +56,12 @@ export default function Opening() {
         <div className="flap"><div className="paper" /></div>
         <div className="photo-slot" aria-live="polite">
           <div className="print">
-            <div className="print-face" key={turn} data-flip={changing}>
-              <img
-                src={image.src}
-                width={image.width}
-                height={image.height}
-                alt={image.alt}
-                style={{ objectPosition: image === wedding.cover.image ? '50% 62%' : '50% top' }}
+            <div className="print-face">
+              <PhotoFade
+                photo={image}
+                className={`size-full object-cover ${image === wedding.cover.image ? 'object-[50%_62%]' : 'object-top'}`}
                 fetchPriority="high"
-                onLoad={() => setLoaded(true)}
-                onError={() => setLoaded(true)}
+                onFirstLoad={() => setLoaded(true)}
               />
             </div>
           </div>

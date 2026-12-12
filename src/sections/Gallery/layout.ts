@@ -1,6 +1,6 @@
 import type { GalleryImage } from '@/config/types'
 
-/** Mount only the front print and its neighbours, retaining their keys when they change positions. */
+/** Keep the three paper frames in place while the photos inside them change. */
 export function albumSlots(active: number, total: number) {
   if (!total) return []
   const slots = [{ index: active, position: 0 }]

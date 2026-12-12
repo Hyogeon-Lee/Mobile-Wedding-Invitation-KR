@@ -2,9 +2,10 @@ import { useRef } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { animate, motion, useMotionValue, useReducedMotion, useTransform } from 'motion/react'
 import heart from '@/art/heart.svg'
+import PhotoFade from '@/components/PhotoFade'
 import type { GalleryImage } from '@/config/types'
 import { haptic } from '@/lib/haptic'
-import { SPRING_FAST } from '@/lib/motion'
+import { EASE_SOFT, SPRING_FAST } from '@/lib/motion'
 import { albumSlots, swipeStep } from './layout'
 import './album.css'
 
@@ -13,13 +14,14 @@ interface StackProps {
   active: number
   busy: boolean
   onChange: (index: number) => void
-  onOpen: () => void
+  onOpen: (frame: HTMLDivElement) => void
 }
 
 export default function PhotoStack({ images, active, busy, onChange, onOpen }: StackProps) {
   const dragged = useRef(false)
+  const frontFrame = useRef<HTMLDivElement>(null)
   const offset = useMotionValue(0)
-  const tilt = useTransform(offset, [-140, 0, 140], [-11, 0, 11])
+  const tilt = useTransform(offset, [-48, 0, 48], [-3, 0, 3])
   const reduce = useReducedMotion()
   const canTurn = images.length > 1
 
@@ -27,7 +29,6 @@ export default function PhotoStack({ images, active, busy, onChange, onOpen }: S
     if (!canTurn || busy || !step) return
     haptic()
     onChange((active + step + images.length) % images.length)
-    offset.jump(0)
   }
 
   return (
@@ -45,42 +46,44 @@ export default function PhotoStack({ images, active, busy, onChange, onOpen }: S
       <motion.div
         className="album-stage"
         onPointerDown={() => { dragged.current = false }}
+        onPanStart={() => offset.stop()}
         onPan={(_, { offset: { x } }) => {
           if (!canTurn || busy) return
           if (Math.abs(x) > 6) dragged.current = true
-          if (!reduce) offset.set(Math.max(-160, Math.min(160, x * 0.8)))
+          if (!reduce) offset.set(Math.max(-48, Math.min(48, x * 0.35)))
         }}
         onPanEnd={(event, { offset: { x, y }, velocity }) => {
           const step = swipeStep(x, y, velocity.x)
-          if (step && event.type !== 'pointercancel') turn(step)
-          else animate(offset, 0, SPRING_FAST)
+          const turning = step && event.type !== 'pointercancel'
+          if (turning) turn(step)
+          animate(offset, 0, turning ? { duration: 1, ease: EASE_SOFT } : SPRING_FAST)
         }}
       >
         {albumSlots(active, images.length).map(({ index, position }) => {
           const photo = images[index]
           const front = position === 0
           return (
-            <motion.div
+            <div
               className="album-sheet"
-              key={index}
+              key={position}
               aria-hidden="true"
-              style={{ zIndex: front ? 2 : 1 }}
-              initial={false}
-              animate={{ x: `${position * 23}%`, rotate: position * 9, scale: front ? 1 : .91 }}
-              transition={reduce ? { duration: 0 } : SPRING_FAST}
+              style={{
+                zIndex: front ? 2 : 1,
+                transform: front ? undefined : `translateX(${position * 23}%) rotate(${position * 9}deg) scale(.91)`,
+              }}
             >
-              <motion.div className="album-frame" style={{ x: front ? offset : 0, rotate: front ? tilt : 0 }}>
-                <img
-                  src={photo.src}
-                  width={photo.width}
-                  height={photo.height}
-                  alt=""
+              <motion.div
+                ref={front ? frontFrame : undefined}
+                className="album-frame"
+                style={{ x: front ? offset : 0, rotate: front ? tilt : 0 }}
+              >
+                <PhotoFade
+                  photo={photo}
                   loading="lazy"
-                  decoding="async"
-                  className={photo.width > photo.height ? 'object-contain' : 'object-cover'}
+                  className={photo.width > photo.height ? 'h-auto w-full' : undefined}
                 />
               </motion.div>
-            </motion.div>
+            </div>
           )
         })}
         <button
@@ -89,7 +92,7 @@ export default function PhotoStack({ images, active, busy, onChange, onOpen }: S
           aria-label={`${images[active].alt} 크게 보기`}
           aria-busy={busy}
           onClick={(e) => {
-            if (!dragged.current || !e.detail) onOpen()
+            if (frontFrame.current && (!dragged.current || !e.detail)) onOpen(frontFrame.current)
           }}
         />
         {canTurn && ([-1, 1] as const).map((step) => (
