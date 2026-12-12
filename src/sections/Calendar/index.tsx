@@ -1,7 +1,7 @@
 import { useContext, useState } from 'react'
 import { CalendarPlus } from 'lucide-react'
 import { motion, useReducedMotion } from 'motion/react'
-import heart from '@/art/heart.svg'
+import { useHeartIcon } from '@/lib/useHeartIcon'
 import Button from '@/components/Button'
 import Mascot from '@/components/Mascot'
 import Reveal from '@/components/Reveal'
@@ -29,6 +29,7 @@ function SaveDate() {
 }
 
 function WeddingDay({ day, cheers, onCheer }: { day: number; cheers: number; onCheer: () => void }) {
+  const heart = useHeartIcon()
   const classic = useContext(ThemeContext) === 'bride'
   const reduce = useReducedMotion()
   return (

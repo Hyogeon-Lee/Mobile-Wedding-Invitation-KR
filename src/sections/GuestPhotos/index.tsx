@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import Button from '@/components/Button'
 import Section from '@/components/Section'
 import camera from '@/art/camera.svg'
-import heart from '@/art/heart.svg'
+import { useHeartIcon } from '@/lib/useHeartIcon'
 import { formatTimeKo, toKstParts } from '@/lib/date'
 import { demo } from './api'
 import UploadForm from './UploadForm'
@@ -16,6 +16,7 @@ function timeLabel(ms: number) {
 }
 
 export default function GuestPhotos({ phase, schedule, retry }: Status) {
+  const heart = useHeartIcon()
   useEffect(() => {
     // A QR link may have been followed before React mounted the section.
     if (window.location.hash === '#photos') document.getElementById('photos')?.scrollIntoView({ behavior: 'instant' })

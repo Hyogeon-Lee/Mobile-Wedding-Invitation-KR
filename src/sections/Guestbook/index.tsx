@@ -3,7 +3,7 @@ import { AnimatePresence } from 'motion/react'
 import Button from '@/components/Button'
 import PreviewNotice from '@/components/PreviewNotice'
 import ReplyPanel from '@/components/ReplyPanel'
-import heart from '@/art/heart.svg'
+import { useHeartIcon } from '@/lib/useHeartIcon'
 import Reveal from '@/components/Reveal'
 import { ThemeContext } from '@/lib/theme'
 import LineArt from '@/components/LineArt'
@@ -44,6 +44,7 @@ function Skeleton() {
 }
 
 export default function Guestbook() {
+  const heart = useHeartIcon()
   const classic = useContext(ThemeContext) === 'bride'
   const { entries, loading, error, reload, insert, remove } = useGuestbook()
   const [shown, setShown] = useState(PAGE_SIZE)

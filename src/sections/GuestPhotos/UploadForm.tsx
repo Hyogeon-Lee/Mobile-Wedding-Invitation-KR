@@ -3,7 +3,7 @@ import { Check, ImagePlus, Loader2, Send, X } from 'lucide-react'
 import Button from '@/components/Button'
 import { FIELD } from '@/components/field'
 import PreviewNotice from '@/components/PreviewNotice'
-import heart from '@/art/heart.svg'
+import { useHeartIcon } from '@/lib/useHeartIcon'
 import { demo, sendPhoto } from './api'
 import { accept, inputError, MAX_BATCH, preparePhoto } from './prepare'
 
@@ -15,6 +15,7 @@ interface Shot {
 }
 
 export default function UploadForm({ requiresCode }: { requiresCode: boolean }) {
+  const heart = useHeartIcon()
   const picker = useRef<HTMLInputElement>(null)
   const nextId = useRef(1)
   const active = useRef(true)

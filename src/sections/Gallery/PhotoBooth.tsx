@@ -5,7 +5,7 @@ import Button from '@/components/Button'
 import Mascot from '@/components/Mascot'
 import PhotoFade from '@/components/PhotoFade'
 import camera from '@/art/camera.svg'
-import heart from '@/art/heart.svg'
+import { useHeartIcon } from '@/lib/useHeartIcon'
 import { wedding } from '@/config/wedding'
 import type { GalleryImage } from '@/config/types'
 import { haptic } from '@/lib/haptic'
@@ -13,6 +13,7 @@ import { PHOTO_TRANSITION } from '@/lib/motion'
 import { pickFour } from './prints'
 
 export default function PhotoBooth() {
+  const heart = useHeartIcon()
   const { gallery, couple } = wedding
   const dialog = useRef<HTMLDialogElement>(null)
   const [photos, setPhotos] = useState<GalleryImage[]>([])

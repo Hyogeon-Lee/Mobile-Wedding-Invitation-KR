@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { animate, motion, useMotionValue, useReducedMotion, useTransform } from 'motion/react'
-import heart from '@/art/heart.svg'
+import heart from '@/art/sky-heart.svg'
 import PhotoFade from '@/components/PhotoFade'
 import type { GalleryImage } from '@/config/types'
 import { haptic } from '@/lib/haptic'

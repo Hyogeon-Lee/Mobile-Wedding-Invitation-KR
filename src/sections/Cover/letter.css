@@ -25,28 +25,28 @@
 }
 .paper.lining {
   height: auto;
-  background: #ffc9cc;
-  border: 3px solid #67404a;
-  box-shadow: 0 6px #f2dcdb;
+  background: var(--color-accent-tint-active);
+  border: 3px solid var(--pixel-stroke);
+  box-shadow: 0 6px #e4f0f9;
 }
 .flap {
   z-index: 1;
   transform-origin: center top;
   transform: perspective(1100px) rotateX(0);
-  filter: drop-shadow(0 3px #67404a);
+  filter: drop-shadow(0 3px var(--pixel-stroke));
   transition: transform .44s .31s ease-in-out, z-index 0s .52s;
 }
 .flap .paper {
   clip-path: polygon(0 0, 100% 0, 52% 64%, 50% 65%, 48% 64%);
-  background: #fff6eb;
-  border-top: 3px solid #67404a;
+  background: var(--color-accent-soft);
+  border-top: 3px solid var(--pixel-stroke);
 }
 .is-open .flap {
   z-index: 0;
   transform: perspective(1100px) rotateX(180deg);
   transition: transform .65s .1s ease-in-out, z-index 0s .42s;
 }
-.is-open .flap .paper { background: #ffd6d6; }
+.is-open .flap .paper { background: var(--color-accent-tint); }
 .photo-slot {
   position: absolute;
   inset: -12% -5% 0;
@@ -61,8 +61,8 @@
 }
 .print-face {
   background: white;
-  outline: 2px solid #69444a;
-  box-shadow: 4px 5px #deacb0;
+  outline: 2px solid var(--pixel-stroke);
+  box-shadow: 4px 5px var(--pixel-shadow);
   padding: 3.8%;
   height: 100%;
 }
@@ -81,7 +81,7 @@
   left: 50%;
   translate: -50% -50%;
   rotate: -8deg;
-  filter: drop-shadow(0 3px #b3585966);
+  filter: drop-shadow(0 3px #5485ac66);
   transition: top .4s .3s, scale .4s .3s;
 }
 .is-open .wax {

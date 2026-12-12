@@ -8,15 +8,16 @@
 /* Use the bitmap face for labels. Long paragraphs and form fields stay in Pretendard. */
 :root[data-theme='groom'] {
   --font-pixel: 'Galmuri11', var(--font-sans);
-  --color-ink: #3c2a31;
-  --color-accent: #b6394c;
-  --color-accent-deep: #86243a;
-  --color-accent-tint: #ffdcdf;
-  --color-accent-tint-hover: #ffd2d6;
-  --color-accent-tint-active: #ffc9ce;
-  --color-accent-soft: #fff4f2;
-  --pixel-stroke: #603947;
-  --pixel-shadow: #f7c4ca;
+  --color-ink: #2a4055;
+  --color-accent: #366c96;
+  --color-accent-deep: #285576;
+  --color-accent-tint: #dceffc;
+  --color-accent-tint-hover: #cfe9fa;
+  --color-accent-tint-active: #c1dff4;
+  --color-accent-soft: #f2f9fe;
+  --color-surface: #f6f9fc;
+  --pixel-stroke: #425e77;
+  --pixel-shadow: #bdddf3;
 }
 
 [data-theme='groom'] {
@@ -35,9 +36,9 @@
     width: 68px;
     height: 20px;
     margin: 0 auto 12px;
-    background: url('./art/heart.svg') center / 21px auto no-repeat,
-      url('./art/heart.svg') left center / 13px auto no-repeat,
-      url('./art/heart.svg') right center / 13px auto no-repeat;
+    background: url('./art/sky-heart.svg') center / 21px auto no-repeat,
+      url('./art/sky-heart.svg') left center / 13px auto no-repeat,
+      url('./art/sky-heart.svg') right center / 13px auto no-repeat;
   }
   .cover-countdown span { font: 700 16px/1 var(--font-pixel); }
   .theme-switch {
@@ -69,7 +70,7 @@
     width: .9em;
     height: .9em;
     color: transparent;
-    background: url('./art/heart.svg') center / contain no-repeat;
+    background: url('./art/sky-heart.svg') center / contain no-repeat;
   }
   .cover-info p:last-child { color: var(--color-ink-muted); }
   .cover-cue {

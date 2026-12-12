@@ -3,7 +3,7 @@ import seal from '@/art/seal.svg'
 import squirrel from '@/art/squirrel.svg'
 import tuxedo from '@/art/tuxedo.svg?no-inline'
 import dress from '@/art/dress.svg?no-inline'
-import heart from '@/art/heart.svg'
+import { useHeartIcon } from '@/lib/useHeartIcon'
 import { haptic } from '@/lib/haptic'
 import './mascot.css'
 
@@ -19,6 +19,7 @@ interface MascotProps {
 }
 
 export default function Mascot({ animal, className = '', weddingLook = false }: MascotProps) {
+  const heart = useHeartIcon()
   const [jump, setJump] = useState(0)
   const [dressed, setDressed] = useState(weddingLook)
   const friend = friends[animal]

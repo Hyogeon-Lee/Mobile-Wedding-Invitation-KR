@@ -4,7 +4,7 @@ import Reveal from '@/components/Reveal'
 import { haptic } from '@/lib/haptic'
 import seal from '@/art/seal.svg'
 import squirrel from '@/art/squirrel.svg'
-import heart from '@/art/heart.svg'
+import { useHeartIcon } from '@/lib/useHeartIcon'
 import './portrait.css'
 import Section from '@/components/Section'
 import type { Parent, Person } from '@/config/types'
@@ -26,6 +26,7 @@ function ParentName({ parent }: { parent: Parent }) {
 }
 
 function Portrait({ side }: { side: Side }) {
+  const heart = useHeartIcon()
   const [turned, setTurned] = useState(false)
   const photo = side === 'groom' ? wedding.family.groomPhoto : wedding.family.bridePhoto
   if (!photo) return null
