@@ -1,9 +1,11 @@
 import { lazy, Suspense } from 'react'
 import { MotionConfig } from 'motion/react'
 import { ToastProvider } from '@/components/Toast'
+import InvitationTheme from '@/components/InvitationTheme'
 import SmoothScroll from '@/components/SmoothScroll'
 import { wedding } from '@/config/wedding'
 import Cover from '@/sections/Cover'
+import Controls from '@/sections/Cover/Controls'
 import Greeting from '@/sections/Greeting'
 import { usePhotoWindow } from '@/sections/GuestPhotos/usePhotoWindow'
 import Family from '@/sections/Family'
@@ -40,26 +42,29 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <ToastProvider>
         <SmoothScroll>
-          <main className="app-frame">
-            {s.cover && <Cover showPhotos={photos?.phase === 'open'} />}
-            {photos && (
-              <Suspense fallback={<section id="photos" aria-busy="true" />}>
-                <GuestPhotos {...photos} />
-              </Suspense>
-            )}
-            {s.greeting && <Greeting />}
-            {s.family && <Family />}
-            {s.gallery && <Gallery />}
-            {s.calendar && <Calendar />}
-            <Interlude index={0} />
-            {s.location && <Location />}
-            {s.account && <Account />}
-            {s.rsvp && <Rsvp />}
-            <Interlude index={1} />
-            {s.guestbook && <Guestbook />}
-            {s.share && <Share />}
-            {s.footer && <Footer />}
-          </main>
+          <InvitationTheme>
+            {s.cover && <Controls showPhotos={photos?.phase === 'open'} />}
+            <main className="app-frame">
+              {s.cover && <Cover />}
+              {photos && (
+                <Suspense fallback={<section id="photos" aria-busy="true" />}>
+                  <GuestPhotos {...photos} />
+                </Suspense>
+              )}
+              {s.greeting && <Greeting />}
+              {s.family && <Family />}
+              {s.gallery && <Gallery />}
+              {s.calendar && <Calendar />}
+              <Interlude index={0} />
+              {s.location && <Location />}
+              {s.account && <Account />}
+              {s.rsvp && <Rsvp />}
+              <Interlude index={1} />
+              {s.guestbook && <Guestbook />}
+              {s.share && <Share />}
+              {s.footer && <Footer />}
+            </main>
+          </InvitationTheme>
         </SmoothScroll>
       </ToastProvider>
     </MotionConfig>

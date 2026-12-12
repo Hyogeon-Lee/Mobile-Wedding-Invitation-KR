@@ -1,0 +1,139 @@
+html { scroll-padding-top: calc(68px + env(safe-area-inset-top)); }
+.theme-switch {
+  position: fixed;
+  z-index: 40;
+  top: calc(12px + env(safe-area-inset-top));
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  padding: 3px;
+  border: 1px solid var(--color-line);
+  border-radius: 99px;
+  background: rgb(255 255 255 / .94);
+  box-shadow: 0 3px 14px rgb(30 25 34 / .075);
+}
+.theme-switch button {
+  position: relative;
+  width: clamp(68px, 19vw, 88px);
+  height: 36px;
+  font-size: .8125rem;
+  line-height: 1;
+  font-weight: 550;
+  color: var(--color-ink-muted);
+  border-radius: inherit;
+  white-space: nowrap;
+}
+.theme-switch button::before {
+  content: '';
+  position: absolute;
+  inset: -4px 0;
+}
+.theme-switch button[aria-pressed='true'] {
+  color: white;
+  background: var(--color-accent);
+}
+.theme-switch button:focus-visible {
+  outline: 2px solid var(--color-accent-deep);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root), ::view-transition-new(root) {
+    animation-duration: .75s;
+    animation-timing-function: ease-in-out;
+  }
+}
+html:has(.pswp) :is(.theme-switch, .cover-controls) { visibility: hidden; }
+@media (max-width: 460px) {
+  .cover-controls .cover-upload span { padding-inline: 6px; font-size: 12px; }
+  .cover-upload img { display: none; }
+}
+@media (max-width: 399px) {
+  .cover-countdown img { display: none; }
+}
+@media (max-width: 345px) {
+  .theme-switch button { width: 62px; font-size: 12px; }
+  .cover-controls > div { gap: 0; }
+}
+.classic-cue { display: none; }
+
+/* The original stationery palette and full-width wedding portrait. */
+:root[data-theme='bride'] {
+  --color-bg: #fcfcfc;
+  --color-ink: #36423b;
+  --color-ink-muted: #5f6f66;
+  --color-line: #dbe5da;
+  --color-accent: #377656;
+  --color-accent-deep: #2f6b4f;
+  --color-accent-tint: #d6ebd7;
+  --color-accent-tint-hover: #cfe6d1;
+  --color-accent-tint-active: #cbe3cd;
+  --color-accent-soft: #e6f2e4;
+  --color-orange: #d9671f;
+  --color-surface: #f1f6ef;
+  --content-max: 480px;
+  --shadow-soft: 0 12px 36px -24px rgb(55 118 86 / .18);
+}
+[data-theme='bride'] .cover {
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding: calc(68px + env(safe-area-inset-top)) 0 calc(12px + env(safe-area-inset-bottom));
+}
+[data-theme='bride'] .cover-controls {
+  max-width: var(--content-max);
+  padding-inline: min(5vw, 24px) min(1vw, 12px);
+}
+[data-theme='bride'] .cover-countdown img { display: none; }
+[data-theme='bride'] .cover-title {
+  margin: .4rem 0 1rem;
+}
+[data-theme='bride'] .cover-title [lang='en'] {
+  font: clamp(2rem, 10vw, 3rem)/1 var(--font-display);
+  letter-spacing: -.035em;
+}
+.classic-photo {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  min-height: min(88vw, 40svh);
+  max-height: 720px;
+}
+.classic-photo > div { position: absolute; inset: 0; }
+[data-theme='bride'] .cover-info {
+  margin-top: 1.5rem;
+  font-size: .9375rem;
+  line-height: 1.65;
+  letter-spacing: normal;
+}
+[data-theme='bride'] .cover-info h1 {
+  font-size: 1.5rem;
+  letter-spacing: .01em;
+  gap: .5em;
+}
+[data-theme='bride'] .cover-info p:first-of-type { font-family: var(--font-sans); }
+[data-theme='bride'] .cover-info p:last-child { font-size: 1rem; margin-top: .25rem; }
+[data-theme='bride'] .cover-cue {
+  position: static;
+  display: flex;
+  width: auto;
+  align-items: center;
+  gap: .5rem;
+  margin-top: .75rem;
+  font-size: .875rem;
+}
+[data-theme='bride'] .classic-cue { display: block; }
+[data-theme='bride'] .cover-cue svg { width: 16px; }
+[data-theme='bride'] .script-label {
+  font: .75rem/1.6 var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: .22em;
+  color: var(--color-accent);
+}
+[data-theme='bride'] :is(#family, #account) { background: var(--color-surface); }
+[data-theme='bride'] :is(#calendar, #share) { background: #e6f1f2; }
+[data-theme='bride'] #rsvp { background: #e9f4e8; }
+[data-theme='bride'] :is(.portrait-photo, .portrait-back) { border-radius: 50% 50% 2px 2px; }
+[data-theme='bride'] .album-stage { width: min(100%, 47svh); margin-bottom: .75rem; }
+[data-theme='bride'] .album-frame { padding: 0; box-shadow: none; }
+[data-theme='bride'] .album-sheet:not(:first-child) { visibility: hidden; }
+[data-theme='bride'] .album p img { display: none; }
+[data-theme='bride'] .album p span:last-child::before { content: '/'; margin-right: .75rem; }

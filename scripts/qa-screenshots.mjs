@@ -128,6 +128,28 @@ for (const t of targets) {
       await page.keyboard.press('Escape')
       await page.locator('.pswp').waitFor({ state: 'detached' })
     }
+    const photo = page.locator('.album-print')
+    const selected = await photo.count() ? await photo.getAttribute('aria-label') : null
+    const rsvp = page.locator('#rsvp')
+    if (await rsvp.count()) {
+      await rsvp.getByRole('button', { name: '참석 여부 알리기' }).click()
+      await rsvp.locator('[name=name]').fill('테스트')
+    }
+    for (const [theme, name] of [['bride', '신부 취향'], ['groom', '신랑 취향']]) {
+      await page.getByRole('button', { name }).click()
+      await page.locator(`html[data-theme="${theme}"]`).waitFor()
+      if (new URL(page.url()).searchParams.get('theme') !== theme) errors.push('Design link did not update')
+      if (selected && await photo.getAttribute('aria-label') !== selected) errors.push('Gallery selection changed')
+      if (await rsvp.count() && await rsvp.locator('[name=name]').inputValue() !== '테스트') errors.push('RSVP draft lost')
+    }
+    const classic = new URL(BASE_URL)
+    classic.searchParams.set('theme', 'bride')
+    await page.goto(classic.href)
+    await page.getByRole('button', { name: '바로 보기' }).click()
+    await page.getByRole('button', { name: '바로 보기' }).waitFor({ state: 'detached' })
+    await page.screenshot({ path: `${out}/${t.name}-bride.png` })
+    const next = page.getByRole('button', { name: '다음 표지 사진 보기' })
+    if (await next.count()) await checkPhotoFade(page, '.classic-photo img', next)
   }
   await ctx.close()
 }

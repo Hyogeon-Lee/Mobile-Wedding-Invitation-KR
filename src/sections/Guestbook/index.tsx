@@ -1,10 +1,12 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useContext, useEffect, useRef, useState } from 'react'
 import { AnimatePresence } from 'motion/react'
 import Button from '@/components/Button'
 import PreviewNotice from '@/components/PreviewNotice'
 import ReplyPanel from '@/components/ReplyPanel'
 import heart from '@/art/heart.svg'
 import Reveal from '@/components/Reveal'
+import { ThemeContext } from '@/lib/theme'
+import LineArt from '@/components/LineArt'
 import Mascot from '@/components/Mascot'
 import mail from '@/art/mail.svg'
 import Section from '@/components/Section'
@@ -42,6 +44,7 @@ function Skeleton() {
 }
 
 export default function Guestbook() {
+  const classic = useContext(ThemeContext) === 'bride'
   const { entries, loading, error, reload, insert, remove } = useGuestbook()
   const [shown, setShown] = useState(PAGE_SIZE)
   const [promptId, setPromptId] = useState<string | null>(null)
@@ -82,7 +85,7 @@ export default function Guestbook() {
   return (
     <Section
       id="guestbook"
-      ornament={
+      ornament={classic ? <LineArt name="couple" /> :
         <div className="flex items-end gap-2">
           <Mascot animal="seal" className="w-15" />
           <img width="32" className="mb-5 -rotate-12" src={mail} alt="" />

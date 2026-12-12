@@ -1,9 +1,9 @@
-import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useLenis } from 'lenis/react'
 import { ChevronUp, LayoutGrid } from 'lucide-react'
 import type PhotoSwipe from 'photoswipe'
-import { RowsPhotoAlbum, type Photo } from 'react-photo-album'
+import type { Photo } from 'react-photo-album'
 import 'react-photo-album/rows.css'
 import PhotoBooth from './PhotoBooth'
 import PhotoStack from './PhotoStack'
@@ -16,6 +16,11 @@ import { wedding } from '@/config/wedding'
 import { PHOTO_TRANSITION } from '@/lib/motion'
 import { toSlides } from './layout'
 import { openLightbox } from './lightbox'
+
+const RowsPhotoAlbum = lazy(async () => {
+  const album = await import('react-photo-album')
+  return { default: album.RowsPhotoAlbum }
+})
 
 const FRAME =
   'pressable block ' +
@@ -166,7 +171,9 @@ export default function Gallery() {
             exit={{ opacity: 0, transition: { duration: reduce ? 0 : 0.35 } }}
             transition={reduce ? { duration: 0 } : PHOTO_TRANSITION}
           >
-            <Album images={images} pending={pending} onOpen={open} tileRef={setTileRef} />
+            <Suspense fallback={<p role="status" className="text-center text-ink-muted">사진을 불러오고 있어요…</p>}>
+              <Album images={images} pending={pending} onOpen={open} tileRef={setTileRef} />
+            </Suspense>
           </motion.div>
         )}
       </AnimatePresence>

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useContext, useEffect, useRef, useState } from 'react'
 import { useInView } from 'motion/react'
 import Button from '@/components/Button'
 import CopyButton from '@/components/CopyButton'
@@ -7,6 +7,7 @@ import LineArt from '@/components/LineArt'
 import Section from '@/components/Section'
 import { useToast } from '@/components/toast-context'
 import { wedding } from '@/config/wedding'
+import { ThemeContext, themeUrl } from '@/lib/theme'
 import { copyText } from '@/lib/clipboard'
 import { kakaoKey, loadKakaoSdk, siteUrl } from '@/lib/kakao'
 import { REVEAL_STEP } from '@/lib/motion'
@@ -29,7 +30,8 @@ export default function Share() {
   const toast = useToast()
   const [busy, setBusy] = useState(false)
   const { share } = wedding
-  const url = siteUrl()
+  const base = siteUrl()
+  const url = themeUrl(base + '/', useContext(ThemeContext))
   const actionsRef = useRef<HTMLDivElement>(null)
   const actionsNear = useInView(actionsRef, { once: true, margin: SDK_PRELOAD_MARGIN })
 
@@ -48,7 +50,7 @@ export default function Share() {
             kakaoFeedPayload({
               title: share.kakaoTitle,
               description: share.kakaoDescription,
-              imageUrl: shareImageUrl(url, OG_IMAGE_PATH),
+              imageUrl: shareImageUrl(base, OG_IMAGE_PATH),
               url,
             }),
           )

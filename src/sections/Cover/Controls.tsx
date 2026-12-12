@@ -41,16 +41,17 @@ export default function Controls({ showPhotos }: { showPhotos: boolean }) {
   const menu = useRef<HTMLDialogElement>(null)
   const days = useDaysUntil(wedding.event.startsAt)
   return (
-    <div className="cover-controls">
-      <a href={wedding.calendar.enabled ? '#calendar' : undefined} className="flex min-h-11 items-center gap-2.5">
-        <img src={mail} width="28" height="20" alt="" className={showPhotos ? 'max-[380px]:hidden' : ''} />
-        <span className="font-display text-[1.375rem] leading-none lining-nums">{formatDday(days, wedding.event.datePlaceholder)}</span>
-      </a>
-      {showPhotos && (
-        <a href="#photos" className="pressable flex min-h-11 items-center text-sm text-accent-deep">
+    <header className="cover-controls">
+      {showPhotos ? (
+        <a href="#photos" className="cover-upload pressable flex min-h-11 items-center text-sm text-accent-deep">
           <span className="flex items-center gap-1.5 rounded-full bg-accent-tint px-3 py-1.5 whitespace-nowrap max-[380px]:px-2">
             <img width="20" src={camera} alt="" />사진 보내기
           </span>
+        </a>
+      ) : (
+        <a href={wedding.calendar.enabled ? '#calendar' : undefined} className="cover-countdown flex min-h-11 items-center gap-2.5">
+          <img src={mail} width="28" height="20" alt="" />
+          <span className="font-display text-[1.375rem] leading-none lining-nums">{formatDday(days, wedding.event.datePlaceholder)}</span>
         </a>
       )}
       <div className="flex items-center gap-1">
@@ -76,6 +77,6 @@ export default function Controls({ showPhotos }: { showPhotos: boolean }) {
           ))}
         </nav>
       </InvitationDialog>
-    </div>
+    </header>
   )
 }

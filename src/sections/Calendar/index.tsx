@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useContext, useState } from 'react'
 import { CalendarPlus } from 'lucide-react'
 import { motion, useReducedMotion } from 'motion/react'
 import heart from '@/art/heart.svg'
@@ -8,6 +8,7 @@ import Reveal from '@/components/Reveal'
 import Section from '@/components/Section'
 import { wedding } from '@/config/wedding'
 import { WEEKDAYS_KO, formatDday, toKstParts } from '@/lib/date'
+import { ThemeContext } from '@/lib/theme'
 import { haptic } from '@/lib/haptic'
 import { REVEAL_STEP } from '@/lib/motion'
 import { useDaysUntil } from '@/lib/useDaysUntil'
@@ -28,6 +29,7 @@ function SaveDate() {
 }
 
 function WeddingDay({ day, cheers, onCheer }: { day: number; cheers: number; onCheer: () => void }) {
+  const classic = useContext(ThemeContext) === 'bride'
   const reduce = useReducedMotion()
   return (
     <button
@@ -36,9 +38,13 @@ function WeddingDay({ day, cheers, onCheer }: { day: number; cheers: number; onC
       aria-label={`${day}일 결혼식 축하하기`}
       onClick={onCheer}
     >
-      <svg viewBox="0 0 40 36" className="absolute w-[40px] fill-current text-accent" aria-hidden="true">
-        <path d="M4 0h11v3h3v3h4V3h3V0h11v4h4v16h-4v4h-4v4h-4v4h-4v4h-8v-4h-4v-4H8v-4H4v-4H0V4h4z" />
-      </svg>
+      {classic ? (
+        <span className="absolute size-9 rounded-full bg-accent" />
+      ) : (
+        <svg viewBox="0 0 40 36" className="absolute w-[40px] fill-current text-accent" aria-hidden="true">
+          <path d="M4 0h11v3h3v3h4V3h3V0h11v4h4v16h-4v4h-4v4h-4v4h-4v4h-8v-4h-4v-4H8v-4H4v-4H0V4h4z" />
+        </svg>
+      )}
       <span className="relative pb-0.5 font-semibold text-white">{day}</span>
       {cheers > 0 && [-1, 0, 1].map((direction) => (
         <motion.img
@@ -64,6 +70,7 @@ export default function Calendar() {
   const weeks = calendarWeeks(target.year, target.month)
   const days = useDaysUntil(startsAt)
   const [cheers, setCheers] = useState(0)
+  const classic = useContext(ThemeContext) === 'bride'
   const reduce = useReducedMotion()
   const jump = cheers && !reduce ? { y: [0, -15, 0, -5, 0] } : undefined
 
@@ -109,15 +116,19 @@ export default function Calendar() {
       </Reveal>
       <Reveal delay={REVEAL_STEP} className="mx-auto mt-5 max-w-[340px] border-t border-line pt-6 text-center">
         <div className="flex items-end justify-center gap-5" key={cheers}>
-          <motion.div animate={jump} transition={{ duration: 0.55 }}>
-            <Mascot animal="seal" className="w-14" />
-          </motion.div>
+          {!classic && (
+            <motion.div animate={jump} transition={{ duration: 0.55 }}>
+              <Mascot animal="seal" className="w-14" />
+            </motion.div>
+          )}
           <p className="font-display text-[2.5rem] leading-none tabular-nums lining-nums">
             {formatDday(days, datePlaceholder)}
           </p>
-          <motion.div animate={jump} transition={{ delay: 0.12, duration: 0.55 }}>
-            <Mascot animal="squirrel" className="w-12" />
-          </motion.div>
+          {!classic && (
+            <motion.div animate={jump} transition={{ delay: 0.12, duration: 0.55 }}>
+              <Mascot animal="squirrel" className="w-12" />
+            </motion.div>
+          )}
         </div>
         <p className="mt-4 text-[0.9375rem] leading-[1.8]">
           {ddaySentence({ groom: couple.groom.name, bride: couple.bride.name, days, placeholder: datePlaceholder })}
