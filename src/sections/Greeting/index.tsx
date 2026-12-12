@@ -1,4 +1,5 @@
-import { Fragment } from 'react'
+import { ThemeContext } from '@/lib/theme'
+import { Fragment, useContext } from 'react'
 import Reveal from '@/components/Reveal'
 import Section from '@/components/Section'
 import { wedding } from '@/config/wedding'
@@ -7,7 +8,8 @@ import { splitParagraphs } from './paragraphs'
 
 export default function Greeting() {
   const { greeting, couple } = wedding
-  const paragraphs = splitParagraphs(greeting.body.join('\n'))
+  const lines = useContext(ThemeContext) === 'groom' ? greeting.groomBody ?? greeting.body : greeting.body
+  const paragraphs = splitParagraphs(lines.join('\n'))
   const quote = greeting.quote
   const photo = greeting.photo
 

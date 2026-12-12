@@ -55,6 +55,22 @@ describe('config/wedding.json', () => {
 })
 
 describe('validateWedding', () => {
+  it('allows optional wording for the pixel design and keeps the shared copy', () => {
+    const cfg = clone()
+    cfg.greeting.groomBody = ['저희 둘, 결혼해요!']
+    cfg.footer.groomMessage = '고맙습니다!'
+    const content = validateWedding(cfg)
+    expect(content.greeting.body).toEqual(raw.greeting.body)
+    expect(content.greeting.groomBody).toEqual(cfg.greeting.groomBody)
+    expect(content.footer.groomMessage).toBe(cfg.footer.groomMessage)
+    delete cfg.greeting.groomBody
+    delete cfg.footer.groomMessage
+    expect(validateWedding(cfg).greeting.groomBody).toBeUndefined()
+    expect(validateWedding(cfg).footer.groomMessage).toBeUndefined()
+    expectError(c => { c.greeting.groomBody = 1 }, 'greeting.groomBody')
+    expectError(c => { c.footer.groomMessage = [] }, 'footer.groomMessage')
+  })
+
   it('names a missing field', () => {
     expectError((c) => delete c.couple.groom, 'couple.groom')
     expectError((c) => delete (c.event as Record<string, unknown>).startsAt, 'event.startsAt')

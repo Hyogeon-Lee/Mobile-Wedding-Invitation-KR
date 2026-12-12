@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 52" preserveAspectRatio="none" shape-rendering="crispEdges">
+  <!-- Two side flaps -->
+  <path fill="#67404a" d="M0 0h2v1h2v1h2v1h2v1h2v1h2v1h2v1h2v1h2v1h2v1h2v1h2v1h2v1h2v1h2v1h2v1h2v1h2v1h2v1h2v1h2v1h2v1h2v1h4v-1h2v-1h2v-1h2v-1h2v-1h2v-1h2v-1h2v-1h2v-1h2v-1h2v-1h2v-1h2v-1h2v-1h2v-1h2v-1h2v-1h2v-1h2v-1h2v-1h2v-1h2v-1h2v50h-2v2H2v-2H0z"/>
+  <path fill="#ffd9d9" d="M1 1l47 24L95 1v48H1z"/>
+  <path fill="#fff9ef" d="M1 1l47 24L95 1v2L48 27 1 3z"/>
+  <path fill="#efacb4" d="M1 43l47-22 47 22v6H1z"/>
+  <!-- Front pocket -->
+  <path fill="#99616a" d="M1 46l47-23 47 23v4H1z"/>
+  <path fill="#fff4e9" d="M1 47l47-23 47 23v2h-2v2H3v-2H1z"/>
+  <path fill="#fff" d="M1 47l47-23 47 23v2L48 26 1 49z"/>
+  <path fill="#ffc3c5" d="M3 49h90v2H3z"/>
+  <path fill="#ffdcda" d="M5 47h86v2H5z"/>
+</svg>

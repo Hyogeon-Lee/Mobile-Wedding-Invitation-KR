@@ -187,7 +187,7 @@ export function validateWedding(input: unknown): WeddingContent {
   if (c.placeholder !== undefined) coords.placeholder = boolean(c, 'placeholder', 'event.coords')
 
   const cover = object(root.cover, 'cover', ['enabled', 'eyebrow', 'title', 'image', 'alt', 'prints'])
-  const greeting = object(root.greeting, 'greeting', ['enabled', 'eyebrow', 'title', 'body', 'quote', 'photo'])
+  const greeting = object(root.greeting, 'greeting', ['enabled', 'eyebrow', 'title', 'body', 'groomBody', 'quote', 'photo'])
   const family = object(root.family, 'family', ['enabled', 'eyebrow', 'title', 'groomPhoto', 'bridePhoto'])
   const calendar = object(root.calendar, 'calendar', ['enabled', 'eyebrow'])
   const gallery = object(root.gallery, 'gallery', ['enabled', 'eyebrow', 'title', 'alt', 'captions'])
@@ -204,7 +204,7 @@ export function validateWedding(input: unknown): WeddingContent {
     'kakaoDescription',
     'buttonLabel',
   ])
-  const footer = object(root.footer, 'footer', ['enabled', 'credit', 'message', 'photo'])
+  const footer = object(root.footer, 'footer', ['enabled', 'credit', 'message', 'groomMessage', 'photo'])
   let footerPhoto: WeddingContent['footer']['photo']
   if (footer.photo !== undefined) {
     const photo = object(footer.photo, 'footer.photo', ['image', 'alt'])
@@ -305,7 +305,13 @@ export function validateWedding(input: unknown): WeddingContent {
       image: imageName(cover, 'image', 'cover'),
       alt: string(cover, 'alt', 'cover', { nonEmpty: true }),
     },
-    greeting: { ...heading(greeting, 'greeting'), body: lines(greeting, 'body', 'greeting'), ...(quote ? { quote } : {}), ...(greetingPhoto ? { photo: greetingPhoto } : {}) },
+    greeting: {
+      ...heading(greeting, 'greeting'),
+      body: lines(greeting, 'body', 'greeting'),
+      ...(greeting.groomBody !== undefined ? { groomBody: lines(greeting, 'groomBody', 'greeting') } : {}),
+      ...(quote ? { quote } : {}),
+      ...(greetingPhoto ? { photo: greetingPhoto } : {}),
+    },
     family: {
       ...heading(family, 'family'),
       groomPhoto: optionalString(family, 'groomPhoto', 'family'),
@@ -331,6 +337,7 @@ export function validateWedding(input: unknown): WeddingContent {
     footer: {
       enabled: boolean(footer, 'enabled', 'footer'),
       credit: string(footer, 'credit', 'footer'),
+      groomMessage: optionalString(footer, 'groomMessage', 'footer'),
       message: optionalString(footer, 'message', 'footer'),
       ...(footerPhoto ? { photo: footerPhoto } : {}),
     },

@@ -4,7 +4,7 @@ type Variant = 'primary' | 'outline' | 'ghost'
 type Size = 'sm' | 'md'
 
 const base =
-  'pressable inline-flex items-center justify-center gap-2 rounded-xl font-normal select-none ' +
+  'invitation-button pressable inline-flex items-center justify-center gap-2 rounded-xl font-normal select-none ' +
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-50'
 const variants: Record<Variant, string> = {
   // Under prefers-contrast: more every other control gets a visible edge, so the pale fill gets one too

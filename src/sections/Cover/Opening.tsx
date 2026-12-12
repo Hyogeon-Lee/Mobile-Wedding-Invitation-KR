@@ -6,21 +6,11 @@ import { wedding } from '@/config/wedding'
 import { ThemeContext } from '@/lib/theme'
 import { haptic } from '@/lib/haptic'
 import heart from '@/art/heart.svg'
-import wax from '@/art/wax.webp'
-import Postmark from './Postmark'
+import rings from '@/art/rings.svg?no-inline'
 import './letter.css'
 
 const ClassicIntro = lazy(() => import('./ClassicIntro'))
 const prints = [wedding.cover.image, ...wedding.cover.prints]
-
-function TapHint() {
-  return (
-    <svg className="tap-hint" viewBox="0 0 100 54" fill="none" aria-hidden="true">
-      <path d="M54 33Q32 54 4 32m0 0 6 12M4 32l15-1" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
-      <text x="42" y="34" fill="currentColor" fontFamily="var(--font-script)" fontSize="29" transform="rotate(-10 42 20)">Tap!</text>
-    </svg>
-  )
-}
 
 export default function Opening() {
   const classic = useContext(ThemeContext) === 'bride'
@@ -104,12 +94,11 @@ export default function Opening() {
             </div>
           </div>
         </div>
-        <div className="wings"><div className="paper" /></div>
-        <div className="pocket"><div className="paper" /></div>
-        <img className="wax" src={wax} alt="" />
-        {!changing && prints.length > 1 && <TapHint />}
+        <div className="pocket" />
+        <img className="wax" src={heart} alt="" />
+        {!changing && prints.length > 1 && <span className="tap-hint" aria-hidden="true" />}
       </div>
-      <Postmark />
+      <img className="postmark" src={rings} alt="" />
       {(!show || prints.length > 1) && (
         <button
           type="button"
@@ -133,8 +122,8 @@ export default function Opening() {
       <div className="friends" inert={!show}>
         <img src={heart} className="love-left" alt="" />
         <img src={heart} className="love-right" alt="" />
-        <Mascot animal="seal" className="friend-left" />
-        <Mascot animal="squirrel" className="friend-right" />
+        <Mascot weddingLook animal="seal" className="friend-left" />
+        <Mascot weddingLook animal="squirrel" className="friend-right" />
       </div>
     </div>
   )

@@ -1,4 +1,8 @@
-import type { ReactElement } from 'react'
+import { useContext, type ReactElement } from 'react'
+import { ThemeContext } from '@/lib/theme'
+import gift from '@/art/gift.svg?no-inline'
+import mail from '@/art/mail.svg'
+import reply from '@/art/reply.svg?no-inline'
 
 export type LineArtName = 'rings' | 'envelope' | 'card' | 'couple' | 'plane'
 
@@ -105,8 +109,13 @@ const ART: Record<LineArtName, () => ReactElement> = {
   plane: Plane,
 }
 
+const pixelArt: Partial<Record<LineArtName, string>> = { envelope: gift, card: reply, plane: mail }
+
 /** Static ornament drawn in the current text colour; decorative, so hidden from assistive tech */
 export default function LineArt({ name }: { name: LineArtName }) {
+  const icon = pixelArt[name]
+  const theme = useContext(ThemeContext)
+  if (theme === 'groom' && icon) return <img src={icon} alt="" width="48" />
   const Art = ART[name]
   return <Art />
 }

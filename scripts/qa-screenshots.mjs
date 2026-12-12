@@ -58,7 +58,13 @@ for (const t of targets) {
       await checkPhotoFade(page, '.print-face img', next)
       await page.locator('#cover').screenshot({ path: `${out}/${t.name}-next-photo.png` })
     }
-    await page.locator('#cover .friend-left').click()
+    for (const name of ['물개 정장 입히기', '다람쥐 드레스 입히기']) {
+      const friend = page.locator('#cover').getByRole('button', { name })
+      for (const pressed of ['true', 'false']) {
+        if (await friend.getAttribute('aria-pressed') !== pressed) errors.push(name + ' 상태 오류')
+        await friend.click()
+      }
+    }
     await page.locator('#cover .mascot-heart').first().waitFor()
     await page.locator('#cover .mascot-heart').first().waitFor({ state: 'detached' })
   }

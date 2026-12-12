@@ -1,7 +1,10 @@
 import { useLenis } from 'lenis/react'
 import { ALargeSmall, ArrowUp } from 'lucide-react'
 import { useReducedMotion } from 'motion/react'
-import { useEffect, useState } from 'react'
+import { ThemeContext } from '@/lib/theme'
+import Mascot from '@/components/Mascot'
+import heart from '@/art/heart.svg'
+import { useContext, useEffect, useState } from 'react'
 import Button from '@/components/Button'
 import Reveal from '@/components/Reveal'
 import { wedding } from '@/config/wedding'
@@ -10,7 +13,9 @@ import { applyTextLg, readTextLg, scrollTopBehavior, writeTextLg } from './textS
 
 /** Not wrapped in <Section>: the footer has no heading and a tighter rhythm */
 export default function Footer() {
-  const { credit, message, photo } = wedding.footer
+  const { credit, photo } = wedding.footer
+  const pixel = useContext(ThemeContext) === 'groom'
+  const message = pixel ? wedding.footer.groomMessage ?? wedding.footer.message : wedding.footer.message
   const reduce = useReducedMotion() === true
   const lenis = useLenis()
   const [textLg, setTextLg] = useState(() => readTextLg())
@@ -41,6 +46,13 @@ export default function Footer() {
       <Reveal className="relative z-10">
         {photo && (
           <img src={photo.src} width={photo.width} height={photo.height} alt={photo.alt} loading="lazy" decoding="async" className="-mx-6 mb-8 block h-auto w-[calc(100%+3rem)] max-w-none" />
+        )}
+        {pixel && (
+          <div className="mb-6 flex items-end justify-center gap-3">
+            <Mascot weddingLook animal="seal" className="w-20" />
+            <img src={heart} alt="" width="22" className="mb-11" />
+            <Mascot weddingLook animal="squirrel" className="w-18" />
+          </div>
         )}
         {message && <p className="font-serif text-[1.0625rem] leading-[2] whitespace-pre-line text-ink">{message}</p>}
         <p className="mt-5 font-serif font-normal! text-[0.9375rem] text-ink-muted">{credit}</p>

@@ -66,6 +66,7 @@ export interface WeddingContent {
   greeting: SectionHeading & {
     /** One entry per line; "" starts a new paragraph. */
     body: string[]
+    groomBody?: string[]
     quote?: { text: string; source?: string }
     /** Full-width photo behind the greeting; the text sits over its empty upper part */
     photo?: { image: string; alt: string }
@@ -97,7 +98,7 @@ export interface WeddingContent {
     kakaoDescription?: string
     buttonLabel: string
   }
-  footer: { enabled: boolean; credit: string; message?: string; photo?: { image: string; alt: string } }
+  footer: { enabled: boolean; credit: string; message?: string; groomMessage?: string; photo?: { image: string; alt: string } }
   /** Full-width photos between sections, in order; `lines` sit over the photo's empty upper part */
   interludes?: { image: string; alt: string; lines?: string[] }[]
 }
