@@ -25,13 +25,14 @@
   },
   "cover": {
     "enabled": true,
-    "eyebrow": "WEDDING INVITATION",
+    "title": "Wedding Invitation",
     "image": "gallery/22.webp",
+    "prints": ["25.webp", "21.webp", "31.webp"],
     "alt": "도시가 내려다보이는 옥상에서 서로를 바라보는 이효건과 박민경"
   },
   "greeting": {
     "enabled": true,
-    "eyebrow": "INVITATION",
+    "eyebrow": "Invitation",
     "title": "초대합니다",
     "body": [
       "오랜 시간 곁을 지켜온 두 사람이",
@@ -44,16 +45,18 @@
   },
   "family": {
     "enabled": true,
-    "eyebrow": "FAMILY",
-    "title": "양가 혼주"
+    "eyebrow": "Family",
+    "title": "양가 혼주",
+    "groomPhoto": "30.webp",
+    "bridePhoto": "24.webp"
   },
   "calendar": {
     "enabled": true,
-    "eyebrow": "SAVE THE DATE"
+    "eyebrow": "Save the Date"
   },
   "gallery": {
     "enabled": true,
-    "eyebrow": "GALLERY",
+    "eyebrow": "Gallery",
     "title": "함께한 시간",
     "alt": "신랑 신부 사진",
     "captions": {
@@ -66,12 +69,33 @@
       "07.webp": "밝은 창가에 나란히 앉은 두 사람",
       "08.webp": "노을 진 도시를 배경으로 함께 선 두 사람",
       "09.webp": "노을 앞에서 다정하게 입맞춤하는 두 사람",
-      "10.webp": "나란히 놓인 두 개의 작은 인형"
+      "10.webp": "나란히 놓인 두 개의 작은 인형",
+      "11.webp": "돌담 앞에서 꽃다발을 들고 마주 선 두 사람",
+      "12.webp": "창가 의자에 앉은 신부와 곁에 선 신랑",
+      "13.webp": "밝은 창가에 선 신랑과 꽃다발을 든 신부",
+      "14.webp": "햇살을 등지고 손으로 브이를 그리는 두 사람",
+      "15.webp": "레이스 베일을 쓴 신부",
+      "16.webp": "소파에 기대어 카메라를 바라보는 신부",
+      "17.webp": "흰 부케를 사이에 두고 이마를 맞댄 두 사람",
+      "18.webp": "창가에서 나란히 정면을 바라보는 두 사람",
+      "19.webp": "붉은 꽃 사이에서 손을 잡고 선 두 사람",
+      "20.webp": "꽃 장식 옆에서 서로를 바라보는 두 사람",
+      "21.webp": "손을 잡고 카메라를 향해 몸을 기울인 두 사람",
+      "22.webp": "옥상에서 가까이 마주 보는 두 사람",
+      "23.webp": "창가에서 신랑의 어깨에 손을 얹은 신부",
+      "24.webp": "꽃다발 뒤에서 카메라를 바라보는 신부",
+      "25.webp": "노란 꽃다발을 든 신부와 활짝 웃는 신랑",
+      "26.webp": "돌담길에서 꽃을 든 신부",
+      "27.webp": "손을 잡고 길을 달리며 웃는 두 사람",
+      "28.webp": "돌담길을 나란히 걷는 두 사람",
+      "29.webp": "노을을 배경으로 카메라를 바라보는 두 사람",
+      "30.webp": "붉은 꽃을 든 검정 정장 차림의 신랑",
+      "31.webp": "웨딩드레스와 흰 정장을 입고 장난스럽게 웃는 두 사람"
     }
   },
   "location": {
     "enabled": true,
-    "eyebrow": "LOCATION",
+    "eyebrow": "Location",
     "title": "오시는 길",
     "images": [
       { "image": "venue/exterior.webp", "alt": "노블발렌티 삼성 건물 전경" },
@@ -129,7 +153,7 @@
     "photo": { "image": "gallery/06.webp", "alt": "돌담길을 함께 걸으며 웃는 이효건과 박민경" }
   },
   "interludes": [
-    { "image": "gallery/08.webp", "alt": "노을 진 도시 위 옥상에 함께 선 이효건과 박민경" },
-    { "image": "gallery/04.webp", "alt": "노을이 비치는 창가 테이블에서 마주 보는 이효건과 박민경" }
+    { "image": "gallery/27.webp", "alt": "손을 잡고 길을 달리며 웃는 이효건과 박민경" },
+    { "image": "gallery/17.webp", "alt": "흰 부케를 사이에 두고 이마를 맞댄 이효건과 박민경" }
   ]
 }

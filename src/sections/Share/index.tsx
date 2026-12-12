@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useInView } from 'motion/react'
+import Button from '@/components/Button'
 import CopyButton from '@/components/CopyButton'
 import Reveal from '@/components/Reveal'
 import LineArt from '@/components/LineArt'
@@ -14,7 +15,7 @@ import { fallbackCopyMessage, isShareAbort, kakaoFeedPayload, shareImageUrl } fr
 /** Fetch the Kakao SDK this far before the buttons scroll in, so a tap calls sendDefault without a network wait */
 const SDK_PRELOAD_MARGIN = '400px 0px'
 /** Preview image under public/, regenerated with `npm run og` */
-const OG_IMAGE_PATH = 'og-image.png'
+const OG_IMAGE_PATH = 'og-image.png?v=5'
 
 function KakaoBubble() {
   return (
@@ -73,23 +74,19 @@ export default function Share() {
   }
 
   return (
-    <Section id="share" ornament={<LineArt name="plane" />} eyebrow={share.eyebrow} title={share.title} top="md" bottom="md" className="bg-sky">
+    <Section id="share" ornament={<LineArt name="plane" />} eyebrow={share.eyebrow} title={share.title} top="md" bottom="md">
       <Reveal>
         <p className="text-center text-[0.9375rem] leading-[1.8] text-ink-muted">{share.intro}</p>
       </Reveal>
 
       <Reveal delay={REVEAL_STEP} className="mt-10">
         <div ref={actionsRef} className="flex flex-col gap-3">
-          <button
-            type="button"
-            onClick={shareViaKakao}
-            disabled={busy}
-            aria-busy={busy}
-            className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#FEE500] px-6 text-[0.9375rem] font-medium text-[#191919] pressable [--press-scale:0.98] select-none hover:bg-[#F6DD00] active:bg-[#EDD500] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-50"
-          >
-            <KakaoBubble />
+          <Button onClick={shareViaKakao} disabled={busy} aria-busy={busy} className="w-full">
+            <span className="grid size-6 place-items-center rounded-lg bg-[#FEE500] text-[#191919]">
+              <KakaoBubble />
+            </span>
             {share.buttonLabel}
-          </button>
+          </Button>
           <CopyButton
             text={url}
             label="링크 복사하기"

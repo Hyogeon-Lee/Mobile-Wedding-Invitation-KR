@@ -1,0 +1,61 @@
+.mascot {
+  position: relative;
+  min-width: 44px;
+  min-height: 44px;
+  isolation: isolate;
+  vertical-align: bottom;
+}
+.mascot::before {
+  content: '';
+  position: absolute;
+  inset: 94% 4% -1%;
+  background: #53381040;
+  border-radius: 50%;
+  filter: blur(3px);
+}
+.mascot span {
+  display: block;
+  position: relative;
+  transform-origin: center bottom;
+  transition: transform 240ms var(--ease-out);
+}
+.mascot img {
+  width: 100%;
+  pointer-events: none;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .mascot:hover span { transform: translateY(-5%) rotate(-5deg); }
+}
+.mascot-jump {
+  animation: hop .56s ease-out;
+}
+.mascot img.mascot-heart {
+  position: absolute;
+  left: 40%;
+  top: -20%;
+  width: 20%;
+  animation: love .9s ease-out both;
+}
+.mascot-heart:nth-child(2) { --fly: -185%; rotate: -12deg; }
+.mascot img.mascot-heart:nth-child(3) { animation-delay: .12s; }
+.mascot-heart:nth-child(4) { --fly: 185%; rotate: 12deg; }
+@keyframes hop {
+  15% { transform: scale(1.08,.9); }
+  40% { transform: translateY(-30%) rotate(9deg); }
+  75% { transform: scale(1.07,.93); }
+}
+@keyframes love {
+  0% { opacity: 0; transform: translateY(110%) scale(.4); }
+  32% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--fly, 0%),-350%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mascot img.mascot-heart {
+    animation: thank-you .7s ease-out both;
+    animation-duration: .7s !important;
+  }
+  .mascot-heart:nth-child(2) { left: 14%; }
+  .mascot-heart:nth-child(4) { left: 66%; }
+}
+@keyframes thank-you { to { opacity: 0; } }

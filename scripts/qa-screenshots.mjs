@@ -33,6 +33,23 @@ for (const t of targets) {
     ;(isExternal(text) ? warnings : errors).push(`[${t.name}] console.error: ${text}`)
   })
   await page.goto(BASE_URL, { waitUntil: 'networkidle' })
+  if (t.states && await page.locator('#cover').count()) {
+    await page.locator('.letter-scene.is-open').waitFor()
+    await page.waitForTimeout(1700)
+    await page.locator('#cover').screenshot({ path: `${out}/${t.name}-opened.png` })
+    const next = page.getByRole('button', { name: '봉투에서 다음 사진 꺼내기' })
+    if (await next.count()) {
+      const photo = page.locator('.print-face img')
+      const first = await photo.getAttribute('src')
+      await next.click()
+      await page.waitForTimeout(900)
+      if (first === await photo.getAttribute('src')) errors.push('Cover photo did not change')
+      await page.locator('#cover').screenshot({ path: `${out}/${t.name}-next-photo.png` })
+    }
+    await page.locator('#cover .friend-left').click()
+    await page.locator('#cover .mascot-heart').first().waitFor()
+    await page.locator('#cover .mascot-heart').first().waitFor({ state: 'detached' })
+  }
   const h = await page.evaluate(() => document.body.scrollHeight)
   for (let y = 0; y < h; y += 400) {
     await page.evaluate((yy) => window.scrollTo(0, yy), y)
@@ -54,6 +71,20 @@ for (const t of targets) {
     }
   }
   if (t.states) {
+    const portraits = page.locator('#family .portrait')
+    for (const portrait of await portraits.all()) await portrait.click()
+    if (await portraits.count()) {
+      await page.waitForTimeout(650)
+      await page.locator('#family').screenshot({ path: `${out}/${t.name}-portraits.png` })
+    }
+    for (const [id, name] of [['rsvp', '참석 여부 알리기'], ['guestbook', '축하 글 쓰기']]) {
+      const section = page.locator('#' + id)
+      if (!await section.count()) continue
+      await section.getByRole('button', { name }).click()
+      await page.waitForTimeout(500)
+      await section.screenshot({ path: `${out}/${t.name}-${id}-open.png` })
+      await section.getByRole('button', { name: '입력창 접기' }).click()
+    }
     const contact = page.getByRole('button', { name: /연락하기/ }).first()
     if (await contact.count()) {
       await contact.scrollIntoViewIfNeeded(); await contact.click(); await page.waitForTimeout(700)
@@ -64,6 +95,17 @@ for (const t of targets) {
     if (await acc.count()) {
       await acc.scrollIntoViewIfNeeded(); await acc.click(); await page.waitForTimeout(700)
       await page.locator('#account').screenshot({ path: `${out}/${t.name}-state-account-open.png` })
+    }
+    const booth = page.getByRole('button', { name: '랜덤 네 컷' })
+    if (await booth.count()) {
+      await booth.click()
+      const print = page.getByRole('dialog', { name: '랜덤 네 컷' })
+      await print.getByRole('button', { name: '다시 뽑기' }).click()
+      const count = await print.locator('figure div img').evaluateAll((imgs) => new Set(imgs.map((img) => img.src)).size)
+      if (count !== 4) errors.push('Expected four distinct photos')
+      await page.waitForTimeout(800)
+      await page.screenshot({ path: `${out}/${t.name}-photo-booth.png` })
+      await page.keyboard.press('Escape')
     }
     const tile = page.locator('#gallery button, #gallery a').first()
     if (await tile.count()) {

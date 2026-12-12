@@ -1,17 +1,20 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useLenis } from 'lenis/react'
+import { ChevronUp, LayoutGrid } from 'lucide-react'
 import type PhotoSwipe from 'photoswipe'
 import { RowsPhotoAlbum, type Photo } from 'react-photo-album'
 import 'react-photo-album/rows.css'
+import PhotoBooth from './PhotoBooth'
+import PhotoStack from './PhotoStack'
 import Button from '@/components/Button'
 import Reveal from '@/components/Reveal'
 import Section from '@/components/Section'
 import { useToast } from '@/components/toast-context'
 import type { GalleryImage } from '@/config/types'
 import { wedding } from '@/config/wedding'
-import { EASE_OUT, SCROLL_OPTIONS } from '@/lib/motion'
-import { hasMore, splitTiles, toSlides, toggleLabel } from './layout'
+import { EASE_OUT } from '@/lib/motion'
+import { toSlides } from './layout'
 import { openLightbox } from './lightbox'
 
 const FRAME =
@@ -26,70 +29,32 @@ const toPhotos = (images: readonly GalleryImage[]): Photo[] =>
 
 interface AlbumProps {
   images: readonly GalleryImage[]
-  /** Index of the first photo in the full gallery */
-  offset: number
   pending: number | null
   onOpen: (index: number) => void
   tileRef: (index: number, el: HTMLButtonElement | null) => void
 }
 
-function Album({ images, offset, pending, onOpen, tileRef }: AlbumProps) {
+function Album({ images, pending, onOpen, tileRef }: AlbumProps) {
   const photos = useMemo(() => toPhotos(images), [images])
   return (
     <RowsPhotoAlbum
       photos={photos}
-      spacing={2}
+      spacing={4}
+      componentsProps={{ image: { loading: 'lazy', decoding: 'async' } }}
       targetRowHeight={rowHeight}
       rowConstraints={{ maxPhotos: 4 }}
-      onClick={({ index }) => onOpen(offset + index)}
+      onClick={({ index }) => onOpen(index)}
       render={{
         button: (props, { index }) => (
           <button
             {...props}
-            ref={(el) => tileRef(offset + index, el)}
-            aria-busy={pending === offset + index || undefined}
-            className={`${props.className} ${FRAME} ${pending === offset + index ? 'opacity-70' : ''}`}
+            ref={(el) => tileRef(index, el)}
+            aria-busy={pending === index || undefined}
+            className={`${props.className} ${FRAME} ${pending === index ? 'opacity-70' : ''}`}
           />
         ),
       }}
     />
-  )
-}
-
-// Horizontal strip for the photos behind "more": one row at a fixed height, each photo at its own ratio, snapping per photo.
-// Native scrolling (Lenis is told to leave the wheel alone) keeps it smooth on touch and trackpad.
-function Strip({ images, offset, pending, onOpen, tileRef }: AlbumProps) {
-  return (
-    <div
-      data-lenis-prevent-wheel
-      className="flex snap-x snap-mandatory gap-0.5 overflow-x-auto overscroll-x-contain scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-    >
-      {images.map((image, i) => {
-        const index = offset + i
-        return (
-          <button
-            key={image.src}
-            type="button"
-            ref={(el) => tileRef(index, el)}
-            onClick={() => onOpen(index)}
-            aria-label={`${image.alt} 크게 보기`}
-            aria-busy={pending === index || undefined}
-            className={`${FRAME} h-55 shrink-0 snap-start ${pending === index ? 'opacity-70' : ''}`}
-          >
-            <img
-              src={image.src}
-              width={image.width}
-              height={image.height}
-              alt={image.alt}
-              loading="lazy"
-              decoding="async"
-              style={{ aspectRatio: `${image.width} / ${image.height}` }}
-              className="block h-full w-auto"
-            />
-          </button>
-        )
-      })}
-    </div>
   )
 }
 
@@ -98,7 +63,8 @@ export default function Gallery() {
   const reduce = useReducedMotion()
   const toast = useToast()
   const lenis = useLenis()
-  const tailId = useId()
+  const gridId = useId()
+  const [active, setActive] = useState(0)
 
   const [expanded, setExpanded] = useState(false)
   const [pending, setPending] = useState<number | null>(null)
@@ -107,7 +73,6 @@ export default function Gallery() {
   const mountedRef = useRef(true)
   const tilesRef = useRef<(HTMLButtonElement | null)[]>([])
 
-  const { head, tail } = splitTiles(images)
   const slides = useMemo(() => toSlides(images), [images])
 
   const setTileRef = useCallback((index: number, el: HTMLButtonElement | null) => {
@@ -115,16 +80,17 @@ export default function Gallery() {
   }, [])
 
   const open = useCallback(
-    async (index: number) => {
+    async (index: number, fromGrid = false) => {
       if (openingRef.current || pswpRef.current) return
       openingRef.current = true
       setPending(index)
       try {
         const pswp = await openLightbox({
-          // `element` lets PhotoSwipe zoom out of the tapped tile, and hidden tiles fall back to a fade
-          dataSource: slides.map((s, i) => ({ ...s, element: tilesRef.current[i] ?? undefined })),
+          // The deck uses cropped prints. Only original-ratio grid thumbnails support a zoom transition.
+          dataSource: slides.map((s, i) => ({ ...s, element: fromGrid ? tilesRef.current[i] ?? undefined : undefined })),
           index,
           onDestroy: () => {
+            if (mountedRef.current && pswpRef.current) setActive(pswpRef.current.currIndex)
             pswpRef.current = null
             lenis?.start()
           },
@@ -157,65 +123,48 @@ export default function Gallery() {
 
   if (images.length === 0) return null
 
-  // Collapsing from below would strand the reader in a later section
-  const toggle = () => {
-    if (expanded) {
-      const el = document.getElementById('gallery')
-      if (el && el.getBoundingClientRect().top < 0) {
-        if (lenis) lenis.scrollTo(el, SCROLL_OPTIONS)
-        else el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
-      }
-    }
-    setExpanded((v) => !v)
-  }
-
   return (
-    <Section
-      id="gallery"
-      eyebrow={eyebrow}
-      title={title}
-      top="lg"
-      bottom="sm"
-    >
-      <div>
-        <div className="-mx-6">
-          <Reveal>
-            <Album images={head} offset={0} pending={pending} onOpen={open} tileRef={setTileRef} />
-          </Reveal>
+    <Section id="gallery" eyebrow={eyebrow} title={title} top="sm" bottom="sm">
+      <Reveal>
+        <PhotoStack
+          images={images}
+          active={active}
+          busy={pending !== null}
+          onChange={setActive}
+          onOpen={() => open(active)}
+        />
+      </Reveal>
 
-          <AnimatePresence initial={false}>
-            {expanded && tail.length > 0 && (
-              <motion.div
-                id={tailId}
-                key="tail"
-                className="mt-0.5"
-                // Opacity/transform only, since animating height would relayout every section below on each frame
-                initial={reduce ? false : { opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={reduce ? undefined : { opacity: 0 }}
-                transition={{ duration: reduce ? 0 : 0.35, ease: EASE_OUT }}
-              >
-                <Strip images={tail} offset={head.length} pending={pending} onOpen={open} tileRef={setTileRef} />
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
-
-        {hasMore(images.length) && (
-          <div className="mt-8 text-center">
-            <Button
-              variant="outline"
-              onClick={toggle}
-              aria-expanded={expanded}
-              aria-controls={expanded ? tailId : undefined}
-            >
-              {toggleLabel(images.length, expanded)}
-            </Button>
-          </div>
+      <div className="mt-5 flex flex-wrap justify-center gap-2">
+        <PhotoBooth />
+        {images.length > 1 && (
+          <Button
+            variant="outline"
+            className="px-4"
+            onClick={() => setExpanded((v) => !v)}
+            aria-expanded={expanded}
+            aria-controls={expanded ? gridId : undefined}
+          >
+            {expanded ? <ChevronUp size={17} aria-hidden="true" /> : <LayoutGrid size={17} aria-hidden="true" />}
+            {expanded ? '접기' : '모아 보기'}
+          </Button>
         )}
-
-        <p className="mt-6 text-center text-[0.9375rem] leading-[1.8] text-ink-muted">사진을 누르면 크게 볼 수 있습니다</p>
       </div>
+
+      <AnimatePresence initial={false}>
+        {expanded && (
+          <motion.div
+            id={gridId}
+            className="mt-7"
+            initial={reduce ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: reduce ? 0 : 0.35, ease: EASE_OUT }}
+          >
+            <Album images={images} pending={pending} onOpen={(index) => open(index, true)} tileRef={setTileRef} />
+          </motion.div>
+        )}
+      </AnimatePresence>
     </Section>
   )
 }

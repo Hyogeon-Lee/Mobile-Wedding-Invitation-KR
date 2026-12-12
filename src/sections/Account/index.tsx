@@ -46,7 +46,7 @@ function AccountRow({ account }: { account: Account }) {
                       })
                     }
               }
-              className={`pressable inline-flex h-11 items-center gap-1 rounded-full px-3 text-[0.8125rem] text-ink-muted select-none hover:text-accent active:bg-mint/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${link.external ? '' : '[-webkit-touch-callout:none]'}`}
+              className={`pressable inline-flex h-11 items-center gap-1 rounded-full px-3 text-[0.8125rem] text-ink-muted select-none hover:text-accent active:bg-surface/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${link.external ? '' : '[-webkit-touch-callout:none]'}`}
             >
               {link.label}
               <ExternalLink size={12} aria-hidden="true" />
@@ -67,7 +67,6 @@ export default function Account() {
       title={wedding.account.title}
       top="md"
       bottom="md"
-      className="bg-sand"
       badge={
         isSampleData ? (
           <span className="rounded-full border border-line bg-bg-elevated px-3 py-0.5 text-[0.75rem] tracking-[0.02em] text-accent">

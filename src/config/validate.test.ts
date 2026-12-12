@@ -145,11 +145,26 @@ describe('resolveWedding', () => {
   /** The committed JSON pinned to these fake images, so the owner's own file names and alt text do not matter here. */
   const fixture = () => {
     const cfg = clone()
-    return validateWedding({ ...cfg, cover: { ...cfg.cover, image: 'cover.jpg' }, gallery: { ...cfg.gallery, alt: '사진', captions: {} }, greeting: { ...cfg.greeting, photo: undefined }, location: { ...cfg.location, images: [], route: undefined }, footer: { ...cfg.footer, photo: undefined }, interludes: [] })
+    return validateWedding({ ...cfg, cover: { ...cfg.cover, image: 'cover.jpg', prints: [] }, family: { ...cfg.family, groomPhoto: undefined, bridePhoto: undefined }, gallery: { ...cfg.gallery, alt: '사진', captions: {} }, greeting: { ...cfg.greeting, photo: undefined }, location: { ...cfg.location, images: [], route: undefined }, footer: { ...cfg.footer, photo: undefined }, interludes: [] })
   }
 
   it('orders gallery files naturally and ignores sub-folders', () => {
     expect(galleryFiles(images)).toEqual(['2.png', '10.jpg'])
+  })
+
+  it('reuses gallery photos for the cover and reversible portraits', () => {
+    const content = fixture()
+    content.cover.prints = ['10.jpg', '2.png']
+    content.family.groomPhoto = '2.png'
+    const resolved = resolveWedding(content, images)
+    expect(resolved.cover.prints).toEqual([...resolved.gallery.images].reverse())
+    expect(resolved.family.groomPhoto).toBe(resolved.gallery.images[0])
+    expect(resolved.family.bridePhoto).toBeUndefined()
+    content.cover.prints = ['missing.png']
+    expect(() => resolveWedding(content, images)).toThrow('cover.prints[0]')
+    content.cover.prints = []
+    content.family.bridePhoto = 'missing.png'
+    expect(() => resolveWedding(content, images)).toThrow('family.bridePhoto')
   })
 
   it('applies captions and numbers the rest', () => {

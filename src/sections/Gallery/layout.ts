@@ -1,28 +1,20 @@
 import type { GalleryImage } from '@/config/types'
 
-export const COLLAPSED_COUNT = 12
-
-export function hasMore(total: number): boolean {
-  return total > COLLAPSED_COUNT
+/** Mount only the front print and its neighbours, retaining their keys when they change positions. */
+export function albumSlots(active: number, total: number) {
+  if (!total) return []
+  const slots = [{ index: active, position: 0 }]
+  if (total > 1) slots.push({ index: (active + 1) % total, position: 1 })
+  if (total > 2) slots.push({ index: (active + total - 1) % total, position: -1 })
+  return slots
 }
 
-export function splitTiles<T>(items: readonly T[]): { head: T[]; tail: T[] } {
-  return { head: items.slice(0, COLLAPSED_COUNT), tail: items.slice(COLLAPSED_COUNT) }
+export function swipeStep(x: number, y: number, velocityX: number): number {
+  if (Math.abs(y) >= Math.abs(x) || Math.abs(x) < 15) return 0
+  if (Math.abs(x) < 45 && Math.abs(velocityX) < 420) return 0
+  return x < 0 ? 1 : -1
 }
 
-interface Slide {
-  src: string
-  width: number
-  height: number
-  alt: string
-}
-
-/** PhotoSwipe data-source items. Sources from config/images already carry their final URL. */
-export function toSlides(images: readonly GalleryImage[]): Slide[] {
+export function toSlides(images: readonly GalleryImage[]) {
   return images.map(({ src, width, height, alt }) => ({ src, width, height, alt }))
-}
-
-export function toggleLabel(total: number, expanded: boolean): string {
-  if (expanded) return '접기'
-  return `사진 더 보기 (${total - COLLAPSED_COUNT}장)`
 }

@@ -49,7 +49,7 @@ const TRANSPORT_ICON: Record<TransportKey, LucideIcon> = {
 
 const navLinkClass =
   'pressable inline-flex min-h-12 w-full items-center justify-center rounded-xl border border-line bg-transparent px-1 py-2 leading-tight ' +
-  'text-[0.9375rem] text-ink select-none hover:bg-mint active:bg-mint ' +
+  'text-[0.9375rem] text-ink select-none hover:bg-surface active:bg-surface ' +
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent'
 /** App-scheme links: an iOS long-press "Open in New Tab" would open a dead scheme URL */
 const appLinkClass = `${navLinkClass} [-webkit-touch-callout:none]`
@@ -148,7 +148,7 @@ export default function Location() {
           <>
             <div
               ref={mapBoxRef}
-              className="relative mb-4 aspect-4/3 overflow-hidden rounded-[3px] bg-mint"
+              className="relative mb-4 aspect-4/3 overflow-hidden rounded-[3px] bg-surface"
               data-lenis-prevent
             >
               {showMap && mapNear ? (

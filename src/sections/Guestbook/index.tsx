@@ -2,8 +2,11 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence } from 'motion/react'
 import Button from '@/components/Button'
 import PreviewNotice from '@/components/PreviewNotice'
+import ReplyPanel from '@/components/ReplyPanel'
+import heart from '@/art/heart.svg'
 import Reveal from '@/components/Reveal'
-import LineArt from '@/components/LineArt'
+import Mascot from '@/components/Mascot'
+import mail from '@/art/mail.svg'
 import Section from '@/components/Section'
 import { wedding } from '@/config/wedding'
 import { REVEAL_STEP } from '@/lib/motion'
@@ -78,19 +81,27 @@ export default function Guestbook() {
 
   return (
     <Section
-      id="guestbook" ornament={<LineArt name="couple" />}
+      id="guestbook"
+      ornament={
+        <div className="flex items-end gap-2">
+          <Mascot animal="seal" className="w-15" />
+          <img width="32" className="mb-5 -rotate-12" src={mail} alt="" />
+          <Mascot animal="squirrel" className="w-13" />
+        </div>
+      }
       eyebrow={wedding.guestbook.eyebrow}
       title={wedding.guestbook.title}
       top="sm"
       bottom="md"
     >
-      {isPreviewBackend && <PreviewNotice className="-mt-4 mb-8">{PREVIEW_NOTICE}</PreviewNotice>}
-
       <Reveal>
-        <GuestbookForm onAdded={insert} />
+        <ReplyPanel label="축하 글 쓰기" icon={heart}>
+          {isPreviewBackend && <PreviewNotice className="mb-5">{PREVIEW_NOTICE}</PreviewNotice>}
+          <GuestbookForm onAdded={insert} />
+        </ReplyPanel>
       </Reveal>
 
-      <Reveal delay={REVEAL_STEP} amount="some" className="mt-12">
+      <Reveal delay={REVEAL_STEP} amount="some" className="mt-7">
         <div ref={listRef} tabIndex={-1} aria-busy={loading} className="outline-none">
           <h3 className="sr-only">남겨진 메시지</h3>
           {loading ? (

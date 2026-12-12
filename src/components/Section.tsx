@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react'
 
 type Space = 'sm' | 'md' | 'lg'
-const PAD_TOP: Record<Space, string> = { sm: 'pt-16', md: 'pt-20', lg: 'pt-24' }
-const PAD_BOTTOM: Record<Space, string> = { sm: 'pb-12', md: 'pb-16', lg: 'pb-20' }
+const PAD_TOP: Record<Space, string> = { sm: 'pt-10', md: 'pt-16', lg: 'pt-20' }
+const PAD_BOTTOM: Record<Space, string> = { sm: 'pb-9', md: 'pb-12', lg: 'pb-16' }
 
 interface SectionProps {
   id: string
@@ -40,8 +40,9 @@ export default function Section({
     >
       {(eyebrow || title || badge || ornament) && (
         <header className={`relative z-20 mb-8 ${align === 'center' ? 'text-center' : 'text-left'}`}>
+          {title && eyebrow && !ornament && <p className="script-label" lang="en">{eyebrow}</p>}
           {title && (
-            <h2 id={`${id}-title`} className="font-serif text-[1.375rem] leading-[1.6] text-balance whitespace-pre-line text-ink">
+            <h2 id={`${id}-title`} className="font-serif text-[1.5rem] leading-[1.6] text-balance whitespace-pre-line text-ink">
               {title}
             </h2>
           )}

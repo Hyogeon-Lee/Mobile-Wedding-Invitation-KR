@@ -1,0 +1,56 @@
+.portrait {
+  display: block;
+  width: min(83%, 156px);
+  margin: 0 auto 1.6rem;
+  position: relative;
+  perspective: 640px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.portrait-card {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform .57s cubic-bezier(.3,.8,.3,1.1);
+}
+.portrait-card[data-reverse='true'] { transform: rotateY(180deg); }
+.portrait-photo, .portrait-back {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 10%;
+  backface-visibility: hidden;
+  border-radius: 50%;
+}
+.portrait-back {
+  transform: rotateY(180deg);
+  background: var(--color-accent-soft);
+  display: grid;
+  place-items: center;
+}
+.portrait-back img:first-child { height: 64%; margin-top: 9%; }
+.portrait-back img:last-child {
+  position: absolute;
+  width: 13%;
+  top: 10%;
+  right: 23%;
+  rotate: 12deg;
+}
+.portrait-cue {
+  position: absolute;
+  bottom: 1%;
+  right: 6%;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  background: white;
+  color: var(--color-accent);
+  box-shadow: 0 2px 9px #2e263122;
+  border-radius: 50%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .portrait-card { transition: none; }
+}

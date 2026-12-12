@@ -46,7 +46,13 @@ export function resolveWedding(content: WeddingContent, images: ContentImages): 
     return { src: url, width, height, alt: captions[name] ?? `${content.gallery.alt} ${i + 1}` }
   })
 
-  const { image: _image, alt: coverAlt, ...cover } = content.cover
+  const galleryPhoto = (file: string, field: string) => {
+    const i = files.indexOf(file)
+    if (i === -1) throw new Error(`config/wedding.json 오류 — "${field}": config/images/gallery/${file} 파일이 없습니다.`)
+    return galleryImages[i]
+  }
+  const { groomPhoto, bridePhoto, ...family } = content.family
+  const { image: _image, alt: coverAlt, prints = [], ...cover } = content.cover
   const { alt: _alt, captions: _captions, ...gallery } = content.gallery
   const { photo: footerPhoto, ...footer } = content.footer
   const { photo: greetingPhoto, ...greeting } = content.greeting
@@ -91,7 +97,16 @@ export function resolveWedding(content: WeddingContent, images: ContentImages): 
   })
   return {
     ...content,
-    cover: { ...cover, image: { src: coverImage.url, width: coverImage.width, height: coverImage.height, alt: coverAlt } },
+    cover: {
+      ...cover,
+      image: { src: coverImage.url, width: coverImage.width, height: coverImage.height, alt: coverAlt },
+      prints: prints.map((file, i) => galleryPhoto(file, `cover.prints[${i}]`)),
+    },
+    family: {
+      ...family,
+      groomPhoto: groomPhoto ? galleryPhoto(groomPhoto, 'family.groomPhoto') : undefined,
+      bridePhoto: bridePhoto ? galleryPhoto(bridePhoto, 'family.bridePhoto') : undefined,
+    },
     greeting: { ...greeting, ...(greetingImage ? { photo: greetingImage } : {}) },
     gallery: { ...gallery, images: galleryImages },
     location: { ...location, images: locationImages, ...(routeImage ? { route: routeImage } : {}) },

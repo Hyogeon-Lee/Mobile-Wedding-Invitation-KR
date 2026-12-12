@@ -25,7 +25,7 @@ export default function Accordion({ id, title, children }: AccordionProps) {
           aria-expanded={open}
           aria-controls={panelId}
           onClick={() => setOpen((v) => !v)}
-          className="flex w-full items-center justify-between gap-3 py-5 text-left text-ink transition-colors hover:bg-mint/60 active:bg-mint/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="flex w-full items-center justify-between gap-3 py-5 text-left text-ink transition-colors hover:bg-surface/60 active:bg-surface/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           <span className="font-serif text-[1.0625rem]">{title}</span>
           <motion.span

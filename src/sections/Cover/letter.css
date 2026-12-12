@@ -1,0 +1,236 @@
+.letter-scene {
+  position: relative;
+  width: var(--letter-size);
+  aspect-ratio: 1 / 1.04;
+}
+.letter {
+  pointer-events: none;
+  isolation: isolate;
+  position: absolute;
+  inset: 0;
+  transform: translateY(-23%);
+  transition: transform .6s ease-in-out;
+}
+.is-open .letter {
+  transform: none;
+  transition: transform 1.1s .28s var(--ease-out);
+}
+.lining, .flap, .wings, .pocket {
+  position: absolute;
+  inset: 48% 0 0;
+}
+.paper {
+  width: 100%;
+  height: 100%;
+}
+.paper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('../../art/paper.webp') repeat;
+  background-size: 180px;
+  opacity: .062;
+  mix-blend-mode: multiply;
+}
+.paper.lining {
+  height: auto;
+  border-radius: 4px;
+  background: linear-gradient(#eeeae9, #bdb5b6 70%);
+  box-shadow: 0 1px 3px #312b3a38, 1px 8px 14px -3px #352f3d1f, 4px 26px 40px -14px #3427342e;
+}
+.flap {
+  z-index: 1;
+  transform-origin: center top;
+  transform: perspective(1100px) rotateX(0);
+  filter: drop-shadow(0 2px 2px #3c384042);
+  transition: transform .44s .31s ease-in-out, z-index 0s .52s;
+}
+.flap .paper {
+  clip-path: polygon(0 0, 100% 0, 52% 64%, 50% 65%, 48% 64%);
+  background: linear-gradient(172deg,#fff, #f4f1f0);
+}
+.is-open .flap {
+  z-index: 0;
+  transform: perspective(1100px) rotateX(180deg);
+  transition: transform .65s .1s ease-in-out, z-index 0s .42s;
+}
+.is-open .flap .paper { background: linear-gradient(#e4dfe0, #fff); }
+.photo-slot {
+  position: absolute;
+  inset: -12% -5% 0;
+  overflow: hidden;
+}
+.print {
+  position: absolute;
+  inset: 14% 11% 0;
+  transform-origin: top center;
+  transform: translateY(48%);
+  transition: transform .43s ease-in;
+}
+.print-face {
+  background: white;
+  box-shadow: 0 1px 4px #362d3a24, 2px 5px 22px #44304224;
+  padding: 3.8%;
+  height: 100%;
+}
+.print-face[data-flip="true"] {
+  animation: pull-print .74s cubic-bezier(.2,.8,.23,1.03);
+}
+@keyframes pull-print {
+  from { transform: translateY(77%) rotate(7deg); }
+  65% { transform: translateY(-3%) rotate(-1deg); }
+}
+.print img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.is-open .print {
+  transform: rotate(-4deg);
+  transition: transform 1s .54s cubic-bezier(.2,.8,.23,1.05);
+}
+.wings {
+  filter: drop-shadow(0 -2px 3px #312a3540);
+}
+.wings .paper {
+  background: linear-gradient(115deg, #faf9f8, #e3dedf 53%, #faf8f7);
+  clip-path: polygon(0 0, 50% 60%, 100% 0, 100% 100%, 0 100%);
+}
+.pocket {
+  filter: drop-shadow(0 -1px 1px #5f54553d) drop-shadow(0 -4px 8px #49343a17);
+}
+.pocket .paper {
+  background: linear-gradient(160deg, #fff 25%, #f6f4f3);
+  clip-path: polygon(0 100%, 47% 44%, 49% 43%, 51% 43%, 53% 44%, 100% 100%);
+}
+.wax {
+  position: absolute;
+  z-index: 2;
+  width: 17%;
+  top: 81%;
+  left: 50%;
+  translate: -50% -50%;
+  rotate: -8deg;
+  filter: hue-rotate(-12deg) brightness(1.12) drop-shadow(1px 2px 1px #4a212466) drop-shadow(2px 4px 4px #34283129);
+  transition: top .4s .3s, scale .4s .3s;
+}
+.is-open .wax {
+  top: 76%;
+  transition: top .72s .08s, scale .5s;
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .is-open:has(> button:hover) .wax { scale: 1.08; }
+}
+.friends, .sparkles {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+}
+.friends {
+  opacity: 0;
+  transform: translateY(3%);
+  transition: opacity .2s, transform .3s;
+}
+.is-open .friends {
+  opacity: 1;
+  transform: none;
+  transition: opacity .35s 1s, transform .5s 1s var(--ease-out);
+}
+.friends .mascot {
+  position: absolute;
+  bottom: -2%;
+  width: 25%;
+}
+.is-open .mascot { pointer-events: auto; }
+.friend-left { left: -18%; }
+.friends .friend-right { right: -17%; width: 22%; }
+.love-left, .love-right {
+  position: absolute;
+  width: 5.5%;
+  bottom: 25%;
+  animation: bob 2.5s ease-in-out infinite alternate;
+}
+.love-left { left: -9%; rotate: -12deg; }
+.love-right { right: -8%; rotate: 14deg; animation-delay: -1.2s; }
+@keyframes bob { to { transform: translateY(-28%); } }
+.sparkles i {
+  position: absolute;
+  background: url('../../art/sparkle.svg') center / contain no-repeat;
+  width: 6%;
+  aspect-ratio: 13 / 15;
+  filter: saturate(.68);
+  animation: glint 2.4s ease-in-out infinite alternate;
+}
+.sparkles i:nth-child(1) { left: -9%; top: 17%; }
+.sparkles i:nth-child(2) { left: -15%; top: 27%; width: 3.5%; animation-delay: -1.4s; }
+.sparkles i:nth-child(3) { left: -21%; top: 55%; width: 4.5%; animation-delay: -2s; }
+.sparkles i:nth-child(4) { right: -16%; top: 34%; width: 7%; animation-delay: -.8s; }
+.sparkles i:nth-child(5) { right: -20%; top: 43%; width: 3.3%; }
+@keyframes glint { to { transform: scale(.73); opacity: .6; } }
+@media (max-width: 700px) {
+  .friend-left { left: -11%; }
+  .friends .friend-right { right: -11%; }
+  .love-left { left: -5%; }
+  .love-right { right: -4%; }
+  .sparkles i:nth-child(2) { left: -12%; }
+  .sparkles i:nth-child(3) { left: -10%; }
+  .sparkles i:nth-child(4) { right: -7%; }
+  .sparkles i:nth-child(5) { right: -11%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .letter-scene * { transition: none !important; }
+}
+
+.postmark, .tap-hint {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+}
+.postmark {
+  right: -16%;
+  top: 6%;
+  width: 37%;
+  color: #bd3547;
+  rotate: 14deg;
+  scale: 1.5;
+}
+.is-open .postmark {
+  opacity: .88;
+  scale: 1;
+  transition: opacity .22s 1.35s, scale .3s 1.35s var(--ease-out);
+}
+.tap-hint {
+  top: 75%;
+  width: 24%;
+  left: 60%;
+  color: var(--color-accent);
+}
+.is-open .tap-hint {
+  opacity: 1;
+  transition: opacity .5s 1.7s;
+}
+.letter-hearts, .letter-hearts span {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.letter-hearts { top: 52%; }
+.letter-hearts img {
+  position: absolute;
+  width: 4.8%;
+  left: 47.6%;
+  top: 45%;
+  animation: heart-burst .9s ease-out both;
+}
+.letter-hearts span:nth-child(odd) img {
+  width: 3.5%;
+  animation-delay: .1s;
+}
+@keyframes heart-burst {
+  0% { opacity: 0; transform: translateY(-140%) scale(.2); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-690%) rotate(45deg); }
+}
+@media (max-width: 700px) {
+  .postmark { top: 4%; right: -12%; }
+}

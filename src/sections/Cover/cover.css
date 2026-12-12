@@ -1,0 +1,82 @@
+.cover {
+  --letter-size: min(49svh, 69vw, 530px);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100svh;
+  padding: calc(48px + env(safe-area-inset-top)) 0 calc(64px + env(safe-area-inset-bottom));
+  text-align: center;
+}
+.cover-controls {
+  position: absolute;
+  inset: calc(clamp(12px,3vh,32px) + env(safe-area-inset-top)) 4.2% auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.cover-title {
+  margin: 0 0 clamp(24px, 3.6svh, 42px);
+}
+.cover-title [lang='en'] {
+  font: min(11.8vw, 8.5svh, 96px)/1.15 var(--font-script);
+  padding-right: .1em;
+}
+.cover-info {
+  margin-top: clamp(28px, 4.2svh, 52px);
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 1.9svh, 1.25rem);
+  line-height: 1.85;
+  letter-spacing: .035em;
+}
+.cover-info h1 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .68em;
+  margin-bottom: .52em;
+  line-height: 1.3;
+  font-size: clamp(1.65rem, 3.65svh, 2.4rem);
+  letter-spacing: .105em;
+}
+.cover-info h1 span[aria-hidden] {
+  color: var(--color-accent);
+  font: italic .9em/1 var(--font-display);
+  letter-spacing: 0;
+}
+.cover-info p:last-child { color: var(--color-ink-muted); font-size: .94em; }
+.cover-cue {
+  position: absolute;
+  bottom: calc(1.7svh + env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 44px;
+  color: var(--color-ink-muted);
+}
+.cover-cue svg { animation: cue 2.4s ease-in-out infinite; }
+@keyframes cue {
+  50% { transform: translateY(5px); }
+}
+@media (max-width: 640px) {
+  .cover {
+    --letter-size: min(78vw, 48svh);
+    padding-top: calc(72px + env(safe-area-inset-top));
+  }
+  .cover-controls { inset: calc(12px + env(safe-area-inset-top)) 4% auto 6%; }
+  .cover-title { margin-bottom: 5svh; }
+  .cover-info { margin-top: 6svh; }
+  .cover-cue { bottom: calc(3svh + env(safe-area-inset-bottom)); }
+}
+@media (max-height: 690px) {
+  .cover {
+    padding-top: calc(60px + env(safe-area-inset-top));
+    padding-bottom: calc(48px + env(safe-area-inset-bottom));
+  }
+  .cover-title { margin-bottom: 3svh; }
+  .cover-info { margin-top: 4svh; }
+  .cover-cue { bottom: env(safe-area-inset-bottom); }
+}

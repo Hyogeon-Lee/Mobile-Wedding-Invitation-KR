@@ -186,9 +186,9 @@ export function validateWedding(input: unknown): WeddingContent {
   }
   if (c.placeholder !== undefined) coords.placeholder = boolean(c, 'placeholder', 'event.coords')
 
-  const cover = object(root.cover, 'cover', ['enabled', 'eyebrow', 'title', 'image', 'alt'])
+  const cover = object(root.cover, 'cover', ['enabled', 'eyebrow', 'title', 'image', 'alt', 'prints'])
   const greeting = object(root.greeting, 'greeting', ['enabled', 'eyebrow', 'title', 'body', 'quote', 'photo'])
-  const family = object(root.family, 'family', ['enabled', 'eyebrow', 'title'])
+  const family = object(root.family, 'family', ['enabled', 'eyebrow', 'title', 'groomPhoto', 'bridePhoto'])
   const calendar = object(root.calendar, 'calendar', ['enabled', 'eyebrow'])
   const gallery = object(root.gallery, 'gallery', ['enabled', 'eyebrow', 'title', 'alt', 'captions'])
   const location = object(root.location, 'location', ['enabled', 'eyebrow', 'title', 'images', 'route', 'transport', 'transportLinks'])
@@ -301,11 +301,16 @@ export function validateWedding(input: unknown): WeddingContent {
       enabled: boolean(cover, 'enabled', 'cover'),
       eyebrow: optionalString(cover, 'eyebrow', 'cover'),
       title: optionalString(cover, 'title', 'cover'),
+      prints: optionalLines(cover, 'prints', 'cover'),
       image: imageName(cover, 'image', 'cover'),
       alt: string(cover, 'alt', 'cover', { nonEmpty: true }),
     },
     greeting: { ...heading(greeting, 'greeting'), body: lines(greeting, 'body', 'greeting'), ...(quote ? { quote } : {}), ...(greetingPhoto ? { photo: greetingPhoto } : {}) },
-    family: heading(family, 'family'),
+    family: {
+      ...heading(family, 'family'),
+      groomPhoto: optionalString(family, 'groomPhoto', 'family'),
+      bridePhoto: optionalString(family, 'bridePhoto', 'family'),
+    },
     calendar: { enabled: boolean(calendar, 'enabled', 'calendar'), eyebrow: string(calendar, 'eyebrow', 'calendar') },
     gallery: {
       ...heading(gallery, 'gallery'),

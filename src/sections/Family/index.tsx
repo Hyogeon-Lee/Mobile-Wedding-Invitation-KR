@@ -1,6 +1,11 @@
-import { Fragment } from 'react'
+import { Fragment, useState } from 'react'
+import { RefreshCw } from 'lucide-react'
 import Reveal from '@/components/Reveal'
-import LineArt from '@/components/LineArt'
+import { haptic } from '@/lib/haptic'
+import seal from '@/art/seal.svg'
+import squirrel from '@/art/squirrel.svg'
+import heart from '@/art/heart.svg'
+import './portrait.css'
 import Section from '@/components/Section'
 import type { Parent, Person } from '@/config/types'
 import { wedding } from '@/config/wedding'
@@ -20,13 +25,42 @@ function ParentName({ parent }: { parent: Parent }) {
   )
 }
 
+function Portrait({ side }: { side: Side }) {
+  const [turned, setTurned] = useState(false)
+  const photo = side === 'groom' ? wedding.family.groomPhoto : wedding.family.bridePhoto
+  if (!photo) return null
+  const name = wedding.couple[side].name
+  const animal = side === 'groom' ? '물개' : '다람쥐'
+
+  return (
+    <button
+      className="portrait"
+      type="button"
+      aria-label={turned ? `${name} 사진 다시 보기` : `${name} 사진을 뒤집어 ${animal} 보기`}
+      onClick={() => {
+        haptic()
+        setTurned(!turned)
+      }}
+    >
+      <span className="portrait-card" data-reverse={turned}>
+        <img className="portrait-photo" src={photo.src} loading="lazy" alt={photo.alt} />
+        <span className="portrait-back">
+          <img src={side === 'groom' ? seal : squirrel} alt="" />
+          <img src={heart} alt="" />
+        </span>
+      </span>
+      <span className="portrait-cue"><RefreshCw size={14} aria-hidden="true" /></span>
+    </button>
+  )
+}
+
 function FamilyColumn({ side, person }: { side: Side; person: Person }) {
   const parents = presentParents(person)
   return (
     <div className="min-w-0 py-2 text-center">
-      <p className="text-[0.875rem] text-accent">{SIDE_LABEL[side]} 측</p>
+      <Portrait side={side} />
       {parents.length > 0 && (
-        <p className="mt-5 text-[0.9375rem] leading-[1.9] text-ink-muted">
+        <p className="mb-2 text-[0.9375rem] leading-[1.9] text-ink-muted">
           {parents.map((parent, i) => (
             <Fragment key={i}>
               {i > 0 && (
@@ -37,11 +71,11 @@ function FamilyColumn({ side, person }: { side: Side; person: Person }) {
               <span className="inline-block"><ParentName parent={parent} /></span>
             </Fragment>
           ))}
-          <span className="block">의 {person.relation}</span>
+          <span className="inline-block">의 {person.relation}</span>
         </p>
       )}
-      <p className={`${parents.length > 0 ? 'mt-4' : 'mt-3'} font-serif text-[1.5rem] leading-snug text-ink`}>
-        {person.name}
+      <p className="font-serif text-[1.4rem] leading-snug text-ink">
+        <span className="mr-1 inline-block text-[.8125rem] text-accent">{SIDE_LABEL[side]}</span> {person.name}
       </p>
     </div>
   )
@@ -50,16 +84,15 @@ function FamilyColumn({ side, person }: { side: Side; person: Person }) {
 export default function Family() {
   return (
     <Section
-      id="family" ornament={<LineArt name="rings" />}
+      id="family"
       eyebrow={wedding.family.eyebrow}
       title={wedding.family.title}
       align="center"
       top="md"
-      bottom="md"
-      className="bg-sand"
+      bottom="sm"
     >
       <Reveal>
-        <div className="grid grid-cols-2 divide-x divide-line">
+        <div className="grid grid-cols-2 gap-3">
           {SIDES.map((side) => (
             <FamilyColumn key={side} side={side} person={wedding.couple[side]} />
           ))}

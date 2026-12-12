@@ -42,7 +42,8 @@ export default function Greeting() {
     return (
       <section id="greeting" aria-labelledby="greeting-title" className="relative pt-14 text-center">
         <Reveal className="relative z-10 px-6">
-          <h2 id="greeting-title" className="font-serif text-[1.375rem] leading-[1.6] text-balance whitespace-pre-line text-ink">
+          <p className="script-label" lang="en">{greeting.eyebrow}</p>
+          <h2 id="greeting-title" className="font-serif text-[1.5rem] leading-[1.6] text-balance whitespace-pre-line text-ink">
             {greeting.title}
           </h2>
           <div className="mt-6 font-serif text-[1.0625rem] leading-[2] text-ink">{body}</div>

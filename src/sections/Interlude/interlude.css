@@ -1,0 +1,13 @@
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .interlude-photo {
+      animation: drifting-photo linear both;
+      animation-timeline: view();
+    }
+
+    @keyframes drifting-photo {
+      from { transform: translateY(-4%) scale(1.09); }
+      to { transform: translateY(4%) scale(1.09); }
+    }
+  }
+}

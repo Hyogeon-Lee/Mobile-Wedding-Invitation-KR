@@ -46,11 +46,11 @@ export default function Segmented<T extends string>({ label, value, options, onC
         role="radiogroup"
         aria-labelledby={labelId}
         onKeyDown={onKeyDown}
-        className={`relative grid auto-cols-fr grid-flow-col rounded-full bg-[rgb(55_118_86/0.08)] p-0.5 ${disabled ? 'opacity-50' : ''}`}
+        className={`relative grid auto-cols-fr grid-flow-col rounded-full bg-surface p-0.5 ${disabled ? 'opacity-50' : ''}`}
       >
         <motion.span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0.5 left-0.5 rounded-full bg-bg-elevated shadow-[0_1px_2px_rgb(54_66_59/0.16),0_0_0_0.5px_rgb(54_66_59/0.1)]"
+          className="pointer-events-none absolute inset-y-0.5 left-0.5 rounded-full bg-bg-elevated shadow-[0_1px_2px_rgb(50_45_55/0.16),0_0_0_0.5px_rgb(50_45_55/0.1)]"
           style={{ width: `calc((100% - 4px) / ${options.length})` }}
           initial={false}
           animate={{ x: `${index * 100}%` }}

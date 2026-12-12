@@ -61,7 +61,7 @@ export interface EventInfo {
 export interface WeddingContent {
   couple: { groom: Person; bride: Person }
   event: EventInfo
-  cover: { enabled: boolean; eyebrow?: string; title?: string; /** file name under config/images/ */ image: string; alt: string }
+  cover: { enabled: boolean; eyebrow?: string; title?: string; prints?: string[]; /** file name under config/images/ */ image: string; alt: string }
   /** Keep it secular: no scripture, prayers or religious wording (owner direction 2026-10-25). */
   greeting: SectionHeading & {
     /** One entry per line; "" starts a new paragraph. */
@@ -70,7 +70,7 @@ export interface WeddingContent {
     /** Full-width photo behind the greeting; the text sits over its empty upper part */
     photo?: { image: string; alt: string }
   }
-  family: SectionHeading
+  family: SectionHeading & { groomPhoto?: string; bridePhoto?: string }
   /** The title is derived from the date. */
   calendar: { enabled: boolean; eyebrow: string }
   gallery: SectionHeading & {
@@ -102,8 +102,9 @@ export interface WeddingContent {
   interludes?: { image: string; alt: string; lines?: string[] }[]
 }
 
-export interface WeddingConfig extends Omit<WeddingContent, 'cover' | 'greeting' | 'gallery' | 'location' | 'share' | 'footer' | 'interludes'> {
-  cover: Omit<WeddingContent['cover'], 'image' | 'alt'> & { image: GalleryImage }
+export interface WeddingConfig extends Omit<WeddingContent, 'cover' | 'family' | 'greeting' | 'gallery' | 'location' | 'share' | 'footer' | 'interludes'> {
+  cover: Omit<WeddingContent['cover'], 'image' | 'alt' | 'prints'> & { image: GalleryImage; prints: GalleryImage[] }
+  family: SectionHeading & { groomPhoto?: GalleryImage; bridePhoto?: GalleryImage }
   greeting: Omit<WeddingContent['greeting'], 'photo'> & { photo?: GalleryImage }
   gallery: Omit<WeddingContent['gallery'], 'alt' | 'captions'> & { images: GalleryImage[] }
   location: Omit<WeddingContent['location'], 'images' | 'route'> & { images: GalleryImage[]; route?: GalleryImage }
