@@ -49,9 +49,9 @@ export default function Footer() {
         )}
         {pixel && (
           <div className="mb-6 flex items-end justify-center gap-3">
-            <Mascot weddingLook animal="seal" className="w-20" />
+            <Mascot pose="bow" animal="seal" className="w-20" />
             <img src={heart} alt="" width="22" className="mb-11" />
-            <Mascot weddingLook animal="squirrel" className="w-18" />
+            <Mascot pose="bow" animal="squirrel" className="w-18" />
           </div>
         )}
         {message && <p className="font-serif text-[1.0625rem] leading-[2] whitespace-pre-line text-ink">{message}</p>}

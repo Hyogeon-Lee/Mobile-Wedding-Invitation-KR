@@ -13,8 +13,10 @@
   <path fill="#446894" d="M10 19h2v1h-2zm8 0h2v1h-2z"/>
   <path fill="#eed08b" d="M14 30h2v2h-2zM22 24h2v1h-2z"/>
   <!-- White cuffs, folded fins -->
-  <path fill="#252423" d="M1 23h5v1h4v1h2v4h-1v1H5v-1H3v-1H2v-2H1zm23 0h5v3h-1v2h-2v1h-2v1h-5v-1h-1v-4h2v-1h4z"/>
-  <path fill="#fbfaf7" d="M3 24h3v1h1v2H6v1H4v-1H3zm21 0h3v3h-1v1h-2v-1h-1v-2h1z"/>
-  <path fill="#9a97a7" d="M6 25h4v1h1v3H6v-1H5v-2h1zm14 0h4v1h1v2h-1v1h-5v-3h1z"/>
-  <path fill="#ceccd8" d="M6 25h3v1h2v2H6zm15 0h3v3h-5v-2h2z"/>
+  <g id="cuffs">
+    <path fill="#252423" d="M1 23h5v1h4v1h2v4h-1v1H5v-1H3v-1H2v-2H1zm23 0h5v3h-1v2h-2v1h-2v1h-5v-1h-1v-4h2v-1h4z"/>
+    <path fill="#fbfaf7" d="M3 24h3v1h1v2H6v1H4v-1H3zm21 0h3v3h-1v1h-2v-1h-1v-2h1z"/>
+    <path fill="#9a97a7" d="M6 25h4v1h1v3H6v-1H5v-2h1zm14 0h4v1h1v2h-1v1h-5v-3h1z"/>
+    <path fill="#ceccd8" d="M6 25h3v1h2v2H6zm15 0h3v3h-5v-2h2z"/>
+  </g>
 </svg>

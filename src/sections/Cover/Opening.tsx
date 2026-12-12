@@ -123,8 +123,8 @@ export default function Opening() {
       <div className="friends" inert={!show}>
         <img src={heart} className="love-left" alt="" />
         <img src={heart} className="love-right" alt="" />
-        <Mascot weddingLook animal="seal" className="friend-left" />
-        <Mascot weddingLook animal="squirrel" className="friend-right" />
+        <Mascot pose="wave" animal="seal" className="friend-left" />
+        <Mascot pose="wave" animal="squirrel" className="friend-right" />
       </div>
     </div>
   )

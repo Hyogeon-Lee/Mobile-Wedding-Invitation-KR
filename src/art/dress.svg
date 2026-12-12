@@ -10,14 +10,19 @@
   <path fill="#f0bfc1" d="M5 28h16v2H5zm6 2h2v2h-1v2h-2v-2h1zm3 0h2v2h1v2h-2v-2h-1z"/>
   <path fill="#9a410e" d="M5 24h3v1h3v4H7v-1H5zm13 0h3v4h-2v1h-4v-4h3z"/>
   <path fill="#ff932e" d="M5 24h2v1h3v3H7v-1H5zm14 0h2v3h-2v1h-3v-3h3z"/>
-  <!-- A cluster of tiny roses and baby's breath -->
-  <path fill="#72653d" d="M8 23h3v-1h4v1h3v4h-1v2h-2v1h-2v-1h-2v-2H8z"/>
-  <path fill="#e6b661" d="M9 24h3v3H9zm5-1h3v3h-3zm-2 3h3v3h-3z"/>
-  <path fill="#ffecc0" d="M9 24h2v1H9zm5-1h2v1h-2zm-2 3h2v1h-2z"/>
-  <path fill="#fff9e6" d="M11 22h3v2h-3zm5 4h2v2h-2zM8 26h1v1H8z"/>
+  <!-- Coral peonies, blush buds and white daisies -->
+  <g id="bouquet">
+    <path fill="#628454" d="M6 23h4v1h6v-1h4v2h-1v2h-2v2h-2v1h-4v-1H9v-2H7v-2H6z"/>
+    <path fill="#b0d66c" d="M6 23h2v1h1v1H7v-1H6zm13 0h1v1h-1v1h-1v-1h1zM8 27h2v1H8zm8 0h2v1h-2z"/>
+    <path fill="#e54464" d="M9 22h2v1h1v3H8v-3h1zm6 0h2v1h1v3h-4v-3h1zm-3 3h2v1h1v3h-4v-3h1z"/>
+    <path fill="#ff898f" d="M9 22h2v1h1v1h-2v1H8v-2h1zm6 0h2v1h1v1h-2v1h-2v-2h1z"/>
+    <path fill="#ffa5c0" d="M11 25h3v1h1v1h-2v1h-2z"/>
+    <path fill="#fff" d="M12 21h2v1h1v2h-4v-2h1zm-4 4h2v2H8zm8 0h2v2h-2zM9 22h1v1H9zm6 0h1v1h-1zm-3 3h1v1h-1z"/>
+    <path fill="#ffb72f" d="M12 22h2v1h-2zM9 26h1v1H9zm7 0h1v1h-1z"/>
+  </g>
   <!-- Headpiece -->
-  <path fill="#716555" d="M16 2h2V0h4v1h1v2h2v4h-2v1h-3V6h-3V5h-1z"/>
+  <path fill="#ad5861" d="M16 2h2V0h4v1h1v2h2v4h-2v1h-3V6h-3V5h-1z"/>
   <path fill="#fff9f1" d="M17 2h2V1h3v2h1v1h1v2h-2v1h-2V5h-2V4h-1z"/>
-  <path fill="#f4bcbe" d="M18 3h1V2h2v1h1v1h-1v1h-2V4h-1zM22 5h2v1h-2z"/>
-  <path fill="#e3a143" d="M19 3h1v1h-1z"/>
+  <path fill="#ff8d9f" d="M18 3h1V2h2v1h1v1h-1v1h-2V4h-1zM22 5h2v1h-2z"/>
+  <path fill="#ffdf66" d="M19 3h1v1h-1z"/>
 </svg>

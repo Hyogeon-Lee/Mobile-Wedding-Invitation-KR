@@ -119,7 +119,7 @@ export default function Calendar() {
         <div className="flex items-end justify-center gap-5" key={cheers}>
           {!classic && (
             <motion.div animate={jump} transition={{ duration: 0.55 }}>
-              <Mascot weddingLook animal="seal" className="w-14" />
+              <Mascot pose="cheer" animal="seal" className="w-14" />
             </motion.div>
           )}
           <p className="font-display text-[2.5rem] leading-none tabular-nums lining-nums">
@@ -127,7 +127,7 @@ export default function Calendar() {
           </p>
           {!classic && (
             <motion.div animate={jump} transition={{ delay: 0.12, duration: 0.55 }}>
-              <Mascot weddingLook animal="squirrel" className="w-12" />
+              <Mascot pose="cheer" animal="squirrel" className="w-12" />
             </motion.div>
           )}
         </div>
