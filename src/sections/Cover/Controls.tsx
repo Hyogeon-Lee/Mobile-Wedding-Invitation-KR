@@ -1,22 +1,26 @@
-import { useRef, useState } from 'react'
+import { useContext, useRef, useState } from 'react'
 import InvitationDialog from '@/components/InvitationDialog'
-import { Menu, Music2, AudioLines } from 'lucide-react'
+import QuickLinks from '@/components/QuickLinks'
+import ThemeIcon from '@/components/ThemeIcon'
 import { wedding } from '@/config/wedding'
+import { quickSections } from '@/lib/quickSections'
+import { ThemeContext } from '@/lib/theme'
 import { useDaysUntil } from '@/lib/useDaysUntil'
 import { formatDday } from '@/lib/date'
 import { useToast } from '@/components/toast-context'
 import mail from '@/art/mail.svg'
-import camera from '@/art/camera.svg'
+import doves from '@/art/doves.svg?no-inline'
+import camera from '@/art/camera.svg?no-inline'
 import music from '@/art/music-box.mp3'
 
 const sections = ['greeting', 'family', 'gallery', 'calendar', 'location', 'account', 'rsvp', 'guestbook', 'share'] as const
 const links = sections.filter((id) => wedding[id].enabled && (id !== 'gallery' || wedding.gallery.images.length > 0))
+const otherLinks = links.filter((id) => !quickSections.some((quick) => quick === id))
 
 function Soundtrack() {
   const audio = useRef<HTMLAudioElement>(null)
   const [playing, setPlaying] = useState(false)
   const toast = useToast()
-  const Icon = playing ? AudioLines : Music2
 
   function toggle() {
     const player = audio.current
@@ -31,15 +35,22 @@ function Soundtrack() {
     <>
       <audio ref={audio} loop preload="none" src={music} onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)} />
       <button type="button" aria-label="배경 음악" aria-pressed={playing} className="pressable grid size-11 place-items-center" onClick={toggle}>
-        <Icon size={22} strokeWidth={1.6} aria-hidden="true" />
+        <ThemeIcon name={playing ? 'volume' : 'music'} size={22} strokeWidth={1.6} />
       </button>
     </>
   )
 }
 
 export default function Controls({ showPhotos }: { showPhotos: boolean }) {
+  const groom = useContext(ThemeContext) === 'groom'
   const menu = useRef<HTMLDialogElement>(null)
   const days = useDaysUntil(wedding.event.startsAt)
+  const closeMenu = () => menu.current?.close()
+  const menuLinks = (groom ? otherLinks : links).map((id) => (
+    <a key={id} href={`#${id}`} className={groom ? undefined : 'flex min-h-12 w-full items-center justify-center font-serif hover:text-accent'} onClick={closeMenu}>
+      {id === 'calendar' ? '예식 일시' : wedding[id].title}
+    </a>
+  ))
   return (
     <header className="cover-controls">
       {showPhotos ? (
@@ -56,25 +67,28 @@ export default function Controls({ showPhotos }: { showPhotos: boolean }) {
       )}
       <div className="flex items-center gap-1">
         <Soundtrack />
-        {links.length > 0 && (
+        {(links.length > 0 || showPhotos) && (
           <button type="button" aria-label="메뉴 열기" aria-haspopup="dialog" className="pressable grid size-11 place-items-center" onClick={() => menu.current?.showModal()}>
-            <Menu size={25} strokeWidth={1.5} aria-hidden="true" />
+            <ThemeIcon name="menu" size={25} strokeWidth={1.5} />
           </button>
         )}
       </div>
       <InvitationDialog ref={menu} label="청첩장 메뉴" className="w-[min(335px,90vw)]">
-        <nav className="flex flex-col items-center p-6">
-          <img className="mt-2 mb-3" width="30" src={mail} alt="" />
+        <nav className={groom ? 'flex flex-col items-center gap-3 px-4 pt-7 pb-5' : 'flex flex-col items-center p-6'}>
+          {groom ? (
+            <>
+              <img className="mb-2" width="150" height="33" src={doves} alt="" />
+              <QuickLinks sections={quickSections} onNavigate={closeMenu} />
+            </>
+          ) : (
+            <img className="mt-2 mb-3" width="30" src={mail} alt="" />
+          )}
           {showPhotos && (
-            <a href="#photos" className="flex min-h-12 items-center gap-2 font-serif text-accent" onClick={() => menu.current?.close()}>
+            <a href="#photos" className="flex min-h-12 items-center gap-2 font-serif text-accent" onClick={closeMenu}>
               <img src={camera} width="20" alt="" />사진 보내기
             </a>
           )}
-          {links.map((id) => (
-            <a key={id} href={`#${id}`} className="flex min-h-12 w-full items-center justify-center font-serif hover:text-accent" onClick={() => menu.current?.close()}>
-              {id === 'calendar' ? '예식 일시' : wedding[id].title}
-            </a>
-          ))}
+          {groom ? <div className="groom-menu-links">{menuLinks}</div> : menuLinks}
         </nav>
       </InvitationDialog>
     </header>

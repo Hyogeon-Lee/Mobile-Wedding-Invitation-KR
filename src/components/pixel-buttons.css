@@ -1,0 +1,63 @@
+/* Two stepped silhouettes keep the focus outline outside the key. */
+[data-theme='groom'] .invitation-button:not([data-variant='ghost']) {
+  --key-edge: #696763;
+  --key-face: #fff;
+  --key-highlight: #f6f5f2;
+  --key-base: #ebe9e5;
+  --press-scale: 1;
+  position: relative;
+  isolation: isolate;
+  border: 0;
+  background: none;
+  color: var(--color-ink);
+  font: 700 .875rem/1.35 var(--font-pixel);
+  transition: translate .18s var(--ease-out);
+
+  &::before, &::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    clip-path: polygon(
+      0 6px, 3px 6px, 3px 3px, 6px 3px, 6px 0,
+      calc(100% - 6px) 0, calc(100% - 6px) 3px, calc(100% - 3px) 3px, calc(100% - 3px) 6px, 100% 6px,
+      100% calc(100% - 6px), calc(100% - 3px) calc(100% - 6px), calc(100% - 3px) calc(100% - 3px),
+      calc(100% - 6px) calc(100% - 3px), calc(100% - 6px) 100%,
+      6px 100%, 6px calc(100% - 3px), 3px calc(100% - 3px), 3px calc(100% - 6px), 0 calc(100% - 6px)
+    );
+  }
+  &::before {
+    inset: 0 0 -2px;
+    background: var(--key-edge);
+    transition: bottom .18s var(--ease-out);
+  }
+  &::after {
+    inset: 2px;
+    background: var(--key-face);
+    box-shadow: inset 0 2px var(--key-highlight), inset 0 -3px var(--key-base);
+    transition: background-color .18s;
+  }
+  &[data-variant='primary'] {
+    --key-edge: #292928;
+    --key-face: #434240;
+    --key-highlight: #5c5b59;
+    --key-base: #373635;
+    color: white;
+  }
+  &[data-variant='outline'][aria-pressed='true'] { --key-face: var(--color-accent-tint); }
+  @media (hover: hover) and (pointer: fine) {
+    &:hover:not(:disabled, [aria-disabled='true']) { --key-face: var(--key-highlight); }
+  }
+  &:active:not(:disabled, [aria-disabled='true']) {
+    --key-face: var(--key-base);
+    @media (prefers-reduced-motion: no-preference) {
+      translate: 0 2px;
+      transition-duration: 80ms;
+      &::before { bottom: 0; transition-duration: 80ms; }
+    }
+  }
+  @media (forced-colors: active) {
+    border: 2px solid ButtonText;
+    &::before, &::after { display: none; }
+  }
+}

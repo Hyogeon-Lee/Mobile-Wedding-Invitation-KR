@@ -1,7 +1,7 @@
 import { useContext, useState } from 'react'
-import { CalendarPlus } from 'lucide-react'
+import ThemeIcon from '@/components/ThemeIcon'
 import { motion, useReducedMotion } from 'motion/react'
-import { useHeartIcon } from '@/lib/useHeartIcon'
+import WeddingDay from '@/components/WeddingDay'
 import Button from '@/components/Button'
 import Mascot from '@/components/Mascot'
 import Reveal from '@/components/Reveal'
@@ -22,45 +22,9 @@ function SaveDate() {
   const href = `data:text/calendar;charset=utf-8,${encodeURIComponent(content)}`
   return (
     <Button href={href} download="wedding.ics" className="mt-5">
-      <CalendarPlus size={18} strokeWidth={1.6} aria-hidden="true" />
+      <ThemeIcon name="calendar" size={18} strokeWidth={1.6} />
       캘린더에 추가
     </Button>
-  )
-}
-
-function WeddingDay({ day, cheers, onCheer }: { day: number; cheers: number; onCheer: () => void }) {
-  const heart = useHeartIcon()
-  const classic = useContext(ThemeContext) === 'bride'
-  const reduce = useReducedMotion()
-  return (
-    <button
-      type="button"
-      className="pressable relative -mx-1 inline-grid size-[44px] place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-accent"
-      aria-label={`${day}일 결혼식 축하하기`}
-      onClick={onCheer}
-    >
-      {classic ? (
-        <span className="absolute size-9 rounded-full bg-accent" />
-      ) : (
-        <svg viewBox="0 0 40 36" className="absolute w-[40px] fill-current text-accent" aria-hidden="true">
-          <path d="M4 0h11v3h3v3h4V3h3V0h11v4h4v16h-4v4h-4v4h-4v4h-4v4h-8v-4h-4v-4H8v-4H4v-4H0V4h4z" />
-        </svg>
-      )}
-      <span className="relative pb-0.5 font-semibold text-white">{day}</span>
-      {cheers > 0 && [-1, 0, 1].map((direction) => (
-        <motion.img
-          key={`${cheers}-${direction}`}
-          src={heart}
-          alt=""
-          className="pointer-events-none absolute z-10 w-4"
-          initial={reduce ? { opacity: 0, x: direction * 18, y: -32 } : { opacity: 0, y: -12 }}
-          animate={reduce
-            ? { opacity: [0, 1, 0] }
-            : { opacity: [0, 1, 1, 0], x: direction * 28, y: direction ? -66 : -88, rotate: direction * 20 }}
-          transition={{ duration: 0.85, ease: 'easeOut' }}
-        />
-      ))}
-    </button>
   )
 }
 
@@ -68,8 +32,11 @@ export default function Calendar() {
   const { couple, event } = wedding
   const { startsAt, datePlaceholder } = event
   const target = toKstParts(startsAt)
-  const weeks = calendarWeeks(target.year, target.month)
   const days = useDaysUntil(startsAt)
+  const [beforeHeart, afterHeart] = ddaySentence({
+    groom: couple.groom.name, bride: couple.bride.name, days, placeholder: datePlaceholder,
+  }).split('♥')
+  const weeks = calendarWeeks(target.year, target.month)
   const [cheers, setCheers] = useState(0)
   const classic = useContext(ThemeContext) === 'bride'
   const reduce = useReducedMotion()
@@ -113,9 +80,10 @@ export default function Calendar() {
             ))}
           </tbody>
         </table>
+        {!classic && !datePlaceholder && <p className="date-hint">{target.day}일 하트를 눌러 축하해 주세요</p>}
         {datePlaceholder && <p className="mt-4 text-[0.9375rem] text-ink-muted">일정 확정 전 예시 달력</p>}
       </Reveal>
-      <Reveal delay={REVEAL_STEP} className="mx-auto mt-5 max-w-[340px] border-t border-line pt-6 text-center">
+      <Reveal delay={REVEAL_STEP} className={`mx-auto mt-5 max-w-[340px] text-center ${classic ? 'border-t border-line pt-6' : 'pt-2'}`}>
         <div className="flex items-end justify-center gap-5" key={cheers}>
           {!classic && (
             <motion.div animate={jump} transition={{ duration: 0.55 }}>
@@ -132,7 +100,7 @@ export default function Calendar() {
           )}
         </div>
         <p className="mt-4 text-[0.9375rem] leading-[1.8]">
-          {ddaySentence({ groom: couple.groom.name, bride: couple.bride.name, days, placeholder: datePlaceholder })}
+          {beforeHeart}<span className="text-[#c23650]">♥</span>{afterHeart}
         </p>
         <SaveDate />
       </Reveal>

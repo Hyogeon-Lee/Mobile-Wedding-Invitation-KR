@@ -5,8 +5,8 @@ import PhotoFade from '@/components/PhotoFade'
 import { wedding } from '@/config/wedding'
 import { ThemeContext } from '@/lib/theme'
 import { haptic } from '@/lib/haptic'
-import heart from '@/art/silver-heart.svg'
-import roseHeart from '@/art/rose-heart.svg'
+import heart from '@/art/heart.svg'
+import roseHeart from '@/art/rose-heart.svg?no-inline'
 import rings from '@/art/rings.svg?no-inline'
 import './letter.css'
 
@@ -109,20 +109,18 @@ export default function Opening() {
         />
       )}
       <div aria-hidden="true" className="sparkles">
-        <i /><i /><i /><i /><i />
+        <i /><i /><i /><i />
       </div>
       {changing && !reduce && (
         <div className="letter-hearts" key={turn} aria-hidden="true">
-          {Array.from({ length: 10 }, (_, i) => (
-            <span key={i} style={{ rotate: `${36 * i}deg` }}>
-              <img src={heart} alt="" />
+          {Array.from({ length: 6 }, (_, i) => (
+            <span key={i} style={{ rotate: `${60 * i}deg` }}>
+              <img src={i % 2 ? heart : roseHeart} alt="" />
             </span>
           ))}
         </div>
       )}
       <div className="friends" inert={!show}>
-        <img src={heart} className="love-left" alt="" />
-        <img src={heart} className="love-right" alt="" />
         <Mascot pose="wave" animal="seal" className="friend-left" />
         <Mascot pose="wave" animal="squirrel" className="friend-right" />
       </div>

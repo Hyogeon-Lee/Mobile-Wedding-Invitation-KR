@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { useReducedMotion } from 'motion/react'
-import { ChevronDown } from 'lucide-react'
+import ThemeIcon from '@/components/ThemeIcon'
 import { useLenis } from 'lenis/react'
 import { wedding } from '@/config/wedding'
 import { SCROLL_OPTIONS } from '@/lib/motion'
@@ -42,7 +42,7 @@ export default function Cover() {
       </div>
       <button type="button" onClick={scrollToNext} aria-label="초대장 보기, 다음 내용으로 이동" className="cover-cue">
         <span className="classic-cue">초대장 보기</span>
-        <ChevronDown size={24} strokeWidth={1.3} aria-hidden="true" />
+        <ThemeIcon name="down" size={24} strokeWidth={1.3} />
       </button>
     </section>
   )

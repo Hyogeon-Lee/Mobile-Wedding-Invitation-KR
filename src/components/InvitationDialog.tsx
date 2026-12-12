@@ -1,5 +1,5 @@
 import type { ReactNode, RefObject } from 'react'
-import { X } from 'lucide-react'
+import ThemeIcon from '@/components/ThemeIcon'
 
 interface Props {
   ref: RefObject<HTMLDialogElement | null>
@@ -27,7 +27,7 @@ export default function InvitationDialog({ ref, label, className, onClose, child
         aria-label={`${label} 닫기`}
         onClick={() => ref.current?.close()}
       >
-        <X size={22} strokeWidth={1.5} aria-hidden="true" />
+        <ThemeIcon name="close" size={22} strokeWidth={1.5} />
       </button>
       {children}
     </dialog>

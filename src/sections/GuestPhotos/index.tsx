@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import Button from '@/components/Button'
 import Section from '@/components/Section'
-import camera from '@/art/camera.svg'
+import camera from '@/art/camera.svg?no-inline'
 import { useHeartIcon } from '@/lib/useHeartIcon'
 import { formatTimeKo, toKstParts } from '@/lib/date'
 import { demo } from './api'

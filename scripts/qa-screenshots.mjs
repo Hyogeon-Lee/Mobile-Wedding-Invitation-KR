@@ -89,6 +89,32 @@ for (const t of targets) {
     }
   }
   if (t.states) {
+    const shortcuts = page.locator('main .quick-links a')
+    const destinations = await shortcuts.evaluateAll((links) => links.map((link) => link.hash))
+    if (destinations.length) {
+      for (const hash of destinations) {
+        if (!await page.locator(hash).count()) errors.push(`Missing shortcut destination ${hash}`)
+      }
+      await page.getByRole('button', { name: '메뉴 열기' }).click()
+      const menu = page.getByRole('dialog', { name: '청첩장 메뉴' })
+      await menu.screenshot({ path: `${out}/${t.name}-menu.png` })
+      await menu.locator(`a[href="${destinations[0]}"]`).click()
+      await menu.waitFor({ state: 'hidden' })
+      await page.waitForTimeout(1100)
+      const first = await page.locator(destinations[0]).boundingBox()
+      if (!first || first.y < -1 || first.y > 100) errors.push('Menu shortcut missed the section')
+    }
+    const weddingDay = page.locator('#calendar table button')
+    if (await weddingDay.count()) {
+      await weddingDay.click()
+      await page.locator('body > canvas').waitFor({ timeout: 2500 })
+      await page.locator('body > canvas').waitFor({ state: 'detached' })
+      await page.emulateMedia({ reducedMotion: 'reduce' })
+      await weddingDay.click()
+      await page.waitForTimeout(200)
+      if (await page.locator('body > canvas').count()) errors.push('Confetti ignored reduced motion')
+      await page.emulateMedia({ reducedMotion: 'no-preference' })
+    }
     const portraits = page.locator('#family .portrait')
     for (const portrait of await portraits.all()) await portrait.click()
     if (await portraits.count()) {

@@ -31,7 +31,9 @@ export default function Share() {
   const [busy, setBusy] = useState(false)
   const { share } = wedding
   const base = siteUrl()
-  const url = themeUrl(base + '/', useContext(ThemeContext))
+  const theme = useContext(ThemeContext)
+  const url = themeUrl(base + '/', theme)
+  const [showLink, setShowLink] = useState(false)
   const actionsRef = useRef<HTMLDivElement>(null)
   const actionsNear = useInView(actionsRef, { once: true, margin: SDK_PRELOAD_MARGIN })
 
@@ -69,6 +71,7 @@ export default function Share() {
         }
       }
       const copied = await copyText(url)
+      if (!copied) setShowLink(true)
       toast.show(copied ? fallbackCopyMessage(kakaoKey !== '') : '복사에 실패했습니다. 길게 눌러 복사해 주세요.')
     } finally {
       setBusy(false)
@@ -91,13 +94,16 @@ export default function Share() {
           </Button>
           <CopyButton
             text={url}
+            onFailure={() => setShowLink(true)}
             label="링크 복사하기"
             successMessage="링크가 복사되었습니다"
             size="md"
             className="w-full [--press-scale:0.98]"
           />
         </div>
-        <p className="mt-4 text-center text-[0.8125rem] leading-relaxed break-all text-ink-muted">{url}</p>
+        {(showLink || theme === 'bride') && (
+          <p className="mt-4 text-center text-[0.8125rem] leading-relaxed break-all text-ink-muted select-all">{url}</p>
+        )}
       </Reveal>
     </Section>
   )

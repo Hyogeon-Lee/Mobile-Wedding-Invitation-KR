@@ -1,7 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useLenis } from 'lenis/react'
-import { ChevronUp, LayoutGrid } from 'lucide-react'
+import ThemeIcon from '@/components/ThemeIcon'
 import type PhotoSwipe from 'photoswipe'
 import type { Photo } from 'react-photo-album'
 import 'react-photo-album/rows.css'
@@ -155,7 +155,7 @@ export default function Gallery() {
             aria-expanded={expanded}
             aria-controls={expanded ? gridId : undefined}
           >
-            {expanded ? <ChevronUp size={17} aria-hidden="true" /> : <LayoutGrid size={17} aria-hidden="true" />}
+            <ThemeIcon name={expanded ? 'up' : 'grid'} size={17} />
             {expanded ? '접기' : '모아 보기'}
           </Button>
         )}

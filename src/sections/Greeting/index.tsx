@@ -1,14 +1,17 @@
 import { ThemeContext } from '@/lib/theme'
 import { Fragment, useContext } from 'react'
+import QuickLinks from '@/components/QuickLinks'
 import Reveal from '@/components/Reveal'
 import Section from '@/components/Section'
 import { wedding } from '@/config/wedding'
 import { REVEAL_STEP } from '@/lib/motion'
+import { quickSections } from '@/lib/quickSections'
 import { splitParagraphs } from './paragraphs'
 
 export default function Greeting() {
   const { greeting, couple } = wedding
-  const lines = useContext(ThemeContext) === 'groom' ? greeting.groomBody ?? greeting.body : greeting.body
+  const groom = useContext(ThemeContext) === 'groom'
+  const lines = groom ? greeting.groomBody ?? greeting.body : greeting.body
   const paragraphs = splitParagraphs(lines.join('\n'))
   const quote = greeting.quote
   const photo = greeting.photo
@@ -40,30 +43,26 @@ export default function Greeting() {
 
   // Photo variant: the greeting sits on the page ground and the full-width photo rises under its last lines with a
   // faded top edge, so the copy stays clear whatever the viewport height; pick a photo whose upper part is empty.
-  if (photo) {
-    return (
-      <section id="greeting" aria-labelledby="greeting-title" className="relative pt-14 text-center">
-        <Reveal className="relative z-10 px-6">
-          <p className="script-label" lang="en">{greeting.eyebrow}</p>
-          <h2 id="greeting-title" className="font-serif text-[1.5rem] leading-[1.6] text-balance whitespace-pre-line text-ink">
-            {greeting.title}
-          </h2>
-          <div className="mt-6 font-serif text-[1.0625rem] leading-[2] text-ink">{body}</div>
-        </Reveal>
-        <img
-          src={photo.src}
-          width={photo.width}
-          height={photo.height}
-          alt={photo.alt}
-          loading="lazy"
-          decoding="async"
-          className="-mt-36 block h-auto w-full mask-t-from-60%"
-        />
-      </section>
-    )
-  }
-
-  return (
+  const content = photo ? (
+    <section id="greeting" aria-labelledby="greeting-title" className="relative pt-14 text-center">
+      <Reveal className="relative z-10 px-6">
+        <p className="script-label" lang="en">{greeting.eyebrow}</p>
+        <h2 id="greeting-title" className="font-serif text-[1.5rem] leading-[1.6] text-balance whitespace-pre-line text-ink">
+          {greeting.title}
+        </h2>
+        <div className="mt-6 font-serif text-[1.0625rem] leading-[2] text-ink">{body}</div>
+      </Reveal>
+      <img
+        src={photo.src}
+        width={photo.width}
+        height={photo.height}
+        alt={photo.alt}
+        loading="lazy"
+        decoding="async"
+        className="-mt-36 block h-auto w-full mask-t-from-60%"
+      />
+    </section>
+  ) : (
     <Section
       id="greeting"
       eyebrow={greeting.eyebrow}
@@ -93,5 +92,16 @@ export default function Greeting() {
         </Reveal>
       </div>
     </Section>
+  )
+
+  return (
+    <>
+      {groom && quickSections.length > 0 && (
+        <nav aria-label="예식 안내 바로가기" className="px-6 pt-12">
+          <QuickLinks sections={quickSections} />
+        </nav>
+      )}
+      {content}
+    </>
   )
 }

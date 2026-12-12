@@ -1,5 +1,5 @@
 import { useId, useState, type ReactNode } from 'react'
-import { ChevronDown } from 'lucide-react'
+import ThemeIcon from '@/components/ThemeIcon'
 import { haptic } from '@/lib/haptic'
 import Button from './Button'
 
@@ -28,9 +28,9 @@ export default function ReplyPanel({ label, icon, children }: ReplyPanelProps) {
       >
         <img src={icon} width="20" alt="" />
         {open ? '입력창 접기' : label}
-        <ChevronDown
+        <ThemeIcon
+          name="down"
           size={16}
-          aria-hidden="true"
           className={`motion-safe:transition-transform ${open ? 'rotate-180' : ''}`}
         />
       </Button>

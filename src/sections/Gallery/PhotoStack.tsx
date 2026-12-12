@@ -1,7 +1,7 @@
 import { useRef } from 'react'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import ThemeIcon from '@/components/ThemeIcon'
 import { animate, motion, useMotionValue, useReducedMotion, useTransform } from 'motion/react'
-import heart from '@/art/silver-heart.svg'
+import heart from '@/art/rose-heart.svg?no-inline'
 import PhotoFade from '@/components/PhotoFade'
 import type { GalleryImage } from '@/config/types'
 import { haptic } from '@/lib/haptic'
@@ -109,7 +109,7 @@ export default function PhotoStack({ images, active, busy, onChange, onOpen }: S
       {canTurn && (
         <div className="flex items-center justify-center gap-3">
           <button type="button" className="pressable grid size-11 place-items-center" aria-label="이전 사진" onClick={() => turn(-1)}>
-            <ChevronLeft size={20} strokeWidth={1.5} aria-hidden="true" />
+            <ThemeIcon name="left" size={20} strokeWidth={1.5} />
           </button>
           <p aria-live="polite" aria-atomic="true" className="flex items-center gap-3 text-[.9375rem] tabular-nums">
             <span className="sr-only">{images.length}장 중 {active + 1}번째 사진</span>
@@ -118,7 +118,7 @@ export default function PhotoStack({ images, active, busy, onChange, onOpen }: S
             <span aria-hidden="true" className="text-ink-muted">{String(images.length).padStart(2, '0')}</span>
           </p>
           <button type="button" className="pressable grid size-11 place-items-center" aria-label="다음 사진" onClick={() => turn(1)}>
-            <ChevronRight size={20} strokeWidth={1.5} aria-hidden="true" />
+            <ThemeIcon name="right" size={20} strokeWidth={1.5} />
           </button>
         </div>
       )}

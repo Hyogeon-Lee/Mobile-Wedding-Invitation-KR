@@ -41,12 +41,14 @@
   .cover-title::before {
     content: '';
     display: block;
-    width: 68px;
-    height: 20px;
-    margin: 0 auto 12px;
-    background: url('./art/silver-heart.svg') center / 21px auto no-repeat,
-      url('./art/silver-heart.svg') left center / 13px auto no-repeat,
-      url('./art/silver-heart.svg') right center / 13px auto no-repeat;
+    width: 170px;
+    height: 38px;
+    margin: 0 auto .5rem;
+    background: url('./art/doves.svg?no-inline') center / contain no-repeat;
+  }
+  .cover-controls {
+    max-width: 720px;
+    padding-inline: min(5vw, 24px) min(1vw, 12px);
   }
   .cover-countdown span { font: 700 16px/1 var(--font-pixel); }
   .theme-switch {
@@ -78,23 +80,19 @@
     width: .9em;
     height: .9em;
     color: transparent;
-    background: url('./art/silver-heart.svg') center / contain no-repeat;
+    background: url('./art/rose-heart.svg?no-inline') center / contain no-repeat;
   }
   .cover-info p:last-child { color: var(--color-ink-muted); }
   .cover-cue {
+    display: flex;
+    justify-content: center;
+    gap: .5rem;
     width: auto;
+    padding-inline: 1rem;
     font: 700 .875rem/1.3 var(--font-pixel);
     color: var(--color-accent);
   }
-  .cover-cue svg { display: none; }
-  .cover-cue::after {
-    content: '';
-    width: 18px;
-    height: 10px;
-    background: currentColor;
-    clip-path: polygon(0 0, 33% 0, 33% 30%, 67% 30%, 67% 0, 100% 0, 100% 30%, 83% 30%, 83% 60%, 66% 60%, 66% 100%, 34% 100%, 34% 60%, 17% 60%, 17% 30%, 0 30%);
-    animation: cue 2s steps(4) infinite;
-  }
+  .cover-cue svg { animation: cue 2s steps(4) 3; }
   .cover-cue .classic-cue { display: block; }
   .app-frame :where(.font-serif) { font-family: var(--font-sans); }
   .app-frame h2.font-serif, #calendar .font-display, #family .font-serif, #footer .font-serif:first-of-type {
@@ -106,28 +104,18 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: .65rem;
-    color: var(--color-accent);
-    font: 700 .9375rem/1.6 var(--font-pixel);
+    gap: .6rem;
+    color: var(--color-ink-muted);
+    font: 700 .8125rem/1.6 var(--font-pixel);
     letter-spacing: .045em;
     text-transform: uppercase;
     margin-bottom: .5rem;
   }
   .script-label::before, .script-label::after {
     content: '';
-    width: 13px;
-    height: 15px;
+    width: 11px;
+    height: 13px;
     background: url('./art/sparkle.svg') center / contain no-repeat;
-  }
-  .invitation-button:not(.text-ink-muted) {
-    font: 700 .875rem/1.3 var(--font-pixel);
-    border: 2px solid var(--pixel-stroke);
-    border-radius: 5px;
-    box-shadow: 0 3px var(--pixel-stroke);
-  }
-  .invitation-button:not(.text-ink-muted):active {
-    translate: 0 2px;
-    box-shadow: 0 1px var(--pixel-stroke);
   }
   .portrait-photo, .portrait-back {
     border: 2px solid var(--pixel-stroke);
@@ -139,8 +127,22 @@
     box-shadow: 3px 4px var(--pixel-shadow);
   }
   .album p { font: 700 1rem/1.4 var(--font-pixel); }
-  #calendar table { font: 700 1rem/1.4 var(--font-pixel); }
   #calendar .font-display { font-size: 2rem; }
+  #calendar table {
+    font: 700 1rem/1.4 var(--font-pixel);
+    background: white;
+    border-block: 2px solid var(--pixel-shadow);
+    box-shadow: 0 4px var(--color-surface);
+  }
+  #calendar thead { background: var(--color-accent-soft); }
+  #calendar th { padding-block: .6rem; }
+  #calendar :is(th,td):first-child { color: #b83c51; }
+  #calendar td { padding-block: .2rem; }
+  #calendar .date-hint {
+    font-size: .8125rem;
+    margin-top: 1.25rem;
+    color: var(--color-ink-muted);
+  }
 }
 @media (min-width: 641px) {
   [data-theme='groom'] .cover { --letter-size: min(44svh, 63vw, 520px); }
@@ -150,6 +152,5 @@
 }
 @media (max-height: 760px) {
   [data-theme='groom'] .cover-title::before { display: none; }
-  [data-theme='groom'] .cover-cue .classic-cue { display: none; }
   [data-theme='groom'] .cover { padding-top: calc(72px + env(safe-area-inset-top)); }
 }

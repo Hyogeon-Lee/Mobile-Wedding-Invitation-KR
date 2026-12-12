@@ -34,14 +34,14 @@ export default function Button(props: ButtonProps | AnchorProps) {
   if (props.href !== undefined) {
     const { variant: _v, size: _s, className: _c, children: _ch, ...rest } = props as AnchorProps
     return (
-      <a className={cls} {...rest}>
+      <a data-variant={variant} className={cls} {...rest}>
         {children}
       </a>
     )
   }
   const { variant: _v, size: _s, className: _c, children: _ch, ...rest } = props as ButtonProps
   return (
-    <button type="button" className={cls} {...rest}>
+    <button type="button" data-variant={variant} className={cls} {...rest}>
       {children}
     </button>
   )

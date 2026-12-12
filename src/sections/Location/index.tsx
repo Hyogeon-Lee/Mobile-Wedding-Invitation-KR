@@ -48,7 +48,7 @@ const TRANSPORT_ICON: Record<TransportKey, LucideIcon> = {
 }
 
 const navLinkClass =
-  'pressable inline-flex min-h-12 w-full items-center justify-center rounded-xl border border-line bg-transparent px-1 py-2 leading-tight ' +
+  'invitation-button pressable inline-flex min-h-12 w-full items-center justify-center rounded-xl border border-line bg-transparent px-1 py-2 leading-tight ' +
   'text-[0.9375rem] text-ink select-none hover:bg-surface active:bg-surface ' +
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent'
 /** App-scheme links: an iOS long-press "Open in New Tab" would open a dead scheme URL */
@@ -174,17 +174,17 @@ export default function Location() {
 
         <ul className="grid grid-cols-3 gap-2" aria-label="길찾기">
           <li>
-            <a href={kakaoHref} target="_blank" rel="noopener noreferrer" className={navLinkClass}>
+            <a href={kakaoHref} target="_blank" rel="noopener noreferrer" data-variant="outline" className={navLinkClass}>
               카카오맵
             </a>
           </li>
           <li>
-            <a {...naverLinkProps} className={appLinkClass}>
+            <a {...naverLinkProps} data-variant="outline" className={appLinkClass}>
               네이버지도
             </a>
           </li>
           <li>
-            <a {...tmapLinkProps} className={appLinkClass}>
+            <a {...tmapLinkProps} data-variant="outline" className={appLinkClass}>
               티맵
             </a>
           </li>
