@@ -6,6 +6,7 @@ import { wedding } from '@/config/wedding'
 import { ThemeContext } from '@/lib/theme'
 import { haptic } from '@/lib/haptic'
 import heart from '@/art/silver-heart.svg'
+import roseHeart from '@/art/rose-heart.svg'
 import rings from '@/art/rings.svg?no-inline'
 import './letter.css'
 
@@ -95,7 +96,7 @@ export default function Opening() {
           </div>
         </div>
         <div className="pocket" />
-        <img className="wax" src={heart} alt="" />
+        <img className="wax" src={roseHeart} alt="" />
         {!changing && prints.length > 1 && <span className="tap-hint" aria-hidden="true" />}
       </div>
       <img className="postmark" src={rings} alt="" />
