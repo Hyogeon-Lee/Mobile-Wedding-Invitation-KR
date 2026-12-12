@@ -1,9 +1,11 @@
+import { lazy, Suspense } from 'react'
 import { MotionConfig } from 'motion/react'
 import { ToastProvider } from '@/components/Toast'
 import SmoothScroll from '@/components/SmoothScroll'
 import { wedding } from '@/config/wedding'
 import Cover from '@/sections/Cover'
 import Greeting from '@/sections/Greeting'
+import { usePhotoWindow } from '@/sections/GuestPhotos/usePhotoWindow'
 import Family from '@/sections/Family'
 import Calendar from '@/sections/Calendar'
 import Gallery from '@/sections/Gallery'
@@ -14,6 +16,8 @@ import Guestbook from '@/sections/Guestbook'
 import Share from '@/sections/Share'
 import Footer from '@/sections/Footer'
 import Interlude from '@/sections/Interlude'
+
+const GuestPhotos = lazy(() => import('@/sections/GuestPhotos'))
 
 const s = {
   cover: wedding.cover.enabled,
@@ -31,12 +35,18 @@ const s = {
 
 // Sections stay direct children of <main>: the cover's scroll cue targets the next sibling that is not aria-hidden
 export default function App() {
+  const photos = usePhotoWindow()
   return (
     <MotionConfig reducedMotion="user">
       <ToastProvider>
         <SmoothScroll>
           <main className="app-frame">
-            {s.cover && <Cover />}
+            {s.cover && <Cover showPhotos={photos?.phase === 'open'} />}
+            {photos && (
+              <Suspense fallback={<section id="photos" aria-busy="true" />}>
+                <GuestPhotos {...photos} />
+              </Suspense>
+            )}
             {s.greeting && <Greeting />}
             {s.family && <Family />}
             {s.gallery && <Gallery />}

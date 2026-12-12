@@ -9,7 +9,7 @@ import Opening from './Opening'
 import Controls from './Controls'
 import './cover.css'
 
-export default function Cover() {
+export default function Cover({ showPhotos }: { showPhotos: boolean }) {
   const reduce = useReducedMotion()
   const lenis = useLenis()
   const { couple, event, cover } = wedding
@@ -26,7 +26,7 @@ export default function Cover() {
 
   return (
     <section id="cover" ref={sectionRef} aria-label="표지" className="cover">
-      <Controls />
+      <Controls showPhotos={showPhotos} />
       <div className="cover-title">
         {cover.eyebrow && <p className="text-xs tracking-[.24em]">{cover.eyebrow}</p>}
         {cover.title && <p lang="en" className="whitespace-pre-line">{cover.title}</p>}

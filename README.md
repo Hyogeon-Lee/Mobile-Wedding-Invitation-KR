@@ -11,6 +11,7 @@
 - 표지의 D-day를 누르면 달력으로 이동한다. 음표를 누르면 오르골 음악이 재생되고 다시 누르면 멈춘다. 오른쪽 메뉴로 원하는 곳에 바로 갈 수 있다.
 - 신랑과 신부의 사진을 뒤집으면 물개와 다람쥐가 나타난다. 표지, 달력, 방명록의 캐릭터를 누르면 하트가 떠오른다.
 - 갤러리 사진을 좌우로 밀어 넘기거나 눌러서 크게 볼 수 있다. '모아 보기'는 전체 사진을 원본 비율로 펼치고, '랜덤 네 컷'은 네 장을 골라 사진 띠로 보여 준다.
+- [하객 사진 수신](./docs/PHOTO-UPLOAD.md)을 연결하면 예식 후 표지의 ‘사진 보내기’ 또는 `#photos`에서 비공개 Google Drive 폴더로 사진을 보낼 수 있다. 수신 주소를 설정하지 않으면 표시하지 않는다.
 - 달력의 하트를 누르면 물개와 다람쥐가 뛴다. '캘린더에 추가'로 일정을 저장할 수 있다. 날짜가 미정일 때는 이 두 동작을 제공하지 않는다.
 - 참석 여부와 방명록의 입력창을 접었다가 다시 열어도 작성하던 내용이 남는다. 새로 고침하면 임시 입력은 사라진다.
 - 기기의 동작 줄이기 설정을 켜면 표지 사진이 즉시 보이고 스크롤과 사진 전환 효과가 줄어든다.
@@ -28,6 +29,7 @@ Vite 8, React 19, TypeScript, Tailwind CSS 4, motion/react, Lenis, react-photo-a
 ```bash
 npm install
 npm run dev        # http://localhost:5173
+npm run dev:photos # 사진 접수 화면 연습용. 실제로 전송하지 않음
 npm run build && npm run preview
 npm run typecheck && npm run lint && npm test
 npm run og         # public/og-image.png (카카오톡 썸네일, Playwright 필요)
@@ -39,10 +41,13 @@ npm run qa:shots   # 기기별 스크린샷 (qa/, Playwright 필요)
 - 글: `config/wedding.json`. 사진: `config/images/`. 항목 설명과 사진 규격은 [config/README.md](config/README.md).
 - 계좌번호: `.env.local`의 `VITE_ACCOUNTS` (`.env.example` 참고). 저장소에는 넣지 않는다.
 - 카카오 키: `VITE_KAKAO_JS_KEY`. 방명록·RSVP: `google-apps-script/Code.gs`를 배포한 뒤 `VITE_APPS_SCRIPT_URL`. 비어 있으면 미리보기 모드로 동작한다.
-- 배포: `main`에 푸시하면 GitHub Actions가 빌드한다. 위 세 값은 저장소 Secrets에 같은 이름으로 넣는다.
+- 하객 사진은 별도 Apps Script 웹 앱을 만들고 `VITE_PHOTO_UPLOAD_URL`에 공개 `/exec` 주소를 넣는다. 기존 방명록 스크립트와 구분한다.
+- `main`에 푸시하면 GitHub Actions가 빌드한다. 위 환경 변수는 저장소 Secrets에 같은 이름으로 넣는다.
 
 ## 문서
 
+- [개인 Google Drive 사진 수신 설정](docs/PHOTO-UPLOAD.md)
+- [Vercel과 Supabase로 운영할 때의 설계 및 점검 사항](docs/VERCEL-SUPABASE.md)
 - [config/README.md](config/README.md): 글·사진 바꾸는 법
 - [docs/DECISIONS.md](docs/DECISIONS.md): 결정 기록
 - [docs/PLAN.md](docs/PLAN.md): 초기 계획서

@@ -32,6 +32,7 @@ jobs:
           VITE_KAKAO_JS_KEY: ${{ secrets.VITE_KAKAO_JS_KEY }}
           VITE_ACCOUNTS: ${{ secrets.VITE_ACCOUNTS }}
           VITE_APPS_SCRIPT_URL: ${{ secrets.VITE_APPS_SCRIPT_URL }}
+          VITE_PHOTO_UPLOAD_URL: ${{ secrets.VITE_PHOTO_UPLOAD_URL }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

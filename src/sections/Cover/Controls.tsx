@@ -6,6 +6,7 @@ import { useDaysUntil } from '@/lib/useDaysUntil'
 import { formatDday } from '@/lib/date'
 import { useToast } from '@/components/toast-context'
 import mail from '@/art/mail.svg'
+import camera from '@/art/camera.svg'
 import music from '@/art/music-box.mp3'
 
 const sections = ['greeting', 'family', 'gallery', 'calendar', 'location', 'account', 'rsvp', 'guestbook', 'share'] as const
@@ -36,15 +37,22 @@ function Soundtrack() {
   )
 }
 
-export default function Controls() {
+export default function Controls({ showPhotos }: { showPhotos: boolean }) {
   const menu = useRef<HTMLDialogElement>(null)
   const days = useDaysUntil(wedding.event.startsAt)
   return (
     <div className="cover-controls">
       <a href={wedding.calendar.enabled ? '#calendar' : undefined} className="flex min-h-11 items-center gap-2.5">
-        <img src={mail} width="28" height="20" alt="" />
+        <img src={mail} width="28" height="20" alt="" className={showPhotos ? 'max-[380px]:hidden' : ''} />
         <span className="font-display text-[1.375rem] leading-none lining-nums">{formatDday(days, wedding.event.datePlaceholder)}</span>
       </a>
+      {showPhotos && (
+        <a href="#photos" className="pressable flex min-h-11 items-center text-sm text-accent-deep">
+          <span className="flex items-center gap-1.5 rounded-full bg-accent-tint px-3 py-1.5 whitespace-nowrap max-[380px]:px-2">
+            <img width="20" src={camera} alt="" />사진 보내기
+          </span>
+        </a>
+      )}
       <div className="flex items-center gap-1">
         <Soundtrack />
         {links.length > 0 && (
@@ -56,6 +64,11 @@ export default function Controls() {
       <InvitationDialog ref={menu} label="청첩장 메뉴" className="w-[min(335px,90vw)]">
         <nav className="flex flex-col items-center p-6">
           <img className="mt-2 mb-3" width="30" src={mail} alt="" />
+          {showPhotos && (
+            <a href="#photos" className="flex min-h-12 items-center gap-2 font-serif text-accent" onClick={() => menu.current?.close()}>
+              <img src={camera} width="20" alt="" />사진 보내기
+            </a>
+          )}
           {links.map((id) => (
             <a key={id} href={`#${id}`} className="flex min-h-12 w-full items-center justify-center font-serif hover:text-accent" onClick={() => menu.current?.close()}>
               {id === 'calendar' ? '예식 일시' : wedding[id].title}
