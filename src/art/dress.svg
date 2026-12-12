@@ -1,23 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35 40" shape-rendering="crispEdges">
   <!-- Pearl edged veil falling behind the ear -->
-  <path fill="#685263" d="M19 2h4v1h2v3h1v3h1v5h1v5h1v4h1v4h1v3h-2v1h-6V17h2v-6h-1V8h-2V5h-3z"/>
-  <path fill="#fffaff" d="M20 3h3v1h1v2h1v3h1v5h1v5h1v4h1v4h1v2h-2v1h-5v-7h1v-3h1v-9h-1V9h-1V7h-1V5h-2z"/>
-  <path fill="#d6e6f4" d="M24 11h1v5h1v5h1v4h1v3h-5v-5h1v-4h1v-4h-1z"/>
+  <path fill="#625d54" d="M19 2h4v1h2v3h1v3h1v5h1v5h1v4h1v4h1v3h-2v1h-6V17h2v-6h-1V8h-2V5h-3z"/>
+  <path fill="#ffffff" d="M20 3h3v1h1v2h1v3h1v5h1v5h1v4h1v4h1v2h-2v1h-5v-7h1v-3h1v-9h-1V9h-1V7h-1V5h-2z"/>
+  <path fill="#e9e6df" d="M24 11h1v5h1v5h1v4h1v3h-5v-5h1v-4h1v-4h-1z"/>
   <!-- Gown and scalloped silk skirt -->
-  <path fill="#49374a" d="M3 22h4v1h12v-1h3v2h1v5h1v2h1v2h1v2h1v2h-2v1h-5v-1h-3v1h-7v-1H7v1H2v-1H0v-4h1v-2h1v-3h1z"/>
-  <path fill="#fffcf5" d="M4 23h3v1h4v1h4v-1h4v-1h2v2h1v4h1v2h1v2h1v2h1v1h-2v1h-4v-1h-3v1h-7v-1H7v1H3v-1H1v-3h1v-2h1v-2h1z"/>
-  <path fill="#c4dbee" d="M4 26h17v2h-1v2h-1v-1H7v1H6v-2H4zm0 4h2v2H5v2H4v1h3v1H2v-2h1v-2h1zm4 1h1v3H8v2H7v-3h1zm10 0h1v2h1v3h-1v-2h-1zm3-1h2v2h1v2h1v2h-5v-1h3v-1h-1v-2h-1zm-11 5h7v1h-7z"/>
-  <path fill="#91c8ed" d="M5 28h16v2H5zm6 2h2v2h-1v2h-2v-2h1zm3 0h2v2h1v2h-2v-2h-1z"/>
+  <path fill="#4c443b" d="M3 22h4v1h12v-1h3v2h1v5h1v2h1v2h1v2h1v2h-2v1h-5v-1h-3v1h-7v-1H7v1H2v-1H0v-4h1v-2h1v-3h1z"/>
+  <path fill="#fffefa" d="M4 23h3v1h4v1h4v-1h4v-1h2v2h1v4h1v2h1v2h1v2h1v1h-2v1h-4v-1h-3v1h-7v-1H7v1H3v-1H1v-3h1v-2h1v-2h1z"/>
+  <path fill="#e1ddd3" d="M4 26h17v2h-1v2h-1v-1H7v1H6v-2H4zm0 4h2v2H5v2H4v1h3v1H2v-2h1v-2h1zm4 1h1v3H8v2H7v-3h1zm10 0h1v2h1v3h-1v-2h-1zm3-1h2v2h1v2h1v2h-5v-1h3v-1h-1v-2h-1zm-11 5h7v1h-7z"/>
+  <path fill="#cbc3b2" d="M5 28h16v2H5zm6 2h2v2h-1v2h-2v-2h1zm3 0h2v2h1v2h-2v-2h-1z"/>
   <path fill="#9a410e" d="M5 24h3v1h3v4H7v-1H5zm13 0h3v4h-2v1h-4v-4h3z"/>
   <path fill="#ff932e" d="M5 24h2v1h3v3H7v-1H5zm14 0h2v3h-2v1h-3v-3h3z"/>
   <!-- A cluster of tiny roses and baby's breath -->
   <path fill="#72653d" d="M8 23h3v-1h4v1h3v4h-1v2h-2v1h-2v-1h-2v-2H8z"/>
-  <path fill="#559bd1" d="M9 24h3v3H9zm5-1h3v3h-3zm-2 3h3v3h-3z"/>
-  <path fill="#b1dffc" d="M9 24h2v1H9zm5-1h2v1h-2zm-2 3h2v1h-2z"/>
+  <path fill="#e6b661" d="M9 24h3v3H9zm5-1h3v3h-3zm-2 3h3v3h-3z"/>
+  <path fill="#ffecc0" d="M9 24h2v1H9zm5-1h2v1h-2zm-2 3h2v1h-2z"/>
   <path fill="#fff9e6" d="M11 22h3v2h-3zm5 4h2v2h-2zM8 26h1v1H8z"/>
   <!-- Headpiece -->
-  <path fill="#476685" d="M16 2h2V0h4v1h1v2h2v4h-2v1h-3V6h-3V5h-1z"/>
+  <path fill="#716555" d="M16 2h2V0h4v1h1v2h2v4h-2v1h-3V6h-3V5h-1z"/>
   <path fill="#fff9f1" d="M17 2h2V1h3v2h1v1h1v2h-2v1h-2V5h-2V4h-1z"/>
-  <path fill="#82c6f7" d="M18 3h1V2h2v1h1v1h-1v1h-2V4h-1zM22 5h2v1h-2z"/>
+  <path fill="#e5d6b7" d="M18 3h1V2h2v1h1v1h-1v1h-2V4h-1zM22 5h2v1h-2z"/>
   <path fill="#e3a143" d="M19 3h1v1h-1z"/>
 </svg>

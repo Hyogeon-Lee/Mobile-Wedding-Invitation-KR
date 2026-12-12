@@ -27,7 +27,7 @@
   height: auto;
   background: var(--color-accent-tint-active);
   border: 3px solid var(--pixel-stroke);
-  box-shadow: 0 6px #e4f0f9;
+  box-shadow: 0 6px var(--color-line);
 }
 .flap {
   z-index: 1;
@@ -81,7 +81,7 @@
   left: 50%;
   translate: -50% -50%;
   rotate: -8deg;
-  filter: drop-shadow(0 3px #5485ac66);
+  filter: drop-shadow(0 3px #524f4966);
   transition: top .4s .3s, scale .4s .3s;
 }
 .is-open .wax {

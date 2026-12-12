@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 52" preserveAspectRatio="none" shape-rendering="crispEdges">
   <!-- Two side flaps -->
-  <path fill="#425e77" d="M0 0h2v1h2v1h2v1h2v1h2v1h2v1h2v1h2v1h2v1h2v1h2v1h2v1h2v1h2v1h2v1h2v1h2v1h2v1h2v1h2v1h2v1h2v1h2v1h4v-1h2v-1h2v-1h2v-1h2v-1h2v-1h2v-1h2v-1h2v-1h2v-1h2v-1h2v-1h2v-1h2v-1h2v-1h2v-1h2v-1h2v-1h2v-1h2v-1h2v-1h2v-1h2v50h-2v2H2v-2H0z"/>
-  <path fill="#d5ebfb" d="M1 1l47 24L95 1v48H1z"/>
-  <path fill="#f5fbff" d="M1 1l47 24L95 1v2L48 27 1 3z"/>
-  <path fill="#a8cee9" d="M1 43l47-22 47 22v6H1z"/>
+  <path fill="#555451" d="M0 0h2v1h2v1h2v1h2v1h2v1h2v1h2v1h2v1h2v1h2v1h2v1h2v1h2v1h2v1h2v1h2v1h2v1h2v1h2v1h2v1h2v1h2v1h2v1h4v-1h2v-1h2v-1h2v-1h2v-1h2v-1h2v-1h2v-1h2v-1h2v-1h2v-1h2v-1h2v-1h2v-1h2v-1h2v-1h2v-1h2v-1h2v-1h2v-1h2v-1h2v-1h2v50h-2v2H2v-2H0z"/>
+  <path fill="#eeede9" d="M1 1l47 24L95 1v48H1z"/>
+  <path fill="#fffefa" d="M1 1l47 24L95 1v2L48 27 1 3z"/>
+  <path fill="#ceccc6" d="M1 43l47-22 47 22v6H1z"/>
   <!-- Front pocket -->
-  <path fill="#6388a6" d="M1 46l47-23 47 23v4H1z"/>
-  <path fill="#eef8ff" d="M1 47l47-23 47 23v2h-2v2H3v-2H1z"/>
+  <path fill="#898781" d="M1 46l47-23 47 23v4H1z"/>
+  <path fill="#fcfbf7" d="M1 47l47-23 47 23v2h-2v2H3v-2H1z"/>
   <path fill="#fff" d="M1 47l47-23 47 23v2L48 26 1 49z"/>
-  <path fill="#b4d8f2" d="M3 49h90v2H3z"/>
-  <path fill="#d4eaf9" d="M5 47h86v2H5z"/>
+  <path fill="#d7d5cf" d="M3 49h90v2H3z"/>
+  <path fill="#f1efe9" d="M5 47h86v2H5z"/>
 </svg>

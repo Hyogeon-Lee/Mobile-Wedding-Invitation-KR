@@ -5,7 +5,7 @@ import PhotoFade from '@/components/PhotoFade'
 import { wedding } from '@/config/wedding'
 import { ThemeContext } from '@/lib/theme'
 import { haptic } from '@/lib/haptic'
-import heart from '@/art/sky-heart.svg'
+import heart from '@/art/silver-heart.svg'
 import rings from '@/art/rings.svg?no-inline'
 import './letter.css'
 

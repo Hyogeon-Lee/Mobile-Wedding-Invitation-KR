@@ -8,16 +8,24 @@
 /* Use the bitmap face for labels. Long paragraphs and form fields stay in Pretendard. */
 :root[data-theme='groom'] {
   --font-pixel: 'Galmuri11', var(--font-sans);
-  --color-ink: #2a4055;
-  --color-accent: #366c96;
-  --color-accent-deep: #285576;
-  --color-accent-tint: #dceffc;
-  --color-accent-tint-hover: #cfe9fa;
-  --color-accent-tint-active: #c1dff4;
-  --color-accent-soft: #f2f9fe;
-  --color-surface: #f6f9fc;
-  --pixel-stroke: #425e77;
-  --pixel-shadow: #bdddf3;
+  --color-ink: #30302f;
+  --color-ink-muted: #666562;
+  --color-line: #e3e2df;
+  --color-accent: #4c4b49;
+  --color-accent-deep: #302f2d;
+  --color-accent-tint: #efeeeb;
+  --color-accent-tint-hover: #e7e6e3;
+  --color-accent-tint-active: #deddd9;
+  --color-accent-soft: #f8f7f5;
+  --color-surface: #f7f7f6;
+  --pixel-stroke: #555451;
+  --pixel-shadow: #dcdad5;
+  accent-color: var(--color-ink);
+
+  @media (prefers-contrast: more) {
+    --color-ink-muted: #464542;
+    --color-line: #8b8a86;
+  }
 }
 
 [data-theme='groom'] {
@@ -36,9 +44,9 @@
     width: 68px;
     height: 20px;
     margin: 0 auto 12px;
-    background: url('./art/sky-heart.svg') center / 21px auto no-repeat,
-      url('./art/sky-heart.svg') left center / 13px auto no-repeat,
-      url('./art/sky-heart.svg') right center / 13px auto no-repeat;
+    background: url('./art/silver-heart.svg') center / 21px auto no-repeat,
+      url('./art/silver-heart.svg') left center / 13px auto no-repeat,
+      url('./art/silver-heart.svg') right center / 13px auto no-repeat;
   }
   .cover-countdown span { font: 700 16px/1 var(--font-pixel); }
   .theme-switch {
@@ -53,9 +61,9 @@
     border-radius: 2px;
   }
   .theme-switch button[aria-pressed='true'] {
-    color: var(--color-ink);
-    background: var(--color-accent-tint);
-    box-shadow: inset 0 -3px var(--pixel-shadow);
+    color: white;
+    background: var(--color-accent);
+    box-shadow: inset 0 -3px var(--color-ink);
   }
   .cover-info {
     font-family: var(--font-sans);
@@ -70,7 +78,7 @@
     width: .9em;
     height: .9em;
     color: transparent;
-    background: url('./art/sky-heart.svg') center / contain no-repeat;
+    background: url('./art/silver-heart.svg') center / contain no-repeat;
   }
   .cover-info p:last-child { color: var(--color-ink-muted); }
   .cover-cue {
